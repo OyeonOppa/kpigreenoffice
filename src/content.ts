@@ -3,6 +3,8 @@
 
 export const SITE_NAME = 'Low Carbon KPI' // TODO: ข้อมูลจริงจากหน่วยงาน
 
+import { EXTERNAL_GAME_URL, isHidden } from './hiddenGames'
+
 export type NavChild = {
   label: string
   href: string
@@ -19,13 +21,14 @@ export type NavLink = {
 //   #games #facts #about #partners #infographics #play | #contact (footer)
 //   #dashboard มีเฉพาะตอน ORG_IMPACT.reported = true
 // ส่วน #/forest กับ #/live เป็นหน้าแยก (ดู App.tsx)
-export const NAV_LINKS: NavLink[] = [
+const ALL_NAV_LINKS: NavLink[] = [
   {
     label: 'เกม',
     href: '/games/',
     children: [
       { label: 'เกมทั้งหมด', href: '/games/' },
       { label: 'ประลองแยกขยะ (เล่นพร้อมกัน)', href: '#/live' },
+      { label: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?', href: EXTERNAL_GAME_URL },
       { label: 'ฝ่าด่านลดคาร์บอน', href: '/games/barrier/' },
       { label: 'ส่งต่อขยะ', href: '/games/pass-trash/' },
       { label: 'โยนขยะ!', href: '#/throw-trash' },
@@ -49,6 +52,11 @@ export const NAV_LINKS: NavLink[] = [
   { label: 'ความร่วมมือ', href: '#partners' },
   { label: 'สื่อความรู้', href: '#infographics' },
 ]
+
+export const NAV_LINKS: NavLink[] = ALL_NAV_LINKS.map((link) => ({
+  ...link,
+  children: link.children?.filter((c) => !isHidden(c.href)),
+}))
 
 export const HERO = {
   eyebrow: 'สถาบันพระปกเกล้า · Low Carbon KPI',
@@ -156,6 +164,17 @@ export const GAMES_PROMO = {
       hostHref: '/#/live/host',
       hostCta: 'เปิดจอกลาง (ผู้จัด)',
       tags: ['เล่นพร้อมกันหลายคน', '10 ข้อ'],
+    },
+    {
+      id: 'lowcarbon-game',
+      emoji: '🎮',
+      title: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?',
+      description:
+        'สองเกมสั้นแบบจับเวลา ลากขยะลงถังให้ถูกสี และเรียงของตามเวลาที่ใช้ย่อยสลาย จบแล้วดูอันดับได้',
+      href: EXTERNAL_GAME_URL,
+      cta: 'เล่นเลย',
+      tags: ['2 เกม', 'รอบละไม่ถึง 1 นาที', 'มีอันดับ'],
+      count: 2,
     },
     {
       id: 'barrier',

@@ -1,11 +1,13 @@
 import { ArrowRight, ArrowUpRight, MonitorPlay } from 'lucide-react'
 import { GAMES_PROMO, WASTE } from '../../content'
+import { isHidden } from '../../hiddenGames'
 import { Reveal, SectionHeading } from './shared'
 
 type Game = (typeof GAMES_PROMO.items)[number]
 
 // โทนสีของการ์ดแต่ละเกม — พื้นอ่อน + สีเข้มสำหรับป้าย ให้แต่ละเกมจำได้ด้วยสี
 const TONE: Record<string, { bg: string; ink: string; chip: string }> = {
+  'lowcarbon-game': { bg: 'from-emerald-100 to-lime-50', ink: 'text-emerald-950', chip: 'bg-emerald-900/10 text-emerald-950' },
   barrier: { bg: 'from-violet-100 to-fuchsia-50', ink: 'text-violet-900', chip: 'bg-violet-900/10 text-violet-900' },
   'pass-trash': { bg: 'from-amber-100 to-yellow-50', ink: 'text-amber-900', chip: 'bg-amber-900/10 text-amber-900' },
   'office-energy': { bg: 'from-sky-100 to-indigo-50', ink: 'text-sky-950', chip: 'bg-sky-900/10 text-sky-950' },
@@ -19,7 +21,7 @@ const TONE: Record<string, { bg: string; ink: string; chip: string }> = {
  * เครื่องคำนวณคาร์บอนเป็นแถบกว้างปิดท้าย ที่เหลือเป็นการ์ดสีละใบ
  */
 export default function GamesBento() {
-  const items = GAMES_PROMO.items.filter((g) => !('home' in g && g.home === false))
+  const items = GAMES_PROMO.items.filter((g) => !('home' in g && g.home === false) && !isHidden(g.href))
   const live = items.find((g) => g.id === 'live')
   const calc = items.find((g) => g.id === 'calculator')
   const rest = items.filter((g) => g !== live && g !== calc)
@@ -46,7 +48,7 @@ export default function GamesBento() {
           {live && <LiveCard game={live} />}
           {rest.map((g, i) => (
             // การ์ดใบสุดท้ายที่เหลือเศษแถว ให้ยืดเต็มแถว ไม่เว้นช่องโหว่ (2 ใบแรกอยู่ข้างการ์ด LIVE บนจอใหญ่)
-            <Reveal key={g.id} delay={0.05 * i} className={i === rest.length - 1 ? lastSpan(rest.length) : ''}>
+            <Reveal key={g.id} delay={0.05 * i} className={rest.length === 1 ? 'md:col-span-2 lg:col-span-1 lg:row-span-2' : i === rest.length - 1 ? lastSpan(rest.length) : ''}>
               <GameCard game={g} />
             </Reveal>
           ))}

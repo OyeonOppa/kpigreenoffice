@@ -2,11 +2,14 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Gauge, Smartphone } from 'lucide-react'
 import { GAMES_PROMO, HERO, PARTNERS } from '../../content'
 import { SEO_PAGES } from '../../seo/pages'
+import { isHidden } from '../../hiddenGames'
 import { TICKER_FACTS } from './facts'
 import { SiteHost, SiteQr } from './shared'
 
 // ตัวเลขใน hero นับจากของที่มีอยู่จริงบนเว็บ ไม่ใช่ผลการดำเนินงาน — เพิ่มเกม/บทความ/MOU แล้วตัวเลขขยับเอง
-const GAME_COUNT = GAMES_PROMO.items.filter((g) => !('home' in g && g.home === false) && g.id !== 'calculator').length
+const GAME_COUNT = GAMES_PROMO.items
+  .filter((g) => !('home' in g && g.home === false) && g.id !== 'calculator' && !isHidden(g.href))
+  .reduce((n, g) => n + (('count' in g ? g.count : 1) ?? 1), 0)
 const ARTICLE_COUNT = SEO_PAGES.filter((p) => p.kind === 'article').length
 const MOU_COUNT = PARTNERS.mous.length
 

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { THREE_R, WASTE } from '../../content'
+import { EXTERNAL_GAME_URL } from '../../hiddenGames'
 import {
   BEEF_VS_TOFU,
   BOTTLE_TIME,
@@ -55,7 +56,7 @@ export default function FactsBento() {
             className="lg:col-span-7"
             href="/knowledge/waste-decomposition-time/"
             link={`ดูครบ ${DECOMPOSE_COUNT} ชนิด`}
-            extra={{ href: '/games/decompose/', label: 'เล่นเกมเรียงลำดับ' }}
+            extra={{ href: EXTERNAL_GAME_URL, label: 'เล่นเกมเรียงลำดับ' }}
           >
             <p className="text-white/60 text-sm">ขยะที่หลุดลงทะเล อยู่ได้นานแค่ไหน</p>
             <p className="font-display font-semibold text-5xl md:text-6xl text-lime tracking-tight mt-2">

@@ -4,6 +4,8 @@
 // (Google ไม่นับ FAQ markup ถ้าข้อความไม่ปรากฏบนหน้า)
 // ตัวเลขทุกตัวในไฟล์นี้ต้องมีที่มาใน sources ของหน้านั้น — ห้ามใส่ตัวเลขที่ตรวจไม่ได้
 
+import { isHidden } from '../hiddenGames'
+
 export const SITE_URL = 'https://lowcarbon.kpi.ac.th'
 export const SITE_BRAND = 'Low Carbon KPI'
 export const SITE_IMAGE = '/images/og-default.jpg'
@@ -118,7 +120,7 @@ const CALC_SOURCES: Source[] = [
   },
 ]
 
-export const SEO_PAGES: SeoPage[] = [
+const ALL_PAGES: SeoPage[] = [
   {
     path: '/',
     kind: 'home',
@@ -211,9 +213,9 @@ export const SEO_PAGES: SeoPage[] = [
     kind: 'article',
     name: 'ถังขยะ 4 สี',
     emoji: '🗑️',
-    title: 'ถังขยะ 4 สี ทิ้งอะไรถังไหน? สรุปครบพร้อมเกมฝึกแยก',
+    title: 'ถังขยะ 4 สี ทิ้งอะไรถังไหน? สรุปครบพร้อมตัวอย่าง',
     description:
-      'ถังเขียวขยะอินทรีย์ ถังเหลืองขยะรีไซเคิล ถังน้ำเงินขยะทั่วไป ถังแดงขยะอันตราย ดูตัวอย่างขยะแต่ละประเภทและลองเล่นเกมแยกขยะลงถังได้ทันที',
+      'ถังเขียวขยะอินทรีย์ ถังเหลืองขยะรีไซเคิล ถังน้ำเงินขยะทั่วไป ถังแดงขยะอันตราย ดูตัวอย่างขยะแต่ละประเภทและวิธีเตรียมก่อนทิ้ง',
     updated: TODAY,
     sources: SORTING_SOURCES,
     related: ['/games/pass-trash/', '/knowledge/3r/', '/knowledge/waste-decomposition-time/'],
@@ -311,7 +313,7 @@ export const SEO_PAGES: SeoPage[] = [
     emoji: '🎮',
     title: 'เกมสิ่งแวดล้อมออนไลน์ เล่นฟรี เรียนรู้เรื่องขยะและคาร์บอน',
     description:
-      'รวมเกมการ์ดเรื่องแยกขยะ เวลาย่อยสลาย การลดคาร์บอน และการประหยัดไฟในออฟฟิศ เล่นฟรีบนเว็บกับบอท เหมาะกับห้องเรียน ชุมชน และกิจกรรมองค์กร',
+      'รวมเกมเรื่องการแยกขยะและเวลาย่อยสลาย เล่นฟรีบนเว็บ ทั้งเล่นคนเดียวและแข่งพร้อมกันหลายคน เหมาะกับห้องเรียน ชุมชน และกิจกรรมองค์กร',
     updated: TODAY,
     related: ['/knowledge/', '/carbon-calculator/'],
   },
@@ -418,6 +420,12 @@ export const SEO_PAGES: SeoPage[] = [
     ],
   },
 ]
+
+/** หน้าที่เปิดอยู่จริง — ตัดเกมที่พักไว้ (hiddenGames.ts) ออกจากการ์ด footer sitemap และลิงก์ที่เกี่ยวข้อง */
+export const SEO_PAGES: SeoPage[] = ALL_PAGES.filter((p) => !isHidden(p.path)).map((p) => ({
+  ...p,
+  related: p.related?.filter((r) => !isHidden(r)),
+}))
 
 export const pageByPath = (path: string) => SEO_PAGES.find((p) => p.path === path)
 

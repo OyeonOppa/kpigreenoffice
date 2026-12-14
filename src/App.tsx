@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, type ComponentType, type LazyExoticComponent } from 'react'
 import { useHashRoute } from './game/hooks'
+import { isHidden } from './hiddenGames'
 import HomePage from './pages/HomePage'
 import { normalizePath } from './seo/pages'
 
@@ -64,7 +65,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   }, [route])
 
   if (path !== '/') {
-    const Page = PATH_ROUTES[path] ?? NotFoundPage
+    const Page = (!isHidden(path) && PATH_ROUTES[path]) || NotFoundPage
     return (
       <Suspense fallback={fallback}>
         <Page />
@@ -75,7 +76,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   if (route === '/live' || route === '/live/host') {
     return <Suspense fallback={fallback}>{route === '/live' ? <LivePlayerPage /> : <LiveHostPage />}</Suspense>
   }
-  if (route === '/throw-trash') {
+  if (route === '/throw-trash' && !isHidden('#/throw-trash')) {
     return (
       <Suspense fallback={<div className="min-h-dvh bg-canvas" />}>
         <ThrowTrashPage />

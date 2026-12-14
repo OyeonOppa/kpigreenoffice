@@ -1,3 +1,4 @@
+import { EXTERNAL_GAME_URL } from '../../hiddenGames'
 import ContentShell, { CtaLink, Section } from '../../components/seo/ContentShell'
 import WasteSection from '../../components/WasteSection'
 import { WASTE, WASTE_GAME_ITEMS } from '../../content'
@@ -65,11 +66,11 @@ export default function WasteSortingPage() {
           <li>ถ้าไม่แน่ใจว่ารีไซเคิลได้ไหม ให้ดูป้ายกำกับของจุดรับ เพราะแต่ละที่รับวัสดุไม่เหมือนกัน</li>
         </ul>
         <div className="pt-1">
-          <CtaLink href="/games/pass-trash/">ฝึกแยกขยะด้วยเกมส่งต่อขยะ</CtaLink>
+          <CtaLink href={EXTERNAL_GAME_URL}>ฝึกแยกขยะด้วยเกมทิ้งให้ถูกถัง</CtaLink>
         </div>
       </Section>
 
-      {/* เกมลากขยะลงถัง ส่วนเดียวกับหน้าแรก จัดขอบให้พอดีกับคอลัมน์บทความ */}
+      {/* รูปถังขยะ 4 สี จัดขอบให้พอดีกับคอลัมน์บทความ */}
       <div className="-mx-5 sm:-mx-6 mt-8 [&>section]:py-10 [&>section]:md:py-12">
         <WasteSection />
       </div>

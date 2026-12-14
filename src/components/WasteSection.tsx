@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { RotateCcw } from 'lucide-react'
 import { WASTE, WASTE_GAME_ITEMS } from '../content'
+import { isHidden } from '../hiddenGames'
 import BinImage from './BinImage'
 import GameItemImage from './GameItemImage'
 
@@ -189,13 +190,15 @@ export default function WasteSection() {
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          <WasteGame />
-        </motion.div>
+        {!isHidden('/knowledge/waste-sorting/#waste-game') && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            <WasteGame />
+          </motion.div>
+        )}
       </div>
     </section>
   )

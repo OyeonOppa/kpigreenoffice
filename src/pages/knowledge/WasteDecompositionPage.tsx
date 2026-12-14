@@ -1,3 +1,4 @@
+import { EXTERNAL_GAME_URL } from '../../hiddenGames'
 import ContentShell, { CtaLink, Section } from '../../components/seo/ContentShell'
 import { ITEMS, TIERS } from '../../decompose/cards'
 import { pageByPath } from '../../seo/pages'
@@ -72,7 +73,7 @@ export default function WasteDecompositionPage() {
           ส่วนที่เลี่ยงไม่ได้ให้แยกลงถังให้ถูกเพื่อให้เข้าสู่ระบบรีไซเคิลได้จริง
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
-          <CtaLink href="/games/decompose/">ลองเล่นเกมเรียงขยะ</CtaLink>
+          <CtaLink href={EXTERNAL_GAME_URL}>ลองเล่นเกมเรียงขยะ</CtaLink>
           <CtaLink href="/knowledge/waste-sorting/">ดูวิธีแยกขยะ 4 ถัง</CtaLink>
         </div>
       </Section>

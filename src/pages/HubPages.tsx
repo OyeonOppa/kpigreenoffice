@@ -1,5 +1,6 @@
 import ContentShell, { PageCards, Section } from '../components/seo/ContentShell'
 import { GAMES_PROMO } from '../content'
+import { EXTERNAL_GAME_URL } from '../hiddenGames'
 import { SEO_PAGES, pageByPath } from '../seo/pages'
 
 const articles = SEO_PAGES.filter((p) => p.kind === 'article')
@@ -19,39 +20,48 @@ export function KnowledgeHubPage() {
         <PageCards pages={tools} />
       </Section>
       <Section title="เรียนรู้ผ่านเกม">
-        <PageCards pages={games} />
+        <GameLinks items={externalGames} />
+        {games.length > 0 && <PageCards pages={games} />}
       </Section>
     </ContentShell>
   )
 }
 
 const internalGames = GAMES_PROMO.items.filter((g) => g.href === '/#/forest' || g.href === '/#/live')
+const externalGames = GAMES_PROMO.items.filter((g) => g.href === EXTERNAL_GAME_URL)
 
 export function GamesHubPage() {
   return (
     <ContentShell page={pageByPath('/games/')!} heading="เกมสิ่งแวดล้อมออนไลน์ เล่นฟรี">
       <p className="mt-5 text-lg text-ink/90 leading-relaxed">
-        เกมการ์ดและเกมสั้นเรื่องการแยกขยะ เวลาย่อยสลาย การลดคาร์บอน และการประหยัดไฟ เล่นบนเว็บได้ทันทีโดยไม่ต้องสมัครสมาชิก เหมาะกับห้องเรียน ชุมชน และกิจกรรมองค์กร
+        เกมสั้นเรื่องการแยกขยะและเวลาย่อยสลาย เล่นบนเว็บได้ทันทีโดยไม่ต้องสมัครสมาชิก เหมาะกับห้องเรียน ชุมชน และกิจกรรมองค์กร
       </p>
       <Section title="เกมที่เล่นได้เลย">
-        <PageCards pages={games} />
+        <GameLinks items={externalGames} />
+        {games.length > 0 && <PageCards pages={games} />}
       </Section>
       <Section title="กิจกรรมสำหรับบุคลากรในหน่วยงาน">
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {internalGames.map((g) => (
-            <li key={g.href}>
-              <a href={g.href} className="liquid-glass rounded-2xl p-4 h-full flex gap-3 hover:bg-ink/5 transition-colors">
-                <span className="text-3xl shrink-0" aria-hidden>{g.emoji}</span>
-                <span className="min-w-0">
-                  <span className="block font-medium text-ink">{g.title}</span>
-                  <span className="block text-sm text-ink/65 leading-snug mt-0.5">{g.description}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <GameLinks items={internalGames} />
       </Section>
     </ContentShell>
+  )
+}
+
+function GameLinks({ items }: { items: typeof GAMES_PROMO.items }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {items.map((g) => (
+        <li key={g.href}>
+          <a href={g.href} className="liquid-glass rounded-2xl p-4 h-full flex gap-3 hover:bg-ink/5 transition-colors">
+            <span className="text-3xl shrink-0" aria-hidden>{g.emoji}</span>
+            <span className="min-w-0">
+              <span className="block font-medium text-ink">{g.title}</span>
+              <span className="block text-sm text-ink/65 leading-snug mt-0.5">{g.description}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }
 

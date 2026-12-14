@@ -1,10 +1,18 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { FOOTER, NAV_LINKS, SITE_NAME } from '../content'
+import { EXTERNAL_GAME_URL } from '../hiddenGames'
 import { SEO_PAGES } from '../seo/pages'
 
 const LINK_GROUPS = [
-  { title: 'ความรู้', kinds: ['article', 'tool'] },
-  { title: 'เกม', kinds: ['game'] },
+  { title: 'ความรู้', kinds: ['article', 'tool'], extra: [] },
+  {
+    title: 'เกม',
+    kinds: ['game'],
+    extra: [
+      { path: '/#/live', name: 'ประลองแยกขยะ' },
+      { path: EXTERNAL_GAME_URL, name: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?' },
+    ],
+  },
 ]
 
 export default function Footer() {
@@ -45,7 +53,7 @@ export default function Footer() {
             <div key={group.title}>
               <p className="text-white font-medium text-sm mb-4">{group.title}</p>
               <ul className="flex flex-col gap-2.5">
-                {SEO_PAGES.filter((p) => group.kinds.includes(p.kind)).map((p) => (
+                {[...group.extra, ...SEO_PAGES.filter((p) => group.kinds.includes(p.kind))].map((p) => (
                   <li key={p.path}>
                     <a href={p.path} className="text-white/60 hover:text-lime text-sm transition-colors">
                       {p.name}
