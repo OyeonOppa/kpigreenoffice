@@ -13,7 +13,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const ssrDir = join(root, 'dist-ssr')
 
-const { SEO_PAGES, render, headFor, notFoundHead, sitemapXml, llmsTxt } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
+const { HIDDEN_GAMES, SEO_PAGES, render, headFor, notFoundHead, sitemapXml, llmsTxt } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
 
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 const HEAD = /<!--seo:start-->[\s\S]*?<!--seo:end-->/
@@ -35,5 +35,8 @@ for (const page of SEO_PAGES) {
 await writeFile(join(dist, '404.html'), build(notFoundHead(), await render('/__not-found__/')))
 await writeFile(join(dist, 'sitemap.xml'), sitemapXml())
 await writeFile(join(dist, 'llms.txt'), llmsTxt())
+// เกมที่พักไว้: พาไปหน้ารวมเกม — Cloudflare ยังจำหน้าเก่าของ URL ที่ถูกลบได้นานถึง 7 วัน redirect มาก่อนแคชนั้น
+const hidden = HIDDEN_GAMES.filter((p) => p.startsWith('/games/'))
+await writeFile(join(dist, '_redirects'), hidden.flatMap((p) => [`${p} /games/ 302`, `${p.slice(0, -1)} /games/ 302`]).join('\n') + '\n')
 await rm(ssrDir, { recursive: true, force: true })
 console.log(`prerender: ${SEO_PAGES.length} หน้า + 404, sitemap.xml, llms.txt`)
