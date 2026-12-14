@@ -10,6 +10,7 @@ const TONE: Record<string, { bg: string; ink: string; chip: string }> = {
   'pass-trash': { bg: 'from-amber-100 to-yellow-50', ink: 'text-amber-900', chip: 'bg-amber-900/10 text-amber-900' },
   'office-energy': { bg: 'from-sky-100 to-indigo-50', ink: 'text-sky-950', chip: 'bg-sky-900/10 text-sky-950' },
   decompose: { bg: 'from-orange-100 to-rose-50', ink: 'text-orange-950', chip: 'bg-orange-900/10 text-orange-950' },
+  'throw-trash': { bg: 'from-lime-100 to-green-50', ink: 'text-green-950', chip: 'bg-green-900/10 text-green-950' },
   'waste-sort': { bg: 'from-emerald-100 to-lime-50', ink: 'text-emerald-950', chip: 'bg-emerald-900/10 text-emerald-950' },
 }
 
@@ -44,12 +45,8 @@ export default function GamesBento() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {live && <LiveCard game={live} />}
           {rest.map((g, i) => (
-            // จอกลาง (2 คอลัมน์) ถ้าเหลือการ์ดเศษใบสุดท้าย ให้ยืดเต็มแถว ไม่เว้นช่องโหว่
-            <Reveal
-              key={g.id}
-              delay={0.05 * i}
-              className={rest.length % 2 === 1 && i === rest.length - 1 ? 'md:col-span-2 lg:col-span-1' : ''}
-            >
+            // การ์ดใบสุดท้ายที่เหลือเศษแถว ให้ยืดเต็มแถว ไม่เว้นช่องโหว่ (2 ใบแรกอยู่ข้างการ์ด LIVE บนจอใหญ่)
+            <Reveal key={g.id} delay={0.05 * i} className={i === rest.length - 1 ? lastSpan(rest.length) : ''}>
               <GameCard game={g} />
             </Reveal>
           ))}
@@ -58,6 +55,12 @@ export default function GamesBento() {
       </div>
     </section>
   )
+}
+
+function lastSpan(n: number) {
+  const md = n % 2 === 1 ? 'md:col-span-2' : ''
+  const lg = ['lg:col-span-1', 'lg:col-span-3', 'lg:col-span-2'][(n - 2) % 3]
+  return `${md} ${lg}`
 }
 
 function Tags({ tags, className }: { tags: readonly string[]; className: string }) {

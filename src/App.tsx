@@ -14,6 +14,7 @@ const PassTrashPage = lazy(() => import('./pages/PassTrashPage'))
 const BarrierPage = lazy(() => import('./pages/BarrierPage'))
 const DecomposePage = lazy(() => import('./pages/DecomposePage'))
 const OfficeEnergyPage = lazy(() => import('./pages/OfficeEnergyPage'))
+const ThrowTrashPage = lazy(() => import('./pages/ThrowTrashPage'))
 
 const WasteDecompositionPage = lazy(() => import('./pages/knowledge/WasteDecompositionPage'))
 const FoodCarbonPage = lazy(() => import('./pages/knowledge/FoodCarbonPage'))
@@ -73,6 +74,13 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
   if (route === '/live' || route === '/live/host') {
     return <Suspense fallback={fallback}>{route === '/live' ? <LivePlayerPage /> : <LiveHostPage />}</Suspense>
+  }
+  if (route === '/throw-trash') {
+    return (
+      <Suspense fallback={<div className="min-h-dvh bg-canvas" />}>
+        <ThrowTrashPage />
+      </Suspense>
+    )
   }
   if (route === '/forest' || route === '/forest/staff' || route === '/tree-lab') {
     return (
