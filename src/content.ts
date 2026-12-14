@@ -475,14 +475,12 @@ export const MEDIA = {
       emptyText: 'ยังไม่มีอินโฟกราฟิกเผยแพร่ — สื่อความรู้แบบภาพจะขึ้นที่นี่',
       // แสดงเฉพาะรูป ไม่มีชื่อกำกับ — title ใช้เป็น alt / คีย์ภายในเท่านั้น
       // ไฟล์วางที่ public/images/ (แนวตั้ง/แนวนอนปนกันได้ ระบบไม่ crop)
-      // ลำดับแสดงผล: ภาพรวมนโยบาย → ถังแยกขยะ 3 สี → การจัดการขยะยั่งยืน → ล่ารายชื่อกฎหมาย
+      // ลำดับแสดงผล: ภาพรวมนโยบาย → ถังแยกขยะ 3 สี
       items: [
         { title: 'นโยบายขับเคลื่อนโครงการสถาบันคาร์บอนต่ำ (Low Carbon KPI)', image: '/images/infographic-6.webp' },
         { title: 'ถังสีน้ำเงิน — ขยะทั่วไป', image: '/images/infographic-1.webp' },
         { title: 'ถังสีเหลือง — ขยะรีไซเคิล', image: '/images/infographic-2.webp' },
         { title: 'ถังสีแดง — ขยะอันตราย', image: '/images/infographic-3.webp' },
-        { title: 'การจัดการขยะเพื่อความยั่งยืน', image: '/images/infographic-4.webp' },
-        { title: 'ร่วมผลักดันกฎหมายจัดการขยะ ฉบับประชาชน', image: '/images/infographic-5.webp' },
       ] as MediaItem[],
     },
   ],

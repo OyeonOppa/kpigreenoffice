@@ -66,7 +66,7 @@ export default function LivePlayerPage() {
       // ช่วงตอบ = จอเดียวจบ ห้ามเลื่อน ถังทั้งสี่ต้องอยู่ครบในจอและอยู่ล่างสุดให้นิ้วโป้งถึงง่าย
       fill={room.phase === 'answering'}
       topRight={
-        <span className="tabular text-ink/60 text-xs">
+        <span className="tabular text-white/70 text-xs">
           PIN {room.pin} · {room.playerCount} คน
         </span>
       }
@@ -641,7 +641,7 @@ function PlayerSummary({ room, uid }: { room: RoomSnapshot; uid: string }) {
       </div>
 
       <a
-        href="#"
+        href="/"
         className="pop-btn bg-accent text-white block text-center py-3 font-medium"
       >
         กลับหน้าแรก

@@ -1,4 +1,5 @@
-import ContentShell, { PageCards, Section } from '../components/seo/ContentShell'
+import Navbar from '../components/Navbar'
+import ContentShell, { CARD_LINK, PageCards, PageHero, Section } from '../components/seo/ContentShell'
 import { GAMES_PROMO } from '../content'
 import { EXTERNAL_GAME_URL } from '../hiddenGames'
 import { SEO_PAGES, pageByPath } from '../seo/pages'
@@ -49,13 +50,13 @@ export function GamesHubPage() {
 
 function GameLinks({ items }: { items: typeof GAMES_PROMO.items }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="grid gap-4 sm:grid-cols-2">
       {items.map((g) => (
         <li key={g.href}>
-          <a href={g.href} className="liquid-glass rounded-2xl p-4 h-full flex gap-3 hover:bg-ink/5 transition-colors">
+          <a href={g.href} className={CARD_LINK}>
             <span className="text-3xl shrink-0" aria-hidden>{g.emoji}</span>
             <span className="min-w-0">
-              <span className="block font-medium text-ink">{g.title}</span>
+              <span className="block font-semibold text-lg text-ink">{g.title}</span>
               <span className="block text-sm text-ink/65 leading-snug mt-0.5">{g.description}</span>
             </span>
           </a>
@@ -67,17 +68,20 @@ function GameLinks({ items }: { items: typeof GAMES_PROMO.items }) {
 
 export function NotFoundPage() {
   return (
-    <main className="bg-canvas min-h-screen flex items-center justify-center px-6">
-      <div className="text-center max-w-md">
-        <div className="text-6xl mb-3" aria-hidden>🗑️</div>
-        <h1 className="font-display text-3xl text-ink">ไม่พบหน้านี้</h1>
-        <p className="text-ink/70 mt-2">หน้านี้อาจถูกย้ายหรือไม่มีอยู่จริง ลองเริ่มจากหน้าด้านล่าง</p>
-        <div className="flex flex-wrap justify-center gap-3 mt-5">
-          <a href="/" className="bg-accent text-white rounded-full px-5 py-2.5 text-sm font-medium">หน้าแรก</a>
-          <a href="/knowledge/" className="liquid-glass rounded-full px-5 py-2.5 text-sm font-medium text-ink">คลังความรู้</a>
-          <a href="/games/" className="liquid-glass rounded-full px-5 py-2.5 text-sm font-medium text-ink">เกม</a>
+    <main className="bg-night min-h-screen flex flex-col">
+      <Navbar />
+      <PageHero>
+        <div className="text-center py-10">
+          <div className="text-7xl mb-4" aria-hidden>🗑️</div>
+          <h1 className="font-display font-semibold text-4xl sm:text-6xl tracking-tight">ไม่พบหน้านี้</h1>
+          <p className="text-white/70 mt-4">หน้านี้อาจถูกย้ายหรือไม่มีอยู่จริง ลองเริ่มจากหน้าด้านล่าง</p>
+          <div className="flex flex-wrap justify-center gap-3 mt-8">
+            <a href="/" className="bg-lime text-night rounded-full px-7 py-3.5 text-sm font-semibold">หน้าแรก</a>
+            <a href="/knowledge/" className="rounded-full border border-white/25 px-7 py-3.5 text-sm font-medium text-white hover:bg-white/10">คลังความรู้</a>
+            <a href="/games/" className="rounded-full border border-white/25 px-7 py-3.5 text-sm font-medium text-white hover:bg-white/10">เกม</a>
+          </div>
         </div>
-      </div>
+      </PageHero>
     </main>
   )
 }

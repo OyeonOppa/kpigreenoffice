@@ -9,21 +9,35 @@ import { breadcrumbs, pageByPath, thaiDate, type Faq, type SeoPage, type Source 
 export function Breadcrumb({ page }: { page: SeoPage }) {
   const crumbs = breadcrumbs(page)
   return (
-    <nav aria-label="เส้นทางนำทาง" className="text-sm text-ink/60 mb-4">
+    <nav aria-label="เส้นทางนำทาง" className="text-sm text-white/55 mb-5">
       {crumbs.map((c, i) => (
         <span key={c.path}>
           {i > 0 && <span aria-hidden className="mx-1.5">›</span>}
-          {i === crumbs.length - 1 ? <span className="text-ink/80">{c.name}</span> : <a href={c.path} className="hover:text-ink underline-offset-2 hover:underline">{c.name}</a>}
+          {i === crumbs.length - 1 ? <span className="text-lime">{c.name}</span> : <a href={c.path} className="hover:text-white underline-offset-2 hover:underline">{c.name}</a>}
         </span>
       ))}
     </nav>
   )
 }
 
+/** หัวหน้าเพจแบบเดียวกับหน้าแรก: พื้นเขียวเข้ม แสงมะนาว หัวข้อใหญ่ */
+export function PageHero({ children }: { children: ReactNode }) {
+  return (
+    <header className="relative overflow-hidden bg-night text-white px-5 sm:px-6 pt-32 sm:pt-36 pb-14 md:pb-20">
+      <div className="absolute -left-40 top-0 h-[420px] w-[420px] rounded-full bg-lime/15 blur-[130px]" aria-hidden />
+      <div className="absolute right-0 -bottom-40 h-[420px] w-[420px] rounded-full bg-emerald-500/20 blur-[130px]" aria-hidden />
+      <div className="relative max-w-4xl mx-auto">{children}</div>
+    </header>
+  )
+}
+
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-10">
-      <h2 className="font-display text-2xl text-ink tracking-tight mb-3">{title}</h2>
+    <section className="mt-14">
+      <h2 className="font-display font-semibold text-2xl md:text-3xl text-ink tracking-tight mb-5 flex items-center gap-3">
+        <span className="h-6 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+        {title}
+      </h2>
       <div className="space-y-3 text-ink/85 leading-relaxed">{children}</div>
     </section>
   )
@@ -32,10 +46,10 @@ export function Section({ title, children }: { title: string; children: ReactNod
 export function FaqBlock({ items }: { items: Faq[] }) {
   return (
     <Section title="คำถามที่พบบ่อย">
-      <dl className="space-y-4">
+      <dl className="space-y-3">
         {items.map((f) => (
-          <div key={f.q}>
-            <dt className="font-medium text-ink">{f.q}</dt>
+          <div key={f.q} className="rounded-3xl bg-surface border border-line p-5 sm:p-6">
+            <dt className="font-semibold text-ink">{f.q}</dt>
             <dd className="mt-1 text-ink/80">{f.a}</dd>
           </div>
         ))}
@@ -69,19 +83,22 @@ export function RelatedBlock({ paths }: { paths: string[] }) {
   )
 }
 
+export const CARD_LINK =
+  'h-full flex gap-4 rounded-[2rem] bg-surface border border-line p-6 transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_48px_-28px] hover:shadow-accent/40'
+
 export function PageCards({ pages }: { pages: SeoPage[] }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="grid gap-4 sm:grid-cols-2">
       {pages.map((p) => (
         <li key={p.path}>
-          <a href={p.path} className="liquid-glass rounded-2xl p-4 h-full flex gap-3 hover:bg-ink/5 transition-colors">
+          <a href={p.path} className={CARD_LINK}>
             {p.emoji && (
               <span className="text-3xl shrink-0" aria-hidden>
                 {p.emoji}
               </span>
             )}
             <span className="min-w-0">
-              <span className="block font-medium text-ink">{p.name}</span>
+              <span className="block font-semibold text-lg text-ink">{p.name}</span>
               <span className="block text-sm text-ink/65 leading-snug mt-0.5">{p.description}</span>
             </span>
           </a>
@@ -93,7 +110,7 @@ export function PageCards({ pages }: { pages: SeoPage[] }) {
 
 export function CtaLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} className="inline-flex items-center gap-1.5 bg-accent text-white rounded-full px-5 py-2.5 text-sm font-medium hover:opacity-90 transition-opacity">
+    <a href={href} className="inline-flex items-center gap-1.5 bg-night text-white rounded-full px-6 py-3 text-sm font-semibold hover:bg-accent-deep transition-colors">
       {children} <ArrowRight size={15} />
     </a>
   )
@@ -103,10 +120,12 @@ export default function ContentShell({ page, heading, children }: { page: SeoPag
   return (
     <main className="bg-canvas min-h-screen">
       <Navbar />
-      <article className="max-w-3xl mx-auto px-5 sm:px-6 pt-32 pb-16">
+      <PageHero>
         <Breadcrumb page={page} />
-        <h1 className="font-display text-3xl sm:text-4xl text-ink tracking-tight leading-tight">{heading}</h1>
-        <p className="text-sm text-ink/55 mt-2">อัปเดตล่าสุด {thaiDate(page.updated)}</p>
+        <h1 className="font-display font-semibold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.2]">{heading}</h1>
+        <p className="text-sm text-white/55 mt-4">อัปเดตล่าสุด {thaiDate(page.updated)}</p>
+      </PageHero>
+      <article className="max-w-4xl mx-auto px-5 sm:px-6 pt-6 pb-24">
         {children}
         {page.faq && <FaqBlock items={page.faq} />}
         {page.sources && <SourcesBlock items={page.sources} />}

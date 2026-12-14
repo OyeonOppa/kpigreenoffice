@@ -16,11 +16,11 @@ export default function LiveShell({ children, fill = false, topRight }: LiveShel
 
   return (
     <div className={`game-bg ${fill ? 'h-dvh overflow-hidden' : 'min-h-dvh'} flex flex-col`}>
-      <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-2 sm:py-3 shrink-0">
-        <a
-          href="#"
-          className="inline-flex items-center gap-1.5 text-ink/60 hover:text-ink text-sm transition-colors"
-        >
+      <div className="flex items-center justify-between gap-3 bg-night text-white px-4 sm:px-6 py-2 sm:py-3 mb-3 sm:mb-5 shrink-0">
+        <a href="/" className="inline-flex items-center gap-2 text-sm font-medium text-white/80 hover:text-lime transition-colors">
+          <span className="grid place-items-center rounded-full bg-white h-8 w-8">
+            <img src="/images/low carbon logo.webp" alt="" className="h-5 w-5 object-contain" />
+          </span>
           <Home size={16} /> หน้าแรก
         </a>
         <div className="flex items-center gap-2">
@@ -34,7 +34,7 @@ export default function LiveShell({ children, fill = false, topRight }: LiveShel
             type="button"
             onClick={() => setMuted(sfx.toggleMute())}
             aria-label={muted ? 'เปิดเสียง' : 'ปิดเสียง'}
-            className="rounded-full p-2 text-ink/60 hover:text-ink hover:bg-ink/5 transition-colors"
+            className="rounded-full p-2 text-white/70 hover:text-white hover:bg-white/10 transition-colors"
           >
             {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
           </button>

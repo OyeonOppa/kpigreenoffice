@@ -140,7 +140,7 @@ export default function WasteSection() {
   const isInView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="waste" ref={ref} className="bg-canvas py-28 md:py-40 px-6 overflow-hidden scroll-mt-24">
+    <section id="waste" ref={ref} className="bg-canvas py-16 px-6 overflow-hidden scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -154,7 +154,7 @@ export default function WasteSection() {
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="font-display text-4xl md:text-6xl text-ink leading-[1.2] tracking-tight mb-6"
+          className="font-display font-semibold text-2xl md:text-3xl text-ink tracking-tight mb-4"
         >
           {WASTE.heading}
         </motion.h2>

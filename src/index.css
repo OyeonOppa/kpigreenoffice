@@ -45,23 +45,11 @@ body {
 }
 
 @layer components {
-  /* liquid-glass: ผิวกระจกฝ้าพรีเมียม —
-     ไล่เฉดผิวบางๆ + เส้นไฮไลต์บนขอบบน (จำลองแสงตกกระทบ) + เงาลอยนุ่มๆ
-     + saturate เพิ่มความจัดจ้านของสิ่งที่อยู่ด้านหลัง ให้ความรู้สึกเป็นกระจกจริง ไม่ใช่การ์ดทึบแบน */
+  /* liquid-glass: การ์ดพื้นเรียบแบบเดียวกับหน้าแรก — ผิวกระจกเหลือเฉพาะ .liquid-glass-nav ที่ลอยทับเนื้อหา */
   .liquid-glass {
-    background: linear-gradient(
-      155deg,
-      color-mix(in oklch, var(--color-surface) 90%, transparent) 0%,
-      color-mix(in oklch, var(--color-surface) 60%, transparent) 100%
-    );
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    background: var(--color-surface);
     border: 1px solid var(--color-line);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-      0 1px 2px rgba(35, 45, 35, 0.04),
-      0 24px 48px -24px rgba(35, 45, 35, 0.18);
+    box-shadow: 0 24px 48px -32px rgba(35, 45, 35, 0.18);
     position: relative;
     transition: box-shadow 0.3s ease;
   }
@@ -88,23 +76,26 @@ body {
 @layer components {
   /* ---------- ธีมหน้าเกมแข่งสด ---------- */
 
-  /* พื้นหลังนุ่มๆ โทนพาสเทล ใช้เฉพาะหน้าเกม ไม่ไปยุ่งกับหน้าแรกที่เป็นโทนมินิมอล */
+  /* พื้นหลังหน้าเกม — โทนเดียวกับหน้าแรก (เขียว/มะนาว) */
   .game-bg {
     background:
-      radial-gradient(60% 45% at 12% 8%, oklch(93% 0.07 152 / 0.9), transparent 70%),
-      radial-gradient(55% 40% at 88% 4%, oklch(94% 0.06 95 / 0.85), transparent 70%),
-      radial-gradient(70% 50% at 50% 105%, oklch(93% 0.05 230 / 0.8), transparent 70%),
+      radial-gradient(55% 40% at 0% 0%, oklch(89% 0.18 128 / 0.28), transparent 70%),
+      radial-gradient(55% 40% at 100% 100%, oklch(75% 0.12 162 / 0.22), transparent 70%),
       var(--color-canvas);
+  }
+
+  .game-bg h1,
+  .game-bg h2 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   /* การ์ดทรงป่องๆ ขอบมน เงาหนา ให้ความรู้สึกเป็นของเล่นมากกว่าเอกสาร */
   .pop-card {
     background: var(--color-surface);
-    border: 2px solid oklch(90% 0.02 152);
+    border: 1px solid var(--color-line);
     border-radius: 2rem;
-    box-shadow:
-      0 2px 0 0 oklch(88% 0.02 152),
-      0 18px 40px -20px rgba(35, 45, 35, 0.35);
+    box-shadow: 0 24px 48px -28px rgba(35, 45, 35, 0.3);
   }
 
   /* ปุ่มกดที่มีขอบล่างหนา กดแล้วยุบลง — จังหวะแบบเกม */

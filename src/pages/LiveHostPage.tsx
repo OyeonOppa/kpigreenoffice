@@ -138,7 +138,7 @@ function HostControls({
           <button
             type="button"
             onClick={() => void backend.togglePause(pin)}
-            className="rounded-full bg-ink/5 hover:bg-ink/10 px-3 py-1.5 text-ink/70 text-xs inline-flex items-center gap-1.5"
+            className="rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 text-white/85 text-xs inline-flex items-center gap-1.5"
           >
             {room.paused ? <Play size={14} /> : <Pause size={14} />}
             {room.paused ? 'เล่นต่อ' : 'พัก'}
@@ -146,7 +146,7 @@ function HostControls({
           <button
             type="button"
             onClick={() => void backend.skipPhase(pin)}
-            className="rounded-full bg-ink/5 hover:bg-ink/10 px-3 py-1.5 text-ink/70 text-xs inline-flex items-center gap-1.5"
+            className="rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 text-white/85 text-xs inline-flex items-center gap-1.5"
           >
             <Forward size={14} /> ข้าม
           </button>
@@ -166,14 +166,14 @@ function HostControls({
           <button
             type="button"
             onClick={downloadCsv}
-            className="rounded-full bg-ink/5 hover:bg-ink/10 px-3 py-1.5 text-ink/70 text-xs inline-flex items-center gap-1.5"
+            className="rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 text-white/85 text-xs inline-flex items-center gap-1.5"
           >
             <Download size={14} /> โหลดคะแนน CSV
           </button>
           <button
             type="button"
             onClick={onReset}
-            className="rounded-full bg-ink/5 hover:bg-ink/10 px-3 py-1.5 text-ink/70 text-xs"
+            className="rounded-full bg-white/10 hover:bg-white/20 px-3 py-1.5 text-white/85 text-xs"
           >
             ห้องใหม่
           </button>

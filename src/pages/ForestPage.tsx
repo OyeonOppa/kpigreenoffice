@@ -91,10 +91,10 @@ export default function ForestPage() {
 function Shell({ children, onSignOut }: { children: ReactNode; onSignOut?: () => void }) {
   return (
     <div className="game-bg min-h-dvh flex flex-col">
-      <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3 shrink-0">
+      <div className="flex items-center justify-between gap-3 bg-night text-white px-4 sm:px-6 py-3 mb-4 shrink-0">
         <a
-          href="#"
-          className="inline-flex items-center gap-1.5 text-ink/60 hover:text-ink text-sm transition-colors"
+          href="/"
+          className="inline-flex items-center gap-1.5 text-white/80 hover:text-lime text-sm transition-colors"
         >
           <Home size={16} /> หน้าแรก
         </a>
@@ -108,7 +108,7 @@ function Shell({ children, onSignOut }: { children: ReactNode; onSignOut?: () =>
             <button
               type="button"
               onClick={onSignOut}
-              className="text-ink/55 hover:text-ink text-sm transition-colors"
+              className="text-white/60 hover:text-white text-sm transition-colors"
             >
               ออกจากระบบ
             </button>
