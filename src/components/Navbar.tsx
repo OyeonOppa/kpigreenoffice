@@ -10,7 +10,7 @@ const fromAnyPage = (href: string) => (href.startsWith('#') ? `/${href}` : href)
 const PLAY_HREF = '/#games'
 
 // nav แบบ fixed ค้างอยู่บนสุดตลอด ไม่ว่าจะเลื่อนหน้าไปถึงไหน
-// ใช้ liquid-glass-nav (ผิวทึบกว่าปกติ) เพราะต้องอ่านง่ายทั้งตอนลอยทับภาพ hero และตอนอยู่บนพื้น canvas เรียบๆ
+// โทนมืดชุดเดียวกับ hero และ footer (night + lime) ทึบพอให้อ่านง่ายทั้งตอนลอยทับภาพและตอนอยู่บนพื้นสว่าง
 //
 // ไม่มีปุ่มเข้าสู่ระบบแล้ว — ล็อกอินใช้กับแคมเปญป่า 3R อย่างเดียว ซึ่งพักไว้ (หน้า #/forest มีปุ่มเข้าสู่ระบบของตัวเอง)
 // ไม่มี "ติดต่อเรา" จนกว่าจะมีข้อมูลติดต่อจริงใน FOOTER.contact
@@ -29,19 +29,16 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 py-6">
-      <nav className="liquid-glass liquid-glass-nav rounded-full max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <nav className="rounded-full max-w-5xl mx-auto pl-3 pr-3 py-2.5 flex items-center justify-between border border-white/10 bg-night/85 backdrop-blur-xl shadow-lg shadow-black/25">
         <div className="flex items-center min-w-0">
           <a href="/" className="flex items-center gap-2 min-w-0" aria-label={SITE_NAME}>
-            <img
-              src="/images/low carbon logo.webp"
-              alt=""
-              className="h-7 w-7 shrink-0 object-contain"
-            />
-            <img
-              src="/images/low carbon text.webp"
-              alt={SITE_NAME}
-              className="h-5 w-auto shrink-0"
-            />
+            {/* ไอคอนเป็นสีเขียวเข้ม จึงรองด้วยวงขาวให้เห็นชัดบนพื้นมืด */}
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white">
+              <img src="/images/low carbon logo.webp" alt="" className="h-6 w-6 object-contain" />
+            </span>
+            <span className="font-display font-semibold text-base text-white whitespace-nowrap">
+              Low Carbon <span className="text-lime">KPI</span>
+            </span>
           </a>
           <div className="hidden lg:flex items-center gap-6 ml-8">
             {NAV_LINKS.map((link) => (
@@ -59,7 +56,7 @@ export default function Navbar() {
 
         <a
           href={PLAY_HREF}
-          className="hidden lg:inline-flex group items-center gap-1.5 rounded-full bg-accent text-white px-5 py-2.5 text-sm font-semibold hover:bg-accent-deep transition-colors shrink-0"
+          className="hidden lg:inline-flex group items-center gap-1.5 rounded-full bg-lime text-night px-5 py-2.5 text-sm font-semibold hover:brightness-105 transition shrink-0"
         >
           เล่นเกม
           <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
@@ -70,7 +67,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen((v) => !v)}
           aria-label={menuOpen ? 'ปิดเมนู' : 'เปิดเมนู'}
           aria-expanded={menuOpen}
-          className="lg:hidden liquid-glass liquid-glass-nav rounded-full p-2.5 text-ink shrink-0"
+          className="lg:hidden rounded-full bg-white/10 p-2.5 text-white hover:bg-white/20 transition-colors shrink-0"
         >
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -83,7 +80,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="liquid-glass liquid-glass-nav lg:hidden max-w-5xl mx-auto mt-3 rounded-3xl p-3 flex flex-col"
+            className="border border-white/10 bg-night text-white shadow-2xl shadow-black/40 lg:hidden max-w-5xl mx-auto mt-3 rounded-3xl p-3 flex flex-col max-h-[calc(100svh-7rem)] overflow-y-auto"
           >
             {NAV_LINKS.map((link) => (
               <MobileNavItem
@@ -99,7 +96,7 @@ export default function Navbar() {
             <a
               href={PLAY_HREF}
               onClick={closeAll}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-3 text-sm font-semibold"
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-lime text-night px-4 py-3 text-sm font-semibold shrink-0"
             >
               เล่นเกม
               <ArrowRight size={15} />
@@ -128,7 +125,7 @@ function DesktopNavItem({
     return (
       <a
         href={fromAnyPage(link.href)}
-        className="text-ink/70 hover:text-ink text-sm font-medium transition-colors"
+        className="text-white/70 hover:text-lime text-sm font-medium transition-colors"
       >
         {link.label}
       </a>
@@ -145,7 +142,7 @@ function DesktopNavItem({
         type="button"
         onClick={() => (open ? onClose() : onOpen())}
         aria-expanded={open}
-        className="flex items-center gap-1 text-ink/70 hover:text-ink text-sm font-medium transition-colors"
+        className="flex items-center gap-1 text-white/70 hover:text-lime text-sm font-medium transition-colors"
       >
         {link.label}
         <ChevronDown
@@ -161,14 +158,14 @@ function DesktopNavItem({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.15 }}
-            className="liquid-glass liquid-glass-nav absolute left-0 top-full mt-3 w-64 rounded-2xl p-2 flex flex-col"
+            className="border border-white/10 bg-night text-white shadow-2xl shadow-black/40 absolute left-0 top-full mt-3 w-64 rounded-2xl p-2 flex flex-col"
           >
             {link.children.map((child) => (
               <div key={child.label} className="flex flex-col">
                 <a
                   href={fromAnyPage(child.href)}
                   onClick={onNavigate}
-                  className="text-ink/80 hover:text-ink text-sm font-medium px-3 py-2 rounded-xl hover:bg-ink/5 transition-colors"
+                  className="text-white/80 hover:text-lime text-sm font-medium px-3 py-2 rounded-xl hover:bg-white/10 transition-colors"
                 >
                   {child.label}
                 </a>
@@ -177,7 +174,7 @@ function DesktopNavItem({
                     key={sub.label}
                     href={fromAnyPage(sub.href)}
                     onClick={onNavigate}
-                    className="text-ink/60 hover:text-ink text-xs font-medium pl-7 pr-3 py-1.5 rounded-xl hover:bg-ink/5 transition-colors"
+                    className="text-white/60 hover:text-lime text-xs font-medium pl-7 pr-3 py-1.5 rounded-xl hover:bg-white/10 transition-colors"
                   >
                     {sub.label}
                   </a>
@@ -207,7 +204,7 @@ function MobileNavItem({
       <a
         href={fromAnyPage(link.href)}
         onClick={onNavigate}
-        className="text-ink/80 hover:text-ink text-sm font-medium px-4 py-3 rounded-xl hover:bg-ink/5 transition-colors"
+        className="text-white/80 hover:text-lime text-sm font-medium px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"
       >
         {link.label}
       </a>
@@ -220,7 +217,7 @@ function MobileNavItem({
         type="button"
         onClick={onToggle}
         aria-expanded={expanded}
-        className="flex items-center justify-between text-ink/80 hover:text-ink text-sm font-medium px-4 py-3 rounded-xl hover:bg-ink/5 transition-colors"
+        className="flex items-center justify-between text-white/80 hover:text-lime text-sm font-medium px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"
       >
         {link.label}
         <ChevronDown
@@ -243,7 +240,7 @@ function MobileNavItem({
                 <a
                   href={fromAnyPage(child.href)}
                   onClick={onNavigate}
-                  className="text-ink/75 hover:text-ink text-sm font-medium px-4 py-2.5 rounded-xl hover:bg-ink/5 transition-colors"
+                  className="text-white/75 hover:text-lime text-sm font-medium px-4 py-2.5 rounded-xl hover:bg-white/10 transition-colors"
                 >
                   {child.label}
                 </a>
@@ -252,7 +249,7 @@ function MobileNavItem({
                     key={sub.label}
                     href={fromAnyPage(sub.href)}
                     onClick={onNavigate}
-                    className="text-ink/60 hover:text-ink text-xs font-medium pl-8 pr-4 py-2 rounded-xl hover:bg-ink/5 transition-colors"
+                    className="text-white/60 hover:text-lime text-xs font-medium pl-8 pr-4 py-2 rounded-xl hover:bg-white/10 transition-colors"
                   >
                     {sub.label}
                   </a>

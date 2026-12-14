@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
-import { FOOTER, NAV_LINKS, SITE_NAME } from '../content'
+import { FOOTER, NAV_LINKS } from '../content'
 import { EXTERNAL_GAME_URL } from '../hiddenGames'
 import { SEO_PAGES } from '../seo/pages'
 
@@ -28,7 +28,9 @@ export default function Footer() {
           <div>
             <div className="inline-flex items-center gap-2 mb-5 rounded-full bg-white px-3 py-2">
               <img src="/images/low carbon logo.webp" alt="" className="h-7 w-7 shrink-0 object-contain" />
-              <img src="/images/low carbon text.webp" alt={SITE_NAME} className="h-5 w-auto" />
+              <span className="font-display font-semibold text-base text-white whitespace-nowrap">
+                Low Carbon <span className="text-lime">KPI</span>
+              </span>
             </div>
             <p className="text-white/60 text-sm leading-relaxed max-w-xs">{FOOTER.about}</p>
           </div>

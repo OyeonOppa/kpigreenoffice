@@ -26,7 +26,7 @@ export default function BackToTop() {
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
           aria-label="เลื่อนกลับขึ้นบนสุด"
-          className="liquid-glass liquid-glass-nav fixed bottom-6 right-6 z-40 rounded-full p-3.5 text-ink"
+          className="fixed bottom-6 right-6 z-40 rounded-full p-3.5 border border-white/15 bg-night/90 text-lime shadow-lg shadow-black/30 backdrop-blur"
         >
           <ArrowUp size={20} />
         </motion.button>
