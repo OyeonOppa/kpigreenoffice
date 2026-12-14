@@ -134,27 +134,50 @@ function LiveCard({ game }: { game: Game }) {
 
 function GameCard({ game }: { game: Game }) {
   const tone = TONE[game.id] ?? TONE['waste-sort']
+  const mascot = 'mascot' in game ? game : null
   return (
     <a
       href={game.href}
       className={`group relative h-full min-h-[240px] overflow-hidden rounded-[2rem] bg-gradient-to-br ${tone.bg} p-7 flex flex-col transition-transform duration-300 hover:-translate-y-1`}
     >
-      <span
-        className="absolute -right-3 -top-4 text-[7.5rem] leading-none opacity-90 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
-        aria-hidden
-      >
-        {game.emoji}
-      </span>
+      {!mascot && (
+        <span
+          className="absolute -right-3 -top-4 text-[7.5rem] leading-none opacity-90 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
+          aria-hidden
+        >
+          {game.emoji}
+        </span>
+      )}
       <Tags tags={game.tags} className={tone.chip} />
-      <h3 className={`relative font-display font-semibold text-2xl md:text-[1.7rem] tracking-tight leading-snug mt-auto pt-16 ${tone.ink}`}>
-        {game.title}
+      {mascot && <Mascot src={mascot.mascot ?? ''} says={mascot.mascotSays ?? ''} />}
+      <h3 className={`relative font-display font-semibold text-2xl md:text-[1.7rem] tracking-tight leading-snug ${mascot ? 'mt-2 text-center' : 'mt-auto pt-16'} ${tone.ink}`}>
+        {/* ชื่อที่รวมสองเกม ให้ขึ้นบรรทัดละเกม ไม่ให้ตัดกลางชื่อ */}
+        {mascot ? game.title.split(' · ').map((t) => <span key={t} className="block">{t}</span>) : game.title}
       </h3>
-      <p className={`relative text-sm leading-relaxed mt-2 opacity-75 ${tone.ink}`}>{game.description}</p>
-      <span className={`relative inline-flex items-center gap-1 text-sm font-semibold mt-4 ${tone.ink}`}>
+      <p className={`relative text-sm leading-relaxed mt-2 opacity-75 ${mascot ? 'text-center' : ''} ${tone.ink}`}>{game.description}</p>
+      <span className={`relative inline-flex items-center gap-1 text-sm font-semibold mt-4 ${mascot ? 'self-center rounded-full bg-emerald-900 px-6 py-3 text-white' : tone.ink}`}>
         {game.cta}
         <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
     </a>
+  )
+}
+
+/** มาสคอทลอยขึ้นลงเบาๆ พร้อมเงาที่พื้น ชี้เมาส์ที่การ์ดแล้วกระโดดดีใจ (ท่าทางอยู่ใน index.css) */
+function Mascot({ src, says }: { src: string; says: string }) {
+  return (
+    <div className="relative flex-1 flex flex-col items-center justify-center pt-8 pb-2" aria-hidden>
+      <div className="absolute top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-white/70 blur-2xl" />
+      <div className="relative">
+        <div className="mascot-hop">
+          <img src={src} alt="" width={595} height={720} loading="lazy" className="mascot-float h-52 lg:h-64 w-auto drop-shadow-xl" />
+        </div>
+        <span className="mascot-bubble absolute -right-10 top-1 whitespace-nowrap rounded-2xl rounded-bl-sm bg-white px-3 py-1.5 text-sm font-semibold text-emerald-900 shadow-lg">
+          {says}
+        </span>
+      </div>
+      <div className="mascot-shadow mt-1 h-3 w-28 rounded-[50%] bg-emerald-900/20 blur-[3px]" />
+    </div>
   )
 }
 

@@ -4,7 +4,8 @@ import { GAMES_PROMO, HERO, PARTNERS } from '../../content'
 import { SEO_PAGES } from '../../seo/pages'
 import { isHidden } from '../../hiddenGames'
 import { TICKER_FACTS } from './facts'
-import { SiteHost, SiteQr } from './shared'
+import JoinQr from '../live/JoinQr'
+import { EXTERNAL_GAME_URL } from '../../hiddenGames'
 
 // ตัวเลขใน hero นับจากของที่มีอยู่จริงบนเว็บ ไม่ใช่ผลการดำเนินงาน — เพิ่มเกม/บทความ/MOU แล้วตัวเลขขยับเอง
 const GAME_COUNT = GAMES_PROMO.items
@@ -123,13 +124,12 @@ export default function HomeHero() {
             className="hidden lg:block"
           >
             <div className="rounded-[2rem] bg-white text-ink p-5 pb-6 w-[236px] shadow-2xl shadow-black/40">
-              <SiteQr size={196} />
+              <JoinQr url={EXTERNAL_GAME_URL} size={196} alt="สแกนเพื่อเล่นเกมบนมือถือ" />
               <p className="flex items-center gap-1.5 font-semibold mt-4">
                 <Smartphone size={17} className="text-accent" />
                 {HERO.qrTitle}
               </p>
               <p className="text-ink/60 text-sm mt-0.5">{HERO.qrHint}</p>
-              <SiteHost className="block text-accent-deep text-xs font-medium mt-2 truncate" />
             </div>
           </motion.div>
         </div>

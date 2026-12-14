@@ -359,3 +359,32 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .arena-smog { animation: none; }
 }
+
+/* มาสคอทในการ์ดเกมหน้าแรก — ใช้ translate/rotate/scale แยกชั้นกัน ท่าลอยกับท่ากระโดดจึงไม่ทับกัน */
+.mascot-float { animation: mascot-float 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.mascot-shadow { animation: mascot-shadow 3.6s ease-in-out infinite; }
+.mascot-bubble { animation: mascot-bubble 3.6s ease-in-out infinite; }
+.group:hover .mascot-hop { animation: mascot-hop 0.9s ease-in-out infinite; transform-origin: 50% 100%; }
+
+@keyframes mascot-float {
+  0%, 100% { translate: 0 0; rotate: -2.5deg; }
+  50% { translate: 0 -14px; rotate: 2.5deg; }
+}
+@keyframes mascot-shadow {
+  50% { scale: 0.75; opacity: 0.55; }
+}
+@keyframes mascot-bubble {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes mascot-hop {
+  0%, 100% { translate: 0 0; scale: 1.05 0.95; }
+  45% { translate: 0 -22px; scale: 0.97 1.03; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float,
+  .mascot-shadow,
+  .mascot-bubble,
+  .group:hover .mascot-hop { animation: none; }
+}

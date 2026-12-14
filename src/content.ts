@@ -68,8 +68,9 @@ export const HERO = {
   primaryHref: '#games',
   secondaryLabel: 'เช็กคาร์บอนของคุณ',
   secondaryHref: '/carbon-calculator/',
-  qrTitle: 'สแกนเล่นบนมือถือ',
-  qrHint: 'ไม่ต้องสมัคร ไม่ต้องลงแอป',
+  // QR ใน hero พาเข้าเกมตรงๆ (ส่วน QR ท้ายหน้าเป็นของตัวเว็บ)
+  qrTitle: 'สแกนเล่นเกม',
+  qrHint: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?',
 }
 
 // ตัวชี้วัดการลดคาร์บอนของทั้งหน่วยงาน — แสดงในหมวด "ผลลัพธ์" (#dashboard) บนหน้าแรก เฉพาะเมื่อ reported = true
@@ -175,6 +176,8 @@ export const GAMES_PROMO = {
       cta: 'เล่นเลย',
       tags: ['2 เกม', 'รอบละไม่ถึง 1 นาที', 'มีอันดับ'],
       count: 2,
+      mascot: '/images/mascot.webp',
+      mascotSays: 'มาเล่นกัน!',
     },
     {
       id: 'barrier',

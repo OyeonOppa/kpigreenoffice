@@ -13,15 +13,15 @@ export default function BoothCta() {
           <div className="relative">
             <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.2em] uppercase">
               <Smartphone size={16} />
-              เล่นต่อบนมือถือ
+              เก็บเว็บนี้ไว้
             </p>
             <h2 className="font-display font-semibold text-4xl md:text-6xl tracking-tight leading-[1.15] mt-4">
-              สแกนแล้วเล่นได้เลย
+              สแกนเปิดเว็บ
               <br />
-              ไม่ต้องสมัคร
+              บนมือถือของคุณ
             </h2>
             <p className="text-night/70 text-lg mt-4 max-w-lg">
-              เปิดบนมือถือของคุณ เล่นเกม เช็กคาร์บอน แล้วชวนเพื่อนมาแข่ง
+              กลับมาเล่นเกม เช็กคาร์บอน และอ่านคลังความรู้ได้ทุกเมื่อ ไม่ต้องสมัคร
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
               <a
