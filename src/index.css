@@ -15,6 +15,23 @@
   --color-line: oklch(89% 0.012 152); /* เส้นขอบบางๆ */
   --color-accent: oklch(53% 0.15 152); /* เขียวมรกต — สีเน้นหลัก ปรับให้ตัวหนังสือขาวบนพื้นนี้ผ่าน WCAG AA (4.5:1) */
   --color-accent-deep: oklch(38% 0.12 152); /* เขียวเข้ม ใช้กับตัวหนังสือบนพื้นขาว */
+
+  /* โทนมืดของหน้าแรก (hero / รู้หรือไม่ / footer) — เขียวเกือบดำ ไม่ใช่ดำล้วน ให้ยังเป็นธีมเดียวกับโทนสว่าง */
+  --color-night: oklch(20% 0.035 162);
+  --color-night-soft: oklch(26% 0.04 162);
+  /* เขียวมะนาว ใช้เน้นบนพื้นมืดเท่านั้น — บนพื้นขาวตัวหนังสือสีนี้อ่านไม่ออก */
+  --color-lime: oklch(89% 0.18 128);
+
+  --animate-marquee: marquee 70s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 html {
@@ -110,6 +127,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
   .game-bg *,
   .pop-card * {
     animation-duration: 0.01ms !important;

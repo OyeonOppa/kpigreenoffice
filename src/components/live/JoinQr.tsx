@@ -5,11 +5,13 @@ interface JoinQrProps {
   url: string
   size?: number
   className?: string
+  /** ข้อความแทนรูป — ค่าเริ่มต้นเป็นของห้องแข่ง หน้าอื่นที่ใช้ QR ส่งของตัวเองมา */
+  alt?: string
 }
 
 // QR code สำหรับสแกนเข้าห้อง — เรนเดอร์เป็น data URL ในเครื่อง ไม่มีการยิงไปเซิร์ฟเวอร์ภายนอก
 // (บาง service QR ออนไลน์แอบล็อก URL ที่คนสแกน อันนี้เจนฝั่งไคลเอนต์ล้วน ไม่มีใครเห็น)
-export default function JoinQr({ url, size = 220, className = '' }: JoinQrProps) {
+export default function JoinQr({ url, size = 220, className = '', alt }: JoinQrProps) {
   const [dataUrl, setDataUrl] = useState<string | null>(null)
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export default function JoinQr({ url, size = 220, className = '' }: JoinQrProps)
   return (
     <img
       src={dataUrl}
-      alt={`สแกนเพื่อเข้าห้องแข่งที่ ${url}`}
+      alt={alt ?? `สแกนเพื่อเข้าห้องแข่งที่ ${url}`}
       width={size}
       height={size}
       className={`rounded-2xl ${className}`}

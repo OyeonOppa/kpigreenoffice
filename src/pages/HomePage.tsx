@@ -1,40 +1,30 @@
 import Navbar from '../components/Navbar'
-import HeroSection from '../components/HeroSection'
-import QuickActionsSection from '../components/QuickActionsSection'
-import AboutSection from '../components/AboutSection'
-import FeaturedVideoSection from '../components/FeaturedVideoSection'
-import ClimateSection from '../components/ClimateSection'
-import ThreeRSection from '../components/ThreeRSection'
-import WasteSection from '../components/WasteSection'
-import GamesPromoSection from '../components/GamesPromoSection'
-import PhilosophySection from '../components/PhilosophySection'
-import ServicesSection from '../components/ServicesSection'
-import MediaSection from '../components/MediaSection'
-import PartnersSection from '../components/PartnersSection'
+import HomeHero from '../components/home/HomeHero'
+import GamesBento from '../components/home/GamesBento'
+import FactsBento from '../components/home/FactsBento'
+import { PartnersSection, PolicySection } from '../components/home/WhatWeDo'
+import InfographicStrip from '../components/home/InfographicStrip'
+import BoothCta, { OrgImpactSection } from '../components/home/BoothCta'
 import Footer from '../components/Footer'
 import BackToTop from '../components/BackToTop'
 
-// ลำดับ section ตรงกับลำดับเมนูใน NAV_LINKS:
-//   นโยบาย (#about → #goals → #actions) · Knowledge (#climate → #three-r → #waste → #media)
-//   Game (#games) · ความร่วมมือ (#partners)
-// "ผลลัพธ์ของทั้งองค์กร" (#dashboard) ย้ายเข้าไปอยู่ใน HeroSection แล้ว —
-// hero เป็นภาพรวมพลังองค์กรทั้งหมด ทั้งป่า 3R และคาร์บอนที่ลดได้จริง
+// หน้าแรกจัดสำหรับงานบูธ: เปิดด้วยของที่มีจริงและเล่นได้ทันที แล้วค่อยเป็นข้อมูลและสิ่งที่องค์กรทำ
+//   hero (#top) → เกม (#games) → รู้หรือไม่ (#facts) → นโยบาย+อาคารต้นแบบ (#about)
+//   → MOU (#partners) → ผลลัพธ์ (#dashboard, เฉพาะเมื่อมีรายงาน) → อินโฟกราฟิก (#infographics)
+//   → ชวนสแกนเล่นต่อ (#play) → footer (#contact)
+// ส่วนที่ยังไม่มีข้อมูลจริง (ผลลัพธ์ ข่าว วิดีโอ ข้อมูลติดต่อ) ไม่โชว์บนหน้านี้จนกว่าจะมีของ
 export default function HomePage() {
   return (
     <main className="bg-canvas min-h-screen">
       <Navbar />
-      <HeroSection />
-      <QuickActionsSection />
-      <AboutSection />
-      <FeaturedVideoSection />
-      <ClimateSection />
-      <ThreeRSection />
-      <WasteSection />
-      <GamesPromoSection />
-      <PhilosophySection />
-      <ServicesSection />
-      <MediaSection />
+      <HomeHero />
+      <GamesBento />
+      <FactsBento />
+      <PolicySection />
       <PartnersSection />
+      <OrgImpactSection />
+      <InfographicStrip />
+      <BoothCta />
       <Footer />
       <BackToTop />
     </main>

@@ -9,33 +9,30 @@ const LINK_GROUPS = [
 
 export default function Footer() {
   // ช่องที่ยังไม่มีข้อมูลจริงจะไม่ถูกแสดง — ไม่โชว์เบอร์/อีเมลปลอมบนเว็บจริง
+  // ถ้ายังไม่มีสักช่อง ไม่โชว์คอลัมน์ "ติดต่อเรา" เลย แทนที่จะขึ้นว่า "อยู่ระหว่างปรับปรุง"
   const { address, phone, email } = FOOTER.contact
   const hasContact = Boolean(address || phone || email)
 
   return (
-    <footer id="contact" className="bg-canvas border-t border-line px-6 pt-16 pb-8 scroll-mt-24">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+    <footer id="contact" className="bg-night text-white px-6 pt-20 pb-10 scroll-mt-24">
+      <div className="max-w-7xl mx-auto">
+        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-10 mb-14 ${hasContact ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <img
-                src="/images/low carbon logo.webp"
-                alt=""
-                className="h-7 w-7 shrink-0 object-contain"
-              />
+            <div className="inline-flex items-center gap-2 mb-5 rounded-full bg-white px-3 py-2">
+              <img src="/images/low carbon logo.webp" alt="" className="h-7 w-7 shrink-0 object-contain" />
               <img src="/images/low carbon text.webp" alt={SITE_NAME} className="h-5 w-auto" />
             </div>
-            <p className="text-ink/65 text-sm leading-relaxed max-w-xs">{FOOTER.about}</p>
+            <p className="text-white/60 text-sm leading-relaxed max-w-xs">{FOOTER.about}</p>
           </div>
 
           <div>
-            <p className="text-ink font-medium text-sm mb-4">เมนู</p>
+            <p className="text-white font-medium text-sm mb-4">เมนู</p>
             <ul className="flex flex-col gap-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href.startsWith('#') ? `/${link.href}` : link.href}
-                    className="text-ink/65 hover:text-ink text-sm transition-colors"
+                    className="text-white/60 hover:text-lime text-sm transition-colors"
                   >
                     {link.label}
                   </a>
@@ -46,11 +43,11 @@ export default function Footer() {
 
           {LINK_GROUPS.map((group) => (
             <div key={group.title}>
-              <p className="text-ink font-medium text-sm mb-4">{group.title}</p>
+              <p className="text-white font-medium text-sm mb-4">{group.title}</p>
               <ul className="flex flex-col gap-2.5">
                 {SEO_PAGES.filter((p) => group.kinds.includes(p.kind)).map((p) => (
                   <li key={p.path}>
-                    <a href={p.path} className="text-ink/65 hover:text-ink text-sm transition-colors">
+                    <a href={p.path} className="text-white/60 hover:text-lime text-sm transition-colors">
                       {p.name}
                     </a>
                   </li>
@@ -59,40 +56,38 @@ export default function Footer() {
             </div>
           ))}
 
-          <div>
-            <p className="text-ink font-medium text-sm mb-4">ติดต่อเรา</p>
-            {hasContact ? (
-              <ul className="flex flex-col gap-2.5 text-ink/65 text-sm">
-                {FOOTER.contact.address && (
+          {hasContact && (
+            <div>
+              <p className="text-white font-medium text-sm mb-4">ติดต่อเรา</p>
+              <ul className="flex flex-col gap-2.5 text-white/60 text-sm">
+                {address && (
                   <li className="flex items-start gap-2">
-                    <MapPin size={15} className="mt-0.5 shrink-0" /> {FOOTER.contact.address}
+                    <MapPin size={15} className="mt-0.5 shrink-0" /> {address}
                   </li>
                 )}
-                {FOOTER.contact.phone && (
+                {phone && (
                   <li className="flex items-center gap-2">
                     <Phone size={15} className="shrink-0" />
-                    <a href={`tel:${FOOTER.contact.phone}`} className="hover:text-ink transition-colors">
-                      {FOOTER.contact.phone}
+                    <a href={`tel:${phone}`} className="hover:text-lime transition-colors">
+                      {phone}
                     </a>
                   </li>
                 )}
-                {FOOTER.contact.email && (
+                {email && (
                   <li className="flex items-center gap-2">
                     <Mail size={15} className="shrink-0" />
-                    <a href={`mailto:${FOOTER.contact.email}`} className="hover:text-ink transition-colors">
-                      {FOOTER.contact.email}
+                    <a href={`mailto:${email}`} className="hover:text-lime transition-colors">
+                      {email}
                     </a>
                   </li>
                 )}
               </ul>
-            ) : (
-              <p className="text-ink/55 text-sm">{FOOTER.contactPending}</p>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
-        <div className="border-t border-line pt-6">
-          <p className="text-ink/65 text-xs text-center">{FOOTER.copyright}</p>
+        <div className="border-t border-white/10 pt-6">
+          <p className="text-white/45 text-xs text-center">{FOOTER.copyright}</p>
         </div>
       </div>
     </footer>

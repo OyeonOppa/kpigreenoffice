@@ -3,41 +3,6 @@
 
 export const SITE_NAME = 'Low Carbon KPI' // TODO: ข้อมูลจริงจากหน่วยงาน
 
-// true = ใช้รูปนิ่งแทนวิดีโอทุกจุด (ยังไม่มีไฟล์วิดีโอจริง)
-// false = กลับไปใช้วิดีโอ (VIDEO_URLS) ตามปกติ
-export const USE_STATIC_IMAGES = true
-
-// วิดีโอ placeholder จากเทมเพลตเดิม (CloudFront ภายนอก อาจถูกลบได้)
-// TODO: เปลี่ยนเป็นวิดีโอของหน่วยงานเอง
-export const VIDEO_URLS = {
-  hero: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_074625_a81f018a-956b-43fb-9aee-4d1508e30e6a.mp4',
-  featured:
-    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260402_054547_9875cfc5-155a-4229-8ec8-b7ba7125cbf8.mp4',
-  philosophy:
-    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260307_083826_e938b29f-a43a-41ec-a153-3d4730578ab8.mp4',
-  serviceEnergy:
-    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4',
-  serviceWaste:
-    'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_151826_c7218672-6e92-402c-9e45-f1e0f454bdc4.mp4',
-}
-
-// รูปนิ่ง placeholder — ใช้ตอน USE_STATIC_IMAGES = true
-// วางไฟล์จริงไว้ที่ public/images/<ชื่อไฟล์> แล้วแก้ path ด้านล่างนี้
-// TODO: เปลี่ยนเป็นรูปของหน่วยงานเอง
-// แนวภาพที่แนะนำต่อไฟล์ (ดูรายละเอียดเพิ่มในคำตอบแชท):
-//  hero            — ท้องฟ้าโปร่งใส/ตึกสำนักงานสีเขียว มุมกว้าง โทนสว่างมีความหวัง
-//  featured        — คนทำงานในออฟฟิศที่มีต้นไม้/แสงธรรมชาติ กำลังทำพฤติกรรมลดคาร์บอน
-//  philosophy      — แผงโซลาร์เซลล์บนหลังคา หรือมุมสูงพื้นที่สีเขียวผสมเมือง
-//  serviceEnergy   — หลอดไฟ/มิเตอร์ไฟฟ้า/คนกดปิดสวิตช์ สื่อการประหยัดพลังงาน
-//  serviceWaste    — ถังขยะแยกสีจัดเรียงเป็นระเบียบ หรือมือกำลังแยกขยะรีไซเคิล
-export const IMAGE_URLS = {
-  hero: '/images/hero.webp',
-  featured: '/images/featured.webp',
-  philosophy: '/images/philosophy.webp',
-  serviceEnergy: '/images/service-energy.webp',
-  serviceWaste: '/images/service-waste.webp',
-}
-
 export type NavChild = {
   label: string
   href: string
@@ -50,72 +15,55 @@ export type NavLink = {
   children?: NavChild[]
 }
 
-// ทุก href ต้องมี section รองรับจริงบนหน้าแรก — id ที่ใช้อยู่ตอนนี้:
-//   #about #goals #actions | #climate #calculator #three-r #waste
-//   #media #media-news #media-video #media-infographic
-//   #games #waste-game | #partners #dashboard | #contact
+// ทุก href แบบ #id ต้องมี section รองรับจริงบนหน้าแรก — id ที่ใช้อยู่ตอนนี้ (ดู pages/HomePage.tsx):
+//   #games #facts #about #partners #infographics #play | #contact (footer)
+//   #dashboard มีเฉพาะตอน ORG_IMPACT.reported = true
 // ส่วน #/forest กับ #/live เป็นหน้าแยก (ดู App.tsx)
 export const NAV_LINKS: NavLink[] = [
   {
-    label: 'นโยบาย',
-    href: '#about',
-    children: [
-      { label: 'นโยบายและกรอบการทำงาน', href: '#about' },
-      { label: 'แนวทางของเรา', href: '#goals' },
-      { label: 'มาตรการหลัก', href: '#actions' },
-    ],
-  },
-  {
-    label: 'Knowledge',
-    href: '#climate',
-    children: [
-      {
-        label: 'Climate Change',
-        href: '#climate',
-        children: [{ label: 'Carbon Footprint Calculator', href: '/carbon-calculator/' }],
-      },
-      { label: 'คลังความรู้ทั้งหมด', href: '/knowledge/' },
-      { label: 'หลัก 3R', href: '/knowledge/3r/' },
-      { label: 'ถังขยะ 4 สี', href: '/knowledge/waste-sorting/' },
-      { label: 'ขยะย่อยสลายนานแค่ไหน', href: '/knowledge/waste-decomposition-time/' },
-      { label: 'อาหารกับคาร์บอน', href: '/knowledge/food-carbon-footprint/' },
-      {
-        label: 'ผลงานของสำนัก / วิทยาลัย',
-        href: '#media',
-        children: [
-          { label: 'ข่าวสาร', href: '#media-news' },
-          { label: 'วิดีโอ', href: '#media-video' },
-          { label: 'อินโฟกราฟิก', href: '#media-infographic' },
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Game',
+    label: 'เกม',
     href: '/games/',
     children: [
       { label: 'เกมทั้งหมด', href: '/games/' },
-      { label: 'ป่า 3R ปลูกต้นไม้', href: '#/forest' },
-      { label: 'ประลองแยกขยะ', href: '#/live' },
-      { label: 'เกมแยกขยะลงถัง', href: '#waste-game' },
+      { label: 'ประลองแยกขยะ (เล่นพร้อมกัน)', href: '#/live' },
+      { label: 'ฝ่าด่านลดคาร์บอน', href: '/games/barrier/' },
+      { label: 'ส่งต่อขยะ', href: '/games/pass-trash/' },
+      { label: 'ตรวจออฟฟิศก่อนกลับบ้าน', href: '/games/office-energy/' },
+      { label: 'ย่อยนานแค่ไหน?', href: '/games/decompose/' },
+    ],
+  },
+  {
+    label: 'ความรู้',
+    href: '/knowledge/',
+    children: [
+      { label: 'คลังความรู้ทั้งหมด', href: '/knowledge/' },
+      { label: 'ขยะย่อยสลายนานแค่ไหน', href: '/knowledge/waste-decomposition-time/' },
+      { label: 'อาหารกับคาร์บอน', href: '/knowledge/food-carbon-footprint/' },
+      { label: 'ถังขยะ 4 สี', href: '/knowledge/waste-sorting/' },
+      { label: 'หลัก 3R', href: '/knowledge/3r/' },
       { label: 'คำนวณคาร์บอนฟุตพริ้นท์', href: '/carbon-calculator/' },
     ],
   },
+  { label: 'สิ่งที่เราทำ', href: '#about' },
   { label: 'ความร่วมมือ', href: '#partners' },
-  { label: 'ผลลัพธ์', href: '#dashboard' },
+  { label: 'สื่อความรู้', href: '#infographics' },
 ]
 
 export const HERO = {
+  eyebrow: 'สถาบันพระปกเกล้า · Low Carbon KPI',
   headingMain: 'องค์กรคาร์บอนต่ำ',
   headingAccent: 'เริ่มที่เรา',
-  subtitle:
-    'แนวทางการลดการปล่อยก๊าซเรือนกระจกของหน่วยงาน ตั้งแต่การใช้พลังงานในสำนักงาน ไปจนถึงเป้าหมายระยะยาวที่วัดผลได้จริง',
-  ctaLabel: 'ดูนโยบายของเรา',
-  ctaHref: '#about',
-  contactLabel: 'ติดต่อเรา',
+  // สองบรรทัด — จอกว้างขึ้นบรรทัดใหม่ตรงนี้ ไม่ให้เบราว์เซอร์ตัดกลางคำไทย
+  subtitle: ['ลดคาร์บอนได้จากเรื่องใกล้ตัวในที่ทำงาน', 'เล่นเกม เช็กคาร์บอนของตัวเอง และดูว่าเรากำลังทำอะไรอยู่'],
+  primaryLabel: 'เริ่มเล่นเกม',
+  primaryHref: '#games',
+  secondaryLabel: 'เช็กคาร์บอนของคุณ',
+  secondaryHref: '/carbon-calculator/',
+  qrTitle: 'สแกนเล่นบนมือถือ',
+  qrHint: 'ไม่ต้องสมัคร ไม่ต้องลงแอป',
 }
 
-// ตัวชี้วัดการลดคาร์บอนของทั้งหน่วยงาน — แสดงในหมวด "ผลลัพธ์" (#dashboard)
+// ตัวชี้วัดการลดคาร์บอนของทั้งหน่วยงาน — แสดงในหมวด "ผลลัพธ์" (#dashboard) บนหน้าแรก เฉพาะเมื่อ reported = true
 //
 // reported = false คือยังไม่มีรายงานรอบแรก หน้าเว็บจะโชว์ "ชื่อตัวชี้วัด + รอรายงานรอบแรก"
 // แทนที่จะโชว์ตัวเลข เพราะหน้านี้คนนอกอ่านแล้วเชื่อว่าเป็นผลจริงของหน่วยงาน
@@ -177,88 +125,94 @@ export const ORG_IMPACT = {
   ],
 }
 
-// การ์ดทางลัดใต้ hero — icon กำหนดใน QuickActionsSection ตาม id
-// เรียงตามสิ่งที่อยากให้คนกดก่อน: สองแคมเปญที่ลงมือทำได้จริงมาก่อนเนื้อหาอ่านอย่างเดียว
-// จำนวนควรเป็นผลคูณของ 4 เพราะกริดเป็น 2/4 คอลัมน์
-export const QUICK_ACTIONS = [
-  { id: 'forest', label: 'ป่า 3R ของฉัน', href: '#/forest' },
-  { id: 'live', label: 'ประลองแยกขยะ', href: '#/live' },
-  { id: 'calculator', label: 'คำนวณคาร์บอน', href: '/carbon-calculator/' },
-  { id: 'game', label: 'เกมแยกขยะ', href: '#waste-game' },
-  { id: 'policy', label: 'นโยบายของเรา', href: '#about' },
-  { id: 'bins', label: 'ถังขยะ 4 สี', href: '/knowledge/waste-sorting/' },
-  { id: 'media', label: 'ผลงานของสำนัก', href: '#media' },
-  { id: 'dashboard', label: 'ผลลัพธ์', href: '#dashboard' },
-] as const
-
-// การ์ดโปรโมทกิจกรรม interactive ในเว็บ
+// การ์ดโปรโมทกิจกรรม interactive ในเว็บ — หน้าแรกจัดเป็น bento (ดู components/home/GamesBento.tsx)
+// id ใช้เลือกโทนสีของการ์ดบนหน้าแรก, tags = ป้ายสั้นๆ บอกรูปแบบการเล่น (ต้องตรงกับเกมจริง)
+// home: false = ไม่โชว์บนหน้าแรก (ป่า 3R พักไว้ก่อน แต่ยังอยู่ในหน้ารวมเกม /games/)
 export const GAMES_PROMO = {
-  label: 'ลองเล่นดู',
-  heading: 'เรียนรู้ผ่านการลงมือทำ',
+  label: 'เล่นแล้วรู้',
+  heading: 'เรียนรู้ผ่านเกม เล่นได้ทันที',
+  intro: 'ไม่ต้องสมัคร ไม่ต้องลงแอป เปิดบนมือถือหรือคอมพิวเตอร์ก็เล่นได้',
   items: [
     {
+      id: 'forest',
+      home: false,
       emoji: '🌳',
       title: 'ป่า 3R ปลูกต้นไม้ด้วยการลงมือทำ',
       description:
         'ทุกคนมีต้นไม้ของตัวเองคนละต้น บันทึกกิจกรรมลดใช้/ใช้ซ้ำ/แยกขยะแล้วได้แต้ม แต้มทำให้ต้นโตขึ้น และไปรวมเป็นสวนของสำนัก',
       href: '/#/forest',
       cta: 'ดูต้นของฉัน',
-      featured: true,
+      tags: ['บุคลากร'],
     },
     {
+      id: 'live',
       emoji: '🏆',
-      title: 'ประลองแยกขยะ เล่นพร้อมกันทั้งหน่วยงาน',
+      title: 'ประลองแยกขยะ',
       description:
-        'ลากขยะลงถังให้ถูกและให้ไว 10 ข้อ ข้อละ 10 วินาที ตอบไวได้คะแนนเยอะกว่า จบเกมประกาศ 10 อันดับ (สแกน QR หรือกรอก PIN เข้าเล่นได้เลย)',
+        'ลากขยะลงถังให้ถูกและให้ไว 10 ข้อ ข้อละ 10 วินาที ตอบไวได้คะแนนเยอะกว่า จบเกมประกาศ 10 อันดับ สแกน QR หรือกรอก PIN เข้าเล่นได้เลย',
       href: '/#/live',
       cta: 'เข้าห้องแข่ง',
-      featured: true,
+      hostHref: '/#/live/host',
+      hostCta: 'เปิดจอกลาง (ผู้จัด)',
+      tags: ['เล่นพร้อมกันหลายคน', '10 ข้อ'],
     },
     {
+      id: 'barrier',
       emoji: '🔑',
-      title: 'ฝ่าด่านลดคาร์บอน เกมไพ่ผลักดัน vs ต่อต้าน',
+      title: 'ฝ่าด่านลดคาร์บอน',
       description:
-        'วางมาตรการลดคาร์บอนให้รอดจากด่านอุปสรรค ด่านแต่ละแบบแก้ด้วยกุญแจที่ตรงกัน เลือกเล่นได้ทั้งฝั่งผลักดันและฝั่งต่อต้าน เล่นกับบอท',
+        'เกมไพ่ผลักดัน vs ต่อต้าน วางมาตรการลดคาร์บอนให้รอดจากด่านอุปสรรค ด่านแต่ละแบบแก้ด้วยกุญแจที่ตรงกัน',
       href: '/games/barrier/',
       cta: 'เล่นเลย',
+      tags: ['เกมไพ่', 'เล่นกับบอท'],
     },
     {
+      id: 'pass-trash',
       emoji: '↪️',
-      title: 'ส่งต่อขยะ เกมโกหก-จับโกหก',
+      title: 'ส่งต่อขยะ',
       description:
-        'ส่งไพ่ขยะคว่ำให้เพื่อน พร้อมบอกว่าทิ้งถังไหน จะจริงหรือโกหกก็ได้ ทายผิดต้องเก็บขยะไว้เอง เล่นกับบอท 3–6 คน',
+        'ส่งไพ่ขยะคว่ำให้เพื่อน บอกว่าทิ้งถังไหน จะจริงหรือโกหกก็ได้ ทายผิดต้องเก็บขยะไว้เอง',
       href: '/games/pass-trash/',
       cta: 'เล่นเลย',
+      tags: ['เกมไพ่', 'บอท 3–6 คน'],
     },
     {
+      id: 'office-energy',
       emoji: '🔦',
       title: 'ตรวจออฟฟิศก่อนกลับบ้าน',
       description:
-        'เดินตรวจห้องที่สุ่มมา ปิดของที่เปิดทิ้งไว้โดยไม่มีคนใช้ แต่ห้ามปิดของที่ต้องเปิดตลอด เช่น เซิร์ฟเวอร์ ตู้เย็น ป้ายทางออก เล่นคนเดียว มีเฉลยทุกจุด',
+        'ปิดของที่เปิดทิ้งไว้โดยไม่มีคนใช้ แต่ห้ามปิดของที่ต้องเปิดตลอด เช่น เซิร์ฟเวอร์ ตู้เย็น ป้ายทางออก',
       href: '/games/office-energy/',
       cta: 'เล่นเลย',
+      tags: ['เล่นคนเดียว', 'มีเฉลยทุกจุด'],
     },
     {
+      id: 'decompose',
       emoji: '⏳',
-      title: 'ย่อยนานแค่ไหน? เรียงขยะตามเวลาย่อยสลาย',
+      title: 'ย่อยนานแค่ไหน?',
       description:
-        'ถ้าขยะหลุดลงทะเล อะไรย่อยเร็ว อะไรอยู่นานเป็นร้อยปี? เรียงการ์ด 25 ใบให้ถูก เล่นคนเดียวหรือแข่งกับบอท พร้อมเฉลยและที่มาของข้อมูล',
+        'ถ้าขยะหลุดลงทะเล อะไรย่อยเร็ว อะไรอยู่นานเป็นร้อยปี? เรียงการ์ดให้ถูก พร้อมเฉลยและที่มาของข้อมูล',
       href: '/games/decompose/',
       cta: 'เล่นเลย',
+      tags: ['25 การ์ด', 'คนเดียว / แข่งบอท'],
     },
     {
+      id: 'waste-sort',
       emoji: '🗑️',
-      title: 'เกมแยกขยะ ทิ้งให้ถูกถัง',
-      description: 'ทดสอบว่าคุณแยกขยะถูกถังแค่ไหนใน 8 ข้อ เล่นคนเดียวได้ทุกเมื่อ',
+      title: 'ทิ้งให้ถูกถัง',
+      description: 'ทดสอบว่าคุณแยกขยะลงถัง 4 สีได้ถูกแค่ไหน',
       href: '/knowledge/waste-sorting/#waste-game',
       cta: 'เล่นเลย',
+      tags: ['8 ข้อ', 'เล่นคนเดียว'],
     },
     {
+      id: 'calculator',
       emoji: '🌍',
-      title: 'เครื่องคำนวณคาร์บอนฟุตพรินต์',
-      description: 'ตอบ 6 คำถาม รู้ทันทีว่าปีนึงคุณปล่อยคาร์บอนกี่ตัน',
+      title: 'ปีหนึ่งคุณปล่อยคาร์บอนกี่ตัน?',
+      description: 'ตอบ 6 คำถามเรื่องการเดินทาง อาหาร และค่าไฟ แล้วรู้ผลทันที พร้อมเทียบเป็นจำนวนต้นไม้',
       href: '/carbon-calculator/',
       cta: 'คำนวณเลย',
+      tags: ['6 คำถาม', 'รู้ผลทันที'],
     },
   ],
 }
@@ -266,7 +220,7 @@ export const GAMES_PROMO = {
 export const FOOTER = {
   about:
     'เว็บไซต์โครงการสถาบันคาร์บอนต่ำ (Low Carbon KPI) ของสถาบันพระปกเกล้า รวมความรู้ มาตรการ และเครื่องมือช่วยลดการปล่อยก๊าซเรือนกระจก',
-  // ช่องไหนยังไม่มีข้อมูลจริงให้ปล่อยเป็นสตริงว่าง — Footer จะไม่แสดงบรรทัดนั้นเลย
+  // ช่องไหนยังไม่มีข้อมูลจริงให้ปล่อยเป็นสตริงว่าง — Footer จะไม่แสดงบรรทัดนั้น (ว่างทุกช่อง = ไม่มีคอลัมน์ติดต่อเลย)
   // ดีกว่าโชว์เบอร์/อีเมลปลอมบนเว็บจริงแล้วมีคนโทรหรือส่งเมลไปตามนั้น
   // TODO: ข้อมูลจริงจากหน่วยงาน — ที่อยู่ เบอร์โทร อีเมล
   contact: {
@@ -274,7 +228,6 @@ export const FOOTER = {
     phone: '',
     email: '',
   },
-  contactPending: 'อยู่ระหว่างปรับปรุงข้อมูลติดต่อ',
   copyright: `© ${new Date().getFullYear()} ${SITE_NAME} — สงวนลิขสิทธิ์`,
 }
 
@@ -314,56 +267,6 @@ export const ABOUT = {
       body: 'ให้ความรู้และเปิดพื้นที่ให้ทุกคนลงมือทำแล้วเห็นผลของตัวเอง ผ่านกิจกรรมและเครื่องมือบนเว็บนี้',
     },
   ],
-}
-
-export const FEATURED = {
-  label: 'แนวทางของเรา',
-  body: 'การลดคาร์บอนไม่ได้เริ่มจากโครงการใหญ่ แต่เริ่มจากพฤติกรรมประจำวันในสำนักงาน ทั้งการใช้ไฟฟ้า น้ำ กระดาษ และการเดินทาง เมื่อทุกคนปรับพร้อมกัน ผลลัพธ์จึงวัดได้จริง',
-  buttonLabel: 'ดูเป้าหมาย',
-  buttonHref: '#goals',
-}
-
-export const PHILOSOPHY = {
-  headingMain: 'ลดคาร์บอน',
-  headingAccent: 'x',
-  headingEnd: 'ยั่งยืน',
-  blocks: [
-    {
-      label: 'ลดการใช้พลังงาน',
-      body: 'ปรับปรุงระบบไฟฟ้าและเครื่องปรับอากาศในอาคาร เลือกใช้อุปกรณ์ประหยัดพลังงาน และติดตามการใช้พลังงานรายเดือนเพื่อหาจุดที่ลดได้เพิ่ม',
-    },
-    {
-      label: 'สู่เป้าหมายระยะยาว',
-      body: 'จัดทำแผนงานลดก๊าซเรือนกระจกพร้อมตัวชี้วัดที่ชัดเจน วัดผลการปล่อยคาร์บอนขององค์กรอย่างสม่ำเสมอ และรายงานความคืบหน้าอย่างโปร่งใส',
-    },
-  ],
-}
-
-// ---------- Climate Change ----------
-
-export const CLIMATE = {
-  label: 'Climate Change',
-  heading: 'รู้จักการเปลี่ยนแปลงสภาพภูมิอากาศ',
-  intro:
-    'ก๊าซเรือนกระจกที่มนุษย์ปล่อยออกมา ทำให้อุณหภูมิเฉลี่ยของโลกสูงขึ้นต่อเนื่อง การเข้าใจสาเหตุและผลกระทบคือจุดเริ่มต้นของการลงมือแก้',
-  causes: {
-    title: 'สาเหตุหลัก',
-    items: [
-      'การเผาไหม้เชื้อเพลิงฟอสซิล — ไฟฟ้า การเดินทาง อุตสาหกรรม',
-      'การตัดไม้ทำลายป่า ทำให้แหล่งดูดซับคาร์บอนลดลง',
-      'ภาคเกษตรและปศุสัตว์ ปล่อยก๊าซมีเทนปริมาณมาก',
-      'ขยะและของเสียที่ย่อยสลายแบบไร้อากาศ',
-    ],
-  },
-  impacts: {
-    title: 'ผลกระทบ',
-    items: [
-      'อุณหภูมิเฉลี่ยสูงขึ้น คลื่นความร้อนถี่และรุนแรงขึ้น',
-      'ระดับน้ำทะเลสูงขึ้น กระทบพื้นที่ชายฝั่ง',
-      'สภาพอากาศสุดขั้ว — น้ำท่วม ภัยแล้ง พายุรุนแรง',
-      'ระบบนิเวศและความมั่นคงทางอาหารถูกคุกคาม',
-    ],
-  },
 }
 
 export const CALCULATOR = {
@@ -565,6 +468,8 @@ export type MouEntry = {
   cooperation: string[]
   // ผลลัพธ์ที่คาดว่าจะได้รับ (ถ้ามี)
   outcomes?: string[]
+  // ป้ายสั้นบนการ์ดหน้าแรก — สรุปจาก cooperation ข้างบน ห้ามเติมเรื่องที่ไม่มีในนั้น
+  highlights: string[]
 }
 
 export const PARTNERS = {
@@ -583,6 +488,7 @@ export const PARTNERS = {
     {
       partner: 'MOU กับ ปตท.',
       image: '/images/mou-ptt.webp',
+      highlights: ['โซลาร์เซลล์', 'แบตเตอรี่กักเก็บพลังงาน (BESS)', 'บริหารจัดการพลังงานและน้ำ', 'EV Charger'],
       imageAlt: 'พิธีลงนาม MOU ระหว่างรัฐสภากับ ปตท.',
       cooperation: [
         'ระบบผลิตไฟฟ้าจากพลังงานแสงอาทิตย์ (Solar Power)',
@@ -600,6 +506,7 @@ export const PARTNERS = {
       partner:
         'MOU มหาวิทยาลัยเชียงใหม่ และมหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ',
       image: '/images/mou-university.webp',
+      highlights: ['ศูนย์บริหารจัดการขยะมูลฝอยอย่างยั่งยืน', 'รัฐสภาปลอดขยะ', 'หมักขยะอินทรีย์เป็นพลังงาน'],
       imageAlt:
         'พิธีลงนาม MOU ระหว่างรัฐสภากับมหาวิทยาลัยเชียงใหม่และ มจพ.',
       cooperation: [
@@ -610,6 +517,7 @@ export const PARTNERS = {
     {
       partner: 'MOU ธนารักษ์พัฒนาสินทรัพย์ จำกัด (ธพส.)',
       image: '/images/mou-dad.webp',
+      highlights: ['จัดการขยะร่วมกันในศูนย์ราชการฯ', 'BCG Model', '3Rs', 'ESG'],
       imageAlt: 'พิธีลงนาม MOU ระหว่างรัฐสภากับ ธพส.',
       cooperation: [
         'ทุกหน่วยงานจะร่วมกันจัดการขยะภายในศูนย์ราชการเฉลิมพระเกียรติฯ ภายใต้กรอบการพัฒนาเศรษฐกิจสู่การพัฒนาที่ยั่งยืน (BCG Model) แนวคิดการใช้ทรัพยากรอย่างคุ้มค่า (Reduce Reuse and Recycle: 3Rs)',
@@ -617,41 +525,6 @@ export const PARTNERS = {
       ],
     },
   ] as MouEntry[],
-}
-
-// ---------- Dashboard ----------
-
-// หมวด "ผลลัพธ์" (#dashboard) — ตัวเลขทั้งหมดอ่านจาก ORG_IMPACT ที่เดียว
-// เดิมที่นี่เก็บตัวเลขชุดของตัวเอง แล้วขัดกับตัวเลขใน hero (4,820 kg CO₂e vs 52.8 ตัน CO₂e
-// และ 220 ต้น vs 5,200 ต้น) — คนอ่านหน้าเดียวกันเจอสองคำตอบ จึงเหลือแหล่งเดียว
-export const DASHBOARD = {
-  // ใช้เป็นหัวข้อบล็อกผลลัพธ์ใน HeroSection
-  // เป็นกลางพอที่จะใช้ได้ทั้งก่อนและหลังมีรายงานรอบแรก
-  // (เดิม "ผลลัพธ์ที่ทำได้แล้ว" ซึ่งไม่จริงตราบใดที่ยังไม่มีตัวเลข)
-  heading: 'ผลลัพธ์ของทั้งองค์กร',
-}
-
-export const SERVICES = {
-  heading: 'สิ่งที่เราทำ',
-  label: 'มาตรการหลัก',
-  cards: [
-    {
-      video: VIDEO_URLS.serviceEnergy,
-      image: IMAGE_URLS.serviceEnergy,
-      tag: 'พลังงาน',
-      title: 'ประหยัดพลังงานและทรัพยากร',
-      description:
-        'มาตรการลดการใช้ไฟฟ้า น้ำ และกระดาษในสำนักงาน ตั้งแต่การปิดอุปกรณ์เมื่อไม่ใช้งาน ไปจนถึงการปรับระบบให้ทำงานอัตโนมัติ',
-    },
-    {
-      video: VIDEO_URLS.serviceWaste,
-      image: IMAGE_URLS.serviceWaste,
-      tag: 'สิ่งแวดล้อม',
-      title: 'จัดการขยะและลดของเสีย',
-      description:
-        'แยกขยะตั้งแต่ต้นทาง ลดพลาสติกใช้ครั้งเดียว และนำวัสดุกลับมาใช้ซ้ำ เพื่อลดปริมาณขยะที่ต้องนำไปกำจัด',
-    },
-  ],
 }
 
 // ---------- เกมแยกขยะแข่งสด (Live Quiz) ----------

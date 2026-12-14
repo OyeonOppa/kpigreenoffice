@@ -11,7 +11,7 @@ const ICONS: Record<string, LucideIcon> = {
 const nf = new Intl.NumberFormat('th-TH')
 
 /**
- * ตัวชี้วัดการลดคาร์บอนของทั้งองค์กร — แสดงในบล็อก "ผลลัพธ์ของทั้งองค์กร" ใน HeroSection (#dashboard)
+ * ตัวชี้วัดการลดคาร์บอนของทั้งองค์กร — แสดงใน OrgImpactSection บนหน้าแรก (#dashboard) เมื่อมีรายงานแล้ว
  *
  * ตัวเลขทุกตัวอ่านจาก ORG_IMPACT แหล่งเดียว ไม่มีชุดตัวเลขซ้อนที่อื่นในหน้า
  *

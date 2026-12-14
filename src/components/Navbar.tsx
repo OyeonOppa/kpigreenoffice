@@ -1,26 +1,25 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, LogIn, Menu, Sprout, X } from 'lucide-react'
-import { FOREST, HERO, NAV_LINKS, SITE_NAME, type NavLink } from '../content'
-import { lookFromSeed } from '../game/avatar'
-import { useForestAuth } from '../forest/hooks'
-import PlayerAvatar from './live/PlayerAvatar'
-import SignInDialog from './SignInDialog'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { NAV_LINKS, SITE_NAME, type NavLink } from '../content'
 
 // เมนูต้องกดได้จากทุกหน้า ลิงก์แบบ #section จึงต้องชี้กลับหน้าแรกเสมอ
 const fromAnyPage = (href: string) => (href.startsWith('#') ? `/${href}` : href)
 
+// ปุ่มหลักมุมขวา — พาไปที่รวมเกมบนหน้าแรก
+const PLAY_HREF = '/#games'
+
 // nav แบบ fixed ค้างอยู่บนสุดตลอด ไม่ว่าจะเลื่อนหน้าไปถึงไหน
 // ใช้ liquid-glass-nav (ผิวทึบกว่าปกติ) เพราะต้องอ่านง่ายทั้งตอนลอยทับภาพ hero และตอนอยู่บนพื้น canvas เรียบๆ
+//
+// ไม่มีปุ่มเข้าสู่ระบบแล้ว — ล็อกอินใช้กับแคมเปญป่า 3R อย่างเดียว ซึ่งพักไว้ (หน้า #/forest มีปุ่มเข้าสู่ระบบของตัวเอง)
+// ไม่มี "ติดต่อเรา" จนกว่าจะมีข้อมูลติดต่อจริงใน FOOTER.contact
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   // เมนูย่อยบน desktop ที่เปิดค้างอยู่ (hover/click) — เก็บ label ของ top-level ที่เปิด
   const [openDesktop, setOpenDesktop] = useState<string | null>(null)
   // เมนูย่อยบน mobile ที่ถูกกางออก
   const [openMobile, setOpenMobile] = useState<string | null>(null)
-  const [signInOpen, setSignInOpen] = useState(false)
-
-  const { user, signOut } = useForestAuth()
 
   const closeAll = () => {
     setMenuOpen(false)
@@ -58,37 +57,13 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="hidden lg:flex items-center gap-2 shrink-0">
-          {user ? (
-            <AccountMenu
-              name={user.name}
-              uid={user.uid}
-              open={openDesktop === '__account'}
-              onOpen={() => setOpenDesktop('__account')}
-              onClose={() => setOpenDesktop((v) => (v === '__account' ? null : v))}
-              onSignOut={() => {
-                signOut()
-                closeAll()
-              }}
-            />
-          ) : (
-            <button
-              type="button"
-              onClick={() => setSignInOpen(true)}
-              className="liquid-glass liquid-glass-nav rounded-full px-4 py-2 text-ink text-sm font-medium hover:bg-ink/5 transition-colors inline-flex items-center gap-1.5"
-            >
-              <LogIn size={15} />
-              เข้าสู่ระบบ
-            </button>
-          )}
-
-          <a
-            href="/#contact"
-            className="liquid-glass liquid-glass-nav rounded-full px-5 py-2 text-ink text-sm font-medium hover:bg-ink/5 transition-colors"
-          >
-            {HERO.contactLabel}
-          </a>
-        </div>
+        <a
+          href={PLAY_HREF}
+          className="hidden lg:inline-flex group items-center gap-1.5 rounded-full bg-accent text-white px-5 py-2.5 text-sm font-semibold hover:bg-accent-deep transition-colors shrink-0"
+        >
+          เล่นเกม
+          <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+        </a>
 
         <button
           type="button"
@@ -122,117 +97,17 @@ export default function Navbar() {
               />
             ))}
             <a
-              href="/#contact"
+              href={PLAY_HREF}
               onClick={closeAll}
-              className="text-ink/80 hover:text-ink text-sm font-medium px-4 py-3 rounded-xl hover:bg-ink/5 transition-colors"
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-3 text-sm font-semibold"
             >
-              {HERO.contactLabel}
+              เล่นเกม
+              <ArrowRight size={15} />
             </a>
-
-            <div className="border-t border-ink/10 mt-2 pt-2">
-              {user ? (
-                <>
-                  <a
-                    href={fromAnyPage(FOREST.path)}
-                    onClick={closeAll}
-                    className="flex items-center gap-2.5 px-4 py-3 rounded-xl hover:bg-ink/5 transition-colors"
-                  >
-                    <PlayerAvatar look={lookFromSeed(user.uid)} size={26} />
-                    <span className="text-ink text-sm font-medium truncate flex-1">
-                      {user.name}
-                    </span>
-                    <Sprout size={16} className="text-accent shrink-0" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      signOut()
-                      closeAll()
-                    }}
-                    className="w-full text-left text-ink/60 hover:text-ink text-sm px-4 py-3 rounded-xl hover:bg-ink/5 transition-colors"
-                  >
-                    ออกจากระบบ
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => {
-                    closeAll()
-                    setSignInOpen(true)
-                  }}
-                  className="w-full flex items-center gap-2 text-ink/80 hover:text-ink text-sm font-medium px-4 py-3 rounded-xl hover:bg-ink/5 transition-colors"
-                >
-                  <LogIn size={16} />
-                  เข้าสู่ระบบ
-                </button>
-              )}
-            </div>
           </motion.div>
         )}
       </AnimatePresence>
-
-      <SignInDialog open={signInOpen} onClose={() => setSignInOpen(false)} />
     </header>
-  )
-}
-
-/** ปุ่มบัญชีบน desktop — อวาตาร์กดแล้วกางเมนูสั้นๆ ไม่กินที่ใน nav ที่มี 5 เมนูอยู่แล้ว */
-function AccountMenu({
-  name,
-  uid,
-  open,
-  onOpen,
-  onClose,
-  onSignOut,
-}: {
-  name: string
-  uid: string
-  open: boolean
-  onOpen: () => void
-  onClose: () => void
-  onSignOut: () => void
-}) {
-  return (
-    <div className="relative" onMouseEnter={onOpen} onMouseLeave={onClose}>
-      <button
-        type="button"
-        onClick={() => (open ? onClose() : onOpen())}
-        aria-expanded={open}
-        aria-label="บัญชีของฉัน"
-        className="liquid-glass liquid-glass-nav rounded-full p-1 flex items-center"
-      >
-        <PlayerAvatar look={lookFromSeed(uid)} size={30} />
-      </button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.15 }}
-            className="liquid-glass liquid-glass-nav absolute right-0 top-full mt-3 w-56 rounded-2xl p-2 flex flex-col"
-          >
-            <p className="text-ink text-sm font-medium px-3 pt-1 pb-2 truncate">{name}</p>
-            <a
-              href={fromAnyPage(FOREST.path)}
-              className="flex items-center gap-2 text-ink/80 hover:text-ink text-sm font-medium px-3 py-2 rounded-xl hover:bg-ink/5 transition-colors"
-            >
-              <Sprout size={15} className="text-accent" />
-              ต้นไม้และกิจกรรมของฉัน
-            </a>
-            <button
-              type="button"
-              onClick={onSignOut}
-              className="text-left text-ink/60 hover:text-ink text-sm px-3 py-2 rounded-xl hover:bg-ink/5 transition-colors"
-            >
-              ออกจากระบบ
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
   )
 }
 
