@@ -18,7 +18,7 @@ export type NavLink = {
 }
 
 // ทุก href แบบ #id ต้องมี section รองรับจริงบนหน้าแรก — id ที่ใช้อยู่ตอนนี้ (ดู pages/HomePage.tsx):
-//   #games #facts #about #partners #infographics #play | #contact (footer)
+//   #work #games #facts #about #partners #infographics #play | #contact (footer)
 //   #dashboard มีเฉพาะตอน ORG_IMPACT.reported = true
 // ส่วน #/forest กับ #/live เป็นหน้าแยก (ดู App.tsx)
 const ALL_NAV_LINKS: NavLink[] = [
@@ -48,6 +48,7 @@ const ALL_NAV_LINKS: NavLink[] = [
       { label: 'คำนวณคาร์บอนฟุตพริ้นท์', href: '/carbon-calculator/' },
     ],
   },
+  { label: 'ผลงาน', href: '#work' },
   { label: 'สิ่งที่เราทำ', href: '#about' },
   { label: 'ความร่วมมือ', href: '#partners' },
   { label: 'สื่อความรู้', href: '#infographics' },
@@ -57,6 +58,36 @@ export const NAV_LINKS: NavLink[] = ALL_NAV_LINKS.map((link) => ({
   ...link,
   children: link.children?.filter((c) => !isHidden(c.href)),
 }))
+
+// สไลด์ผลงานองค์กรบนหน้าแรก (#work) — รูปส่งออกจาก Canva
+// "สไลด์นโยบายสถาบันคาร์บอนต่ำ (Low Carbon KPI)" ถ้าแก้สไลด์ ให้ส่งออกใหม่ทับไฟล์ใน public/images/slides/
+// ตัวเลขใน highlights และข้อความใน slides ต้องตรงกับในรูป
+export const SHOWCASE = {
+  eyebrow: 'ผลงานของเรา',
+  title: 'ทำแล้ว เห็นผลจริง',
+  intro: 'นโยบายสถาบันคาร์บอนต่ำ และสิ่งที่ทำมาแล้ว',
+  /** เวลาค้างต่อหน้า (มิลลิวินาที) */
+  intervalMs: 6000,
+  highlights: [
+    { value: '10,000', unit: 'ขวด', label: 'ลดขวดพลาสติก (ม.ค.–ก.ย. 69)' },
+    { value: '1,742,800', unit: 'แผ่น', label: 'กระดาษที่ลดได้จาก e-Document ในการประชุม' },
+    { value: '17,840', unit: 'กก.', label: 'เอกสารครบอายุที่ทำลายและรีไซเคิล' },
+    { value: '4', unit: 'หน่วยงาน', label: 'ภาคีที่ลงนามความร่วมมือ (MOU)' },
+  ],
+  slides: [
+    'นโยบายสถาบันคาร์บอนต่ำ Low Carbon KPI ยกระดับองค์กรต้นแบบด้านสิ่งแวดล้อมและสุขภาวะของบุคลากร',
+    'เป้าหมาย: องค์กรต้นแบบด้านสิ่งแวดล้อม มาตรฐานสุขภาวะ ใช้ทรัพยากรอย่างมีประสิทธิภาพ ขับเคลื่อน SDGs ด้วย 4 มาตรการ: No Single-Use Plastics, Zero Waste, Paperless, Green Building',
+    'ยกเลิกพลาสติกใช้ครั้งเดียว: ระยะที่ 1 (15 พ.ย. 68) ขวด แก้ว หลอดพลาสติก ระยะที่ 2 (1 ม.ค. 69) ทุกรูปแบบ ลดขวดพลาสติกได้ 10,000 ขวด (ม.ค.–ก.ย. 69)',
+    'สำนักงานไร้กระดาษ: e-Meeting ทุกการประชุม (1 พ.ย. 68) e-Document, e-Car Booking, e-Meeting Room Booking (1 ม.ค. 69) ERP และ e-Office (1 ต.ค. 69)',
+    'ผลลัพธ์ Paperless: ลดกระดาษ 1,742,800 แผ่น (3,486 รีม) จองพาหนะผ่านระบบ 765 ครั้ง ลดกระดาษราว 2,295 แผ่น จองห้องประชุมผ่านระบบ 2,512 ครั้ง',
+    'อาคารสีเขียวและสุขภาวะ: มาตรฐาน LEED / EDGE และ WELL / Fitwel วางแผนนำ Fitwel มาใช้ออกแบบอาคารใหม่',
+    'ทำลายเอกสารและรีไซเคิล: เอกสาร 1,176 กล่อง น้ำหนัก 17,840 กิโลกรัม รีไซเคิลเป็นกระดาษใหม่ได้ 5,000 รีม',
+    'ภาคีเครือข่าย MOU 4 หน่วยงาน: ธนารักษ์พัฒนาสินทรัพย์ มหาวิทยาลัยเชียงใหม่ มจพ. และ ปตท.',
+    'ภาพกิจกรรม: การประชุมและการมอบป้ายของคณะทำงาน',
+    'ภาพกิจกรรม: การกล่าวบนเวทีที่มีแท่นบรรยายประดับด้วยวัสดุใช้ซ้ำ',
+    'ภาพกิจกรรม: บุคลากรรณรงค์คัดแยกขยะพร้อมถังแยกประเภท',
+  ].map((alt, i) => ({ src: `/images/slides/slide-${String(i + 1).padStart(2, '0')}.webp`, alt })),
+}
 
 export const HERO = {
   eyebrow: 'สถาบันพระปกเกล้า · Low Carbon KPI',
