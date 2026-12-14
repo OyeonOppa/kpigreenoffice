@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, MonitorPlay } from 'lucide-react'
 import { GAMES_PROMO, WASTE } from '../../content'
 import { isHidden } from '../../hiddenGames'
-import { Reveal, SectionHeading } from './shared'
+import { HoverBin, Reveal, SectionHeading } from './shared'
 
 type Game = (typeof GAMES_PROMO.items)[number]
 
@@ -97,15 +97,10 @@ function LiveCard({ game }: { game: Game }) {
         </h3>
         <p className="relative text-white/70 text-base md:text-lg leading-relaxed max-w-lg mt-4">{game.description}</p>
 
-        {/* ถัง 4 สีเรียงเป็นแถว — ภาพเดียวกับในเกม ไฟล์มีพื้นขาว จึงวางบนการ์ดขาวให้ดูตั้งใจ ไม่เป็นกล่องขาวลอยบนพื้นมืด */}
-        <div className="relative flex items-end gap-2.5 md:gap-4 mt-auto pt-8">
+        {/* ถัง 4 สีเรียงเป็นแถว — ตัวเดียวกับในเกม */}
+        <div className="relative flex items-end gap-3 md:gap-6 mt-auto pt-8">
           {WASTE.bins.map((b) => (
-            <span
-              key={b.id}
-              className="rounded-2xl bg-white p-2 md:p-2.5 shadow-lg shadow-black/30 transition-transform duration-300 hover:-translate-y-2"
-            >
-              <img src={b.image} alt={b.name} loading="lazy" className="h-14 md:h-20 w-auto" />
-            </span>
+            <HoverBin key={b.id} color={b.color} name={b.name} className="w-16 md:w-24 h-auto" />
           ))}
         </div>
 

@@ -9,7 +9,7 @@ interface MascotBinProps {
 }
 
 // ถังขยะเวอร์ชันการ์ตูน — วาดเป็น SVG ล้วน จะได้ขยับฝา อ้าปาก กะพริบตาได้
-// ใช้เฉพาะหน้าเกมแข่งสด ส่วนหน้าแรกยังใช้รูปถ่ายถังจริงเหมือนเดิม
+// ใช้ในเกมแข่งสดและหน้าแรก ให้ถังเป็นตัวละครชุดเดียวกัน
 export default function MascotBin({ color, mood = 'idle', className = 'w-24' }: MascotBinProps) {
   const open = mood === 'open'
   const happy = mood === 'correct'

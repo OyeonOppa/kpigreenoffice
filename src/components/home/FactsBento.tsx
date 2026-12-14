@@ -14,7 +14,7 @@ import {
   KWH_PER_TREE_YEAR,
   TREE_KG,
 } from './facts'
-import { Reveal, SectionHeading } from './shared'
+import { Reveal, SectionHeading, HoverBin } from './shared'
 
 const MAX_TIER = 6
 const MAX_FOOD = Math.max(...FOOD_SHOWCASE.map((f) => f.kg))
@@ -133,10 +133,7 @@ export default function FactsBento() {
             <div className="grid grid-cols-4 gap-2 mt-6">
               {WASTE.bins.map((b) => (
                 <div key={b.id} className="flex flex-col items-center text-center">
-                  {/* ไฟล์ภาพถังมีพื้นขาว — วางบนการ์ดขาว */}
-                  <span className="rounded-2xl bg-white p-2 w-full grid place-items-center">
-                    <img src={b.image} alt="" loading="lazy" className="h-16 md:h-20 w-auto" />
-                  </span>
+                  <HoverBin color={b.color} name={b.name} className="w-full max-w-20 h-auto" />
                   <span className="mt-2 h-1 w-8 rounded-full" style={{ background: b.color }} aria-hidden />
                   <span className="text-xs sm:text-sm font-medium mt-2">{b.type}</span>
                   <span className="text-[11px] text-white/50 leading-snug mt-0.5 hidden sm:block">{b.examples}</span>

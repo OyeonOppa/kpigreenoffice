@@ -1,6 +1,7 @@
-import { useSyncExternalStore, type ReactNode } from 'react'
+import { useState, useSyncExternalStore, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import JoinQr from '../live/JoinQr'
+import MascotBin from '../live/MascotBin'
 
 /** ค่อยๆ โผล่ขึ้นมาตอนเลื่อนถึง — ใช้ซ้ำทุก section ของหน้าแรก */
 export function Reveal({
@@ -22,6 +23,16 @@ export function Reveal({
     >
       {children}
     </motion.div>
+  )
+}
+
+/** ถังมีตาแบบเดียวกับในเกมแข่งสด — ชี้เมาส์หรือแตะแล้วอ้าปากรอรับขยะ */
+export function HoverBin({ color, name, className }: { color: string; name: string; className?: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <span role="img" aria-label={name} onPointerEnter={() => setOpen(true)} onPointerLeave={() => setOpen(false)}>
+      <MascotBin color={color} mood={open ? 'open' : 'idle'} className={className} />
+    </span>
   )
 }
 
