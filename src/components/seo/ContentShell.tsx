@@ -9,7 +9,7 @@ import { breadcrumbs, pageByPath, thaiDate, type Faq, type SeoPage, type Source 
 export function Breadcrumb({ page }: { page: SeoPage }) {
   const crumbs = breadcrumbs(page)
   return (
-    <nav aria-label="เส้นทางนำทาง" className="text-sm text-white/55 mb-5">
+    <nav aria-label="เส้นทางนำทาง" className="text-sm text-white/65 mb-5">
       {crumbs.map((c, i) => (
         <span key={c.path}>
           {i > 0 && <span aria-hidden className="mx-1.5">›</span>}
@@ -83,8 +83,21 @@ export function RelatedBlock({ paths }: { paths: string[] }) {
   )
 }
 
+// ภาพตัดพื้นใส (ของชิ้นเดียว มาสคอท โลโก้) วางกลางกรอบ ส่วนภาพถ่ายเต็มกรอบ
+const CUTOUT = /\/(item-|mascot|low carbon|logo)/
+
+/** รูปเล็กหน้าการ์ดลิงก์ ใช้แทนอีโมจิ */
+export function Thumb({ src }: { src: string }) {
+  const cutout = CUTOUT.test(src)
+  return (
+    <span className={`h-16 w-16 shrink-0 overflow-hidden rounded-2xl ${cutout ? 'bg-canvas p-1.5' : 'bg-line'}`} aria-hidden>
+      <img src={src} alt="" loading="lazy" className={`h-full w-full ${cutout ? 'object-contain' : 'object-cover'}`} />
+    </span>
+  )
+}
+
 export const CARD_LINK =
-  'h-full flex gap-4 rounded-[2rem] bg-surface border border-line p-6 transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_48px_-28px] hover:shadow-accent/40'
+  'h-full flex items-center gap-4 rounded-[2rem] bg-surface border border-line p-6 transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_48px_-28px] hover:shadow-accent/40'
 
 export function PageCards({ pages }: { pages: SeoPage[] }) {
   return (
@@ -92,11 +105,7 @@ export function PageCards({ pages }: { pages: SeoPage[] }) {
       {pages.map((p) => (
         <li key={p.path}>
           <a href={p.path} className={CARD_LINK}>
-            {p.emoji && (
-              <span className="text-3xl shrink-0" aria-hidden>
-                {p.emoji}
-              </span>
-            )}
+            {p.image && <Thumb src={p.image} />}
             <span className="min-w-0">
               <span className="block font-semibold text-lg text-ink">{p.name}</span>
               <span className="block text-sm text-ink/65 leading-snug mt-0.5">{p.description}</span>
@@ -123,7 +132,7 @@ export default function ContentShell({ page, heading, children }: { page: SeoPag
       <PageHero>
         <Breadcrumb page={page} />
         <h1 className="font-display font-semibold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.2]">{heading}</h1>
-        <p className="text-sm text-white/55 mt-4">อัปเดตล่าสุด {thaiDate(page.updated)}</p>
+        <p className="text-sm text-white/65 mt-4">อัปเดตล่าสุด {thaiDate(page.updated)}</p>
       </PageHero>
       <article className="max-w-4xl mx-auto px-5 sm:px-6 pt-6 pb-24">
         {children}

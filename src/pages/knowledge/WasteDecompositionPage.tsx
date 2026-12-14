@@ -29,7 +29,7 @@ export default function WasteDecompositionPage() {
             {TIERS.map((t) => (
               <tbody key={t.n}>
                 <tr>
-                  <th scope="rowgroup" colSpan={3} className="px-3 py-1.5 text-left text-white font-medium" style={{ background: t.color }}>
+                  <th scope="rowgroup" colSpan={3} className="px-3 py-2 text-left text-ink font-semibold" style={{ background: `${t.color}26`, boxShadow: `inset 5px 0 0 ${t.color}` }}>
                     ระดับ {t.n}: {t.name}
                   </th>
                 </tr>
@@ -38,9 +38,9 @@ export default function WasteDecompositionPage() {
                     <th scope="row" className="px-3 py-2 text-left font-normal text-ink">{it.name}</th>
                     <td className="px-3 py-2">
                       {it.time}
-                      {it.note && <span className="block text-xs text-ink/55">{it.note}</span>}
+                      {it.note && <span className="block text-xs text-ink/70">{it.note}</span>}
                     </td>
-                    <td className="px-3 py-2 text-xs text-ink/60">{it.src}</td>
+                    <td className="px-3 py-2 text-xs text-ink/70">{it.src}</td>
                   </tr>
                 ))}
               </tbody>

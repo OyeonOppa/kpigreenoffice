@@ -145,6 +145,7 @@ export const GAMES_PROMO = {
   items: [
     {
       id: 'forest',
+      image: '/images/low carbon logo.webp',
       home: false,
       emoji: '🌳',
       title: 'ป่า 3R ปลูกต้นไม้ด้วยการลงมือทำ',
@@ -156,6 +157,7 @@ export const GAMES_PROMO = {
     },
     {
       id: 'live',
+      image: '/images/service-waste.webp',
       emoji: '🏆',
       title: 'ประลองแยกขยะ',
       description:
@@ -168,6 +170,7 @@ export const GAMES_PROMO = {
     },
     {
       id: 'lowcarbon-game',
+      image: '/images/mascot.webp',
       emoji: '🎮',
       title: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?',
       description:
@@ -240,6 +243,7 @@ export const GAMES_PROMO = {
     },
     {
       id: 'calculator',
+      image: '/images/service-energy.webp',
       emoji: '🌍',
       title: 'ปีหนึ่งคุณปล่อยคาร์บอนกี่ตัน?',
       description: 'ตอบ 6 คำถามเรื่องการเดินทาง อาหาร และค่าไฟ แล้วรู้ผลทันที พร้อมเทียบเป็นจำนวนต้นไม้',

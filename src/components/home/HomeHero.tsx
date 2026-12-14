@@ -129,7 +129,7 @@ export default function HomeHero() {
                 <Smartphone size={17} className="text-accent" />
                 {HERO.qrTitle}
               </p>
-              <p className="text-ink/60 text-sm mt-0.5">{HERO.qrHint}</p>
+              <p className="text-ink/70 text-sm mt-0.5">{HERO.qrHint}</p>
             </div>
           </motion.div>
         </div>

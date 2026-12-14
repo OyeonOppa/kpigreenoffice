@@ -145,7 +145,7 @@ export default function DragArena({
         <div className="text-center">
           <p className="text-ink text-base sm:text-2xl font-medium leading-tight">{itemName}</p>
           {!locked && (
-            <p className="text-ink/55 text-[11px] sm:text-sm mt-0.5">
+            <p className="text-ink/70 text-xs sm:text-sm mt-0.5">
               ลากลงถัง หรือแตะถังที่คิดว่าถูก
             </p>
           )}
@@ -182,7 +182,7 @@ export default function DragArena({
               <span className="text-ink text-[13px] sm:text-base font-medium leading-tight">
                 {bin.type}
               </span>
-              <span className="text-ink/50 text-[10px] sm:text-xs leading-tight">{bin.name}</span>
+              <span className="text-ink/70 text-xs sm:text-xs leading-tight">{bin.name}</span>
             </button>
           )
         })}

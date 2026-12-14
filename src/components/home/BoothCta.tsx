@@ -41,7 +41,7 @@ export default function BoothCta() {
           </div>
           <div className="relative justify-self-center md:justify-self-end rounded-[2rem] bg-white p-4 shadow-2xl shadow-night/20 text-center">
             <SiteQr size={200} />
-            <SiteHost className="block text-xs font-medium text-ink/60 mt-2 max-w-[200px] truncate" />
+            <SiteHost className="block text-xs font-medium text-ink/70 mt-2 max-w-[200px] truncate" />
           </div>
         </div>
       </Reveal>

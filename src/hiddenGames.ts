@@ -6,6 +6,7 @@ export const HIDDEN_GAMES: readonly string[] = [
   '/games/office-energy/', // ตรวจออฟฟิศก่อนกลับบ้าน
   '/games/decompose/', // ย่อยนานแค่ไหน?
   '/#/throw-trash', // โยนขยะ!
+  '/#/forest', // ป่า 3R — ยังไม่เปิดให้คนเข้า (ปิดทั้งหน้าสตาฟและหน้าทดลองต้นไม้ด้วย ดู App.tsx)
   '/knowledge/waste-sorting/#waste-game', // ทิ้งให้ถูกถัง (เกมในหน้าความรู้)
 ]
 

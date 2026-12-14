@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import type { BoardEntry } from '../../game'
 import PlayerAvatar from './PlayerAvatar'
+import RankBadge from './RankBadge'
 
 interface LeaderboardProps {
   entries: BoardEntry[]
@@ -16,8 +17,6 @@ interface LeaderboardProps {
   fill?: boolean
 }
 
-const MEDAL = ['🥇', '🥈', '🥉']
-
 export default function Leaderboard({
   entries,
   highlightUid,
@@ -29,7 +28,7 @@ export default function Leaderboard({
   const lg = size === 'lg'
 
   if (rows.length === 0) {
-    return <p className="text-ink/60 text-center py-6">ยังไม่มีคะแนน</p>
+    return <p className="text-ink/70 text-center py-6">ยังไม่มีคะแนน</p>
   }
 
   return (
@@ -57,7 +56,7 @@ export default function Leaderboard({
             <span
               className={`tabular shrink-0 text-center ${lg ? 'w-12 text-2xl' : 'w-8 text-base'} font-semibold text-ink/70`}
             >
-              {entry.rank <= 3 ? MEDAL[entry.rank - 1] : entry.rank}
+              <RankBadge rank={entry.rank} size={lg ? 'lg' : 'sm'} />
             </span>
             <PlayerAvatar look={entry.look} size={lg ? 42 : 28} />
             <span className="flex-1 min-w-0">

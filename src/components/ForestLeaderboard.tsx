@@ -19,7 +19,7 @@ export default function ForestLeaderboard({
   meUid: string
 }) {
   if (!lb) {
-    return <p className="text-ink/50 text-sm text-center py-10">กำลังโหลดอันดับ…</p>
+    return <p className="text-ink/70 text-sm text-center py-10">กำลังโหลดอันดับ…</p>
   }
 
   const meInTop = lb.me ? lb.top.some((e) => e.uid === lb.me!.uid) : false
@@ -29,12 +29,12 @@ export default function ForestLeaderboard({
       <div>
         <div className="flex items-baseline justify-between mb-3">
           <h2 className="font-display text-lg text-ink">{LEADERBOARD.personalHeading}</h2>
-          <p className="text-ink/45 text-xs">{LEADERBOARD.intro}</p>
+          <p className="text-ink/70 text-xs">{LEADERBOARD.intro}</p>
         </div>
 
         <div className="pop-card divide-y divide-line overflow-hidden">
           {lb.top.length === 0 ? (
-            <p className="text-ink/50 text-sm text-center py-8 px-4">
+            <p className="text-ink/70 text-sm text-center py-8 px-4">
               ยังไม่มีใครติดอันดับ — ปลูกต้นแล้วเริ่มบันทึกกิจกรรมเป็นคนแรกได้เลย
             </p>
           ) : (
@@ -46,7 +46,7 @@ export default function ForestLeaderboard({
           {/* คนที่ยังไม่ติด Top N เห็นแค่อันดับตัวเอง ไม่เห็นว่าใครอยู่ท้ายตาราง */}
           {lb.me && !meInTop && (
             <>
-              <div className="px-4 py-2 text-center text-ink/35 text-xs tracking-widest">
+              <div className="px-4 py-2 text-center text-ink/70 text-xs tracking-widest">
                 • • •
               </div>
               <LeaderboardRow entry={lb.me} isMe />
@@ -54,7 +54,7 @@ export default function ForestLeaderboard({
           )}
 
           {!lb.me && (
-            <p className="text-ink/45 text-xs text-center py-3 px-4 border-t border-line">
+            <p className="text-ink/70 text-xs text-center py-3 px-4 border-t border-line">
               คุณยังไม่ติดอันดับ — บันทึกกิจกรรมแรกเพื่อเริ่มสะสมแต้ม
             </p>
           )}
@@ -65,11 +65,11 @@ export default function ForestLeaderboard({
         <div className="flex items-baseline justify-between mb-1">
           <h2 className="font-display text-lg text-ink">{LEADERBOARD.teamHeading}</h2>
         </div>
-        <p className="text-ink/45 text-xs mb-3">{LEADERBOARD.teamNote}</p>
+        <p className="text-ink/70 text-xs mb-3">{LEADERBOARD.teamNote}</p>
 
         <div className="pop-card divide-y divide-line overflow-hidden">
           {lb.teams.length === 0 ? (
-            <p className="text-ink/50 text-sm text-center py-8 px-4">ยังไม่มีสำนักไหนติดอันดับ</p>
+            <p className="text-ink/70 text-sm text-center py-8 px-4">ยังไม่มีสำนักไหนติดอันดับ</p>
           ) : (
             lb.teams.map((team, i) => <TeamRow key={team.team} team={team} rank={i + 1} />)
           )}
@@ -88,12 +88,12 @@ function LeaderboardRow({ entry, isMe }: { entry: LeaderboardEntry; isMe: boolea
         <div className="flex items-center gap-1.5 min-w-0">
           <p className="text-ink text-sm font-medium truncate">{entry.name}</p>
           {isMe && (
-            <span className="shrink-0 text-accent-deep text-[10px] font-medium bg-accent/15 rounded-full px-1.5 py-0.5">
+            <span className="shrink-0 text-accent-deep text-xs font-medium bg-accent/15 rounded-full px-1.5 py-0.5">
               คุณ
             </span>
           )}
         </div>
-        <p className="text-ink/45 text-xs truncate">{entry.team}</p>
+        <p className="text-ink/70 text-xs truncate">{entry.team}</p>
       </div>
       {entry.badges.length > 0 && (
         <div className="hidden sm:flex items-center gap-1 shrink-0" aria-hidden>
@@ -126,7 +126,7 @@ function RankBadge({ rank }: { rank: number }) {
     )
   }
   return (
-    <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-ink/6 text-ink/60 text-xs font-medium tabular">
+    <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-ink/6 text-ink/70 text-xs font-medium tabular">
       {rank}
     </span>
   )
@@ -138,7 +138,7 @@ function TeamRow({ team, rank }: { team: TeamStanding; rank: number }) {
       <RankBadge rank={rank} />
       <div className="min-w-0 flex-1">
         <p className="text-ink text-sm font-medium truncate">{team.team}</p>
-        <p className="text-ink/45 text-xs inline-flex items-center gap-1">
+        <p className="text-ink/70 text-xs inline-flex items-center gap-1">
           <Users size={11} /> {team.memberCount} คน · รวม {team.totalPoints.toLocaleString('th-TH')} แต้ม
         </p>
       </div>
@@ -146,7 +146,7 @@ function TeamRow({ team, rank }: { team: TeamStanding; rank: number }) {
         <p className="tabular text-accent-deep font-display text-lg leading-none">
           {team.avgPoints.toFixed(1)}
         </p>
-        <p className="text-ink/45 text-[10px]">แต้ม/คน</p>
+        <p className="text-ink/70 text-xs">แต้ม/คน</p>
       </div>
     </div>
   )

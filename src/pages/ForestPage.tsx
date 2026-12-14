@@ -65,7 +65,7 @@ export default function ForestPage() {
   if (!forest) {
     return (
       <Shell>
-        <p className="text-ink/60 text-center pt-16">กำลังโหลด…</p>
+        <p className="text-ink/70 text-center pt-16">กำลังโหลด…</p>
       </Shell>
     )
   }
@@ -100,7 +100,7 @@ function Shell({ children, onSignOut }: { children: ReactNode; onSignOut?: () =>
         </a>
         <div className="flex items-center gap-3">
           {FOREST_REHEARSAL && (
-            <span className="rounded-full bg-amber-100 text-amber-900 text-[11px] px-2.5 py-1 border border-amber-300">
+            <span className="rounded-full bg-amber-100 text-amber-900 text-xs px-2.5 py-1 border border-amber-300">
               โหมดจำลอง — ข้อมูลอยู่ในเครื่องนี้เท่านั้น
             </span>
           )}
@@ -128,7 +128,7 @@ function SignInPrompt({ onSignIn }: { onSignIn: () => void }) {
       <div className="pop-card p-6 text-center">
         <Sprout size={36} className="text-accent mx-auto mb-2" />
         <h1 className="font-display text-xl text-ink mb-1">{FOREST.heading}</h1>
-        <p className="text-ink/60 text-sm mb-6">{FOREST.intro}</p>
+        <p className="text-ink/70 text-sm mb-6">{FOREST.intro}</p>
         <button
           type="button"
           onClick={onSignIn}
@@ -136,7 +136,7 @@ function SignInPrompt({ onSignIn }: { onSignIn: () => void }) {
         >
           {FOREST.auth.title}
         </button>
-        <p className="text-ink/45 text-xs mt-4">
+        <p className="text-ink/70 text-xs mt-4">
           เข้าด้วยชื่อผู้ใช้ + รหัสพนักงานที่หน่วยงานแจกให้ ต้นไม้ผูกกับบัญชี เข้าเครื่องไหนก็เจอต้นเดิม
         </p>
       </div>
@@ -164,8 +164,8 @@ function PlantCard({ user }: { user: ForestUser }) {
       <div className="pop-card p-6">
         <Sprout size={36} className="text-accent mx-auto mb-2" />
         <h1 className="font-display text-xl text-ink text-center mb-1">{FOREST.heading}</h1>
-        <p className="text-ink/60 text-sm text-center mb-1">เลือกตัวละครประจำตัว แล้วปลูกต้นแรกได้เลย</p>
-        <p className="text-ink/45 text-xs text-center mb-6">
+        <p className="text-ink/70 text-sm text-center mb-1">เลือกตัวละครประจำตัว แล้วปลูกต้นแรกได้เลย</p>
+        <p className="text-ink/70 text-xs text-center mb-6">
           {user.nickname || user.name} · {user.team}
         </p>
 
@@ -188,7 +188,7 @@ function PlantCard({ user }: { user: ForestUser }) {
         >
           {saving ? 'กำลังปลูก…' : 'ปลูกต้นไม้ของฉัน'}
         </button>
-        <p className="text-ink/40 text-xs text-center mt-3">เปลี่ยนตัวละครทีหลังได้จากหน้าต้นของฉัน</p>
+        <p className="text-ink/70 text-xs text-center mt-3">เปลี่ยนตัวละครทีหลังได้จากหน้าต้นของฉัน</p>
       </div>
     </div>
   )
@@ -229,7 +229,7 @@ function ChangePasswordCard({
       <div className="pop-card p-6">
         <KeyRound size={34} className="text-accent mx-auto mb-2" />
         <h1 className="font-display text-xl text-ink text-center mb-1">ตั้งรหัสผ่านใหม่</h1>
-        <p className="text-ink/60 text-sm text-center mb-6">
+        <p className="text-ink/70 text-sm text-center mb-6">
           เข้าครั้งแรกยังใช้รหัสพนักงานเป็นรหัสผ่านอยู่ — ตั้งรหัสใหม่ที่รู้คนเดียวก่อนใช้งานต่อ
         </p>
 
@@ -352,20 +352,20 @@ function ForestView({
           </button>
           <div className="min-w-0 flex-1">
             <p className="text-ink font-medium truncate">{me.name}</p>
-            <p className="text-ink/50 text-xs truncate">{me.team}</p>
+            <p className="text-ink/70 text-xs truncate">{me.team}</p>
           </div>
           <div className="text-right shrink-0">
             <p className="tabular font-display text-2xl text-accent-deep leading-none">
               {me.points}
             </p>
-            <p className="text-ink/50 text-xs">แต้มสะสม</p>
+            <p className="text-ink/70 text-xs">แต้มสะสม</p>
           </div>
         </div>
 
         <div className="mt-4">
           <div className="flex items-baseline justify-between mb-1.5">
             <p className="text-ink text-sm font-medium">{stage.stage.label}</p>
-            <p className="text-ink/50 text-xs">
+            <p className="text-ink/70 text-xs">
               {stage.next ? `อีก ${stage.pointsToNext} แต้ม → ${stage.next.label}` : 'โตเต็มที่แล้ว'}
             </p>
           </div>
@@ -393,7 +393,7 @@ function ForestView({
             <button
               type="button"
               onClick={() => setEditingLook(false)}
-              className="text-ink/50 text-sm px-2 py-2"
+              className="text-ink/70 text-sm px-2 py-2"
             >
               ยกเลิก
             </button>
@@ -447,14 +447,14 @@ function ForestView({
           {view === 'mine' ? (
             <>
               <p className="text-ink text-sm font-medium leading-tight">{stage.stage.label}</p>
-              <p className="text-ink/55 text-xs">
+              <p className="text-ink/70 text-xs">
                 ระยะที่ {stage.index + 1} จาก {TREE_STAGES.length}
               </p>
             </>
           ) : (
             <>
               <p className="text-ink text-sm font-medium leading-tight">{me.team}</p>
-              <p className="text-ink/55 text-xs">
+              <p className="text-ink/70 text-xs">
                 {forest.teamCount} ต้น
                 {forest.teamCount > gardenTrees.length &&
                   ` · แสดง ${gardenTrees.length} ต้นแรก`}
@@ -476,17 +476,17 @@ function ForestView({
       <div className="pop-card p-4 sm:p-5 mb-3">
         <div className="flex items-baseline justify-between mb-1">
           <h2 className="font-display text-lg text-ink">บันทึกวันนี้</h2>
-          <p className="tabular text-ink/50 text-xs">
+          <p className="tabular text-ink/70 text-xs">
             {forest.todayPoints}/{DAILY_CAP} แต้ม
           </p>
         </div>
-        <p className="text-ink/55 text-xs mb-1">
+        <p className="text-ink/70 text-xs mb-1">
           {capLeft > 0
             ? `ข้อละครั้งต่อวัน วันนี้เหลืออีก ${capLeft} แต้ม`
             : 'วันนี้ครบเพดานแล้ว พรุ่งนี้บันทึกได้อีก'}
         </p>
         {FOREST_REHEARSAL && (
-          <p className="text-ink/45 text-xs mb-4 inline-flex items-center gap-1">
+          <p className="text-ink/70 text-xs mb-4 inline-flex items-center gap-1">
             <QrCode size={12} />
             ข้อที่ติดป้ายนี้ ของจริงต้องสแกน QR ที่จุดนั้นถึงได้แต้ม — ตอนซ้อมกดได้ทุกข้อ
           </p>
@@ -503,7 +503,7 @@ function ForestView({
                 >
                   {kind.emoji} {kind.label}
                 </span>
-                <span className="text-ink/45 text-xs">{kind.hint}</span>
+                <span className="text-ink/70 text-xs">{kind.hint}</span>
               </div>
 
               <div className="grid gap-1.5 sm:grid-cols-2">
@@ -519,7 +519,7 @@ function ForestView({
                         onClick={() => void log(a.id)}
                         className={`flex items-center gap-2.5 rounded-2xl border-2 px-3 py-2.5 text-left transition-colors ${
                           done
-                            ? 'border-accent/30 bg-accent/8 text-ink/50'
+                            ? 'border-accent/30 bg-accent/8 text-ink/70'
                             : 'border-line bg-surface text-ink hover:border-accent/50 disabled:opacity-45'
                         }`}
                       >
@@ -527,7 +527,7 @@ function ForestView({
                         <span className="flex-1 text-sm leading-snug">
                           {a.label}
                           {a.verify === 'qr' && (
-                            <span className="inline-flex items-center gap-1 align-middle ml-1.5 rounded-full bg-ink/6 text-ink/50 text-[10px] px-1.5 py-0.5">
+                            <span className="inline-flex items-center gap-1 align-middle ml-1.5 rounded-full bg-ink/6 text-ink/70 text-xs px-1.5 py-0.5">
                               <QrCode size={10} />
                               สแกนที่จุด
                             </span>
@@ -553,7 +553,7 @@ function ForestView({
       </>
       )}
 
-      <div className="flex items-center justify-center gap-1.5 text-ink/45 text-xs mt-4">
+      <div className="flex items-center justify-center gap-1.5 text-ink/70 text-xs mt-4">
         <Users size={13} />
         ทั้งหน่วยงาน {forest.officeCount} ต้น · รวม {forest.officePoints.toLocaleString('th-TH')} แต้ม
       </div>
@@ -659,8 +659,8 @@ function StageRail({ current }: { current: number }) {
           {TREE_STAGES.map((s, i) => (
             <p
               key={s.id}
-              className={`text-center text-[10px] leading-tight px-0.5 ${
-                i === current ? 'text-accent-deep font-medium' : 'text-ink/40'
+              className={`text-center text-xs leading-tight px-0.5 ${
+                i === current ? 'text-accent-deep font-medium' : 'text-ink/70'
               }`}
             >
               {s.label}
@@ -710,12 +710,12 @@ function RecentLog({ entries }: { entries: LogEntry[] }) {
       <ul className="space-y-2">
         {entries.slice(0, 6).map((entry) => (
           <li key={entry.id} className="flex items-center gap-3 text-sm">
-            <span className="tabular text-ink/40 text-xs shrink-0">
+            <span className="tabular text-ink/70 text-xs shrink-0">
               {new Date(entry.at).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })}
             </span>
             <span className="flex-1 text-ink/80 truncate">{labelOf(entry)}</span>
             {entry.source === 'staff' && (
-              <span className="rounded-full bg-ink/5 text-ink/50 text-[11px] px-2 py-0.5 shrink-0">
+              <span className="rounded-full bg-ink/5 text-ink/70 text-xs px-2 py-0.5 shrink-0">
                 สตาฟให้
               </span>
             )}

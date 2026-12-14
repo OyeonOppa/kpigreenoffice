@@ -9,6 +9,7 @@ import AnswerBars from '../components/live/AnswerBars'
 import Confetti from '../components/live/Confetti'
 import GameItemImage from '../components/GameItemImage'
 import Leaderboard from '../components/live/Leaderboard'
+import RankBadge from '../components/live/RankBadge'
 import JoinQr from '../components/live/JoinQr'
 import LiveShell from '../components/live/LiveShell'
 import MascotBin from '../components/live/MascotBin'
@@ -67,7 +68,7 @@ export default function LiveHostPage() {
       <LiveShell>
         <div className="max-w-md mx-auto pt-10 pop-card p-7 text-center">
           <h1 className="font-display text-2xl text-ink mb-2">สร้างห้องแข่ง</h1>
-          <p className="text-ink/60 text-sm mb-6">
+          <p className="text-ink/70 text-sm mb-6">
             ระบบจะสุ่มคำถาม {LIVE_CONFIG.totalRounds} ข้อ แล้วออก PIN ให้ผู้เล่นเข้าห้อง
           </p>
           <button
@@ -81,7 +82,7 @@ export default function LiveHostPage() {
             <button
               type="button"
               onClick={() => setHostPin(null)}
-              className="text-ink/50 text-sm underline mt-4"
+              className="text-ink/70 text-sm underline mt-4"
             >
               ล้างห้องเดิม
             </button>
@@ -190,7 +191,7 @@ function HostStage({ room, pin }: { room: RoomSnapshot; pin: string }) {
     <div className="h-full max-w-6xl 2xl:max-w-[92rem] mx-auto flex flex-col">
       <HostSounds room={room} />
       {room.status === 'running' && (
-        <div className="flex items-center justify-between text-ink/55 text-sm 2xl:text-lg mb-3 shrink-0">
+        <div className="flex items-center justify-between text-ink/70 text-base sm:text-lg 2xl:text-xl mb-3 shrink-0">
           <span className="tabular">
             ข้อ {room.roundIndex + 1} / {room.totalRounds}
           </span>
@@ -228,10 +229,10 @@ function HostLobby({ room, pin }: { room: RoomSnapshot; pin: string }) {
           <JoinQr url={joinUrlWithPin(room.pin)} size={200} className="ring-4 ring-white shadow-lg" />
         </div>
 
-        <p className="text-ink/55 text-sm mb-2">สแกนแล้วเข้าห้องได้เลย หรือพิมพ์เอง</p>
+        <p className="text-ink/70 text-sm mb-2">สแกนแล้วเข้าห้องได้เลย หรือพิมพ์เอง</p>
         <p className="text-ink text-base sm:text-lg font-medium break-all mb-6">{joinUrl()}</p>
 
-        <p className="text-ink/55 text-sm mb-1">PIN ห้อง</p>
+        <p className="text-ink/70 text-sm mb-1">PIN ห้อง</p>
         <p className="tabular font-display text-6xl sm:text-8xl text-accent-deep tracking-[0.15em] mb-6">
           {room.pin}
         </p>
@@ -269,7 +270,7 @@ function HostLobby({ room, pin }: { room: RoomSnapshot; pin: string }) {
             )}
           </div>
         ) : (
-          <p className="text-ink/50 text-sm">รอสตาฟตัวจริงกดเริ่มเกม</p>
+          <p className="text-ink/70 text-sm">รอสตาฟตัวจริงกดเริ่มเกม</p>
         )}
       </div>
 
@@ -278,11 +279,11 @@ function HostLobby({ room, pin }: { room: RoomSnapshot; pin: string }) {
           เข้าห้องแล้ว <span className="tabular text-accent-deep">{room.playerCount}</span> คน
         </p>
         {room.playerCount === 0 ? (
-          <p className="text-ink/50 text-sm">รอผู้เล่นสแกน PIN เข้ามา…</p>
+          <p className="text-ink/70 text-sm">รอผู้เล่นสแกน PIN เข้ามา…</p>
         ) : (
           <div className="flex flex-wrap gap-2">
             {room.players.length > LOBBY_WALL_LIMIT && (
-              <span className="inline-flex items-center rounded-full bg-ink/[0.05] px-4 py-1.5 text-ink/60 text-sm">
+              <span className="inline-flex items-center rounded-full bg-ink/[0.05] px-4 py-1.5 text-ink/70 text-sm">
                 และอีก {room.players.length - LOBBY_WALL_LIMIT} คน
               </span>
             )}
@@ -312,7 +313,7 @@ function HostCountdown({ room }: { room: RoomSnapshot }) {
   const seconds = Math.max(1, Math.ceil((room.phaseEndsAt - now) / 1000))
   return (
     <div className="h-full flex flex-col items-center justify-center">
-      <p className="text-ink/60 text-xl sm:text-2xl mb-4">ข้อ {room.roundIndex + 1} พร้อมนะ</p>
+      <p className="text-ink/70 text-xl sm:text-2xl mb-4">ข้อ {room.roundIndex + 1} พร้อมนะ</p>
       <motion.p
         key={seconds}
         initial={{ scale: 0.4, opacity: 0 }}
@@ -362,7 +363,7 @@ function HostCountdownNumber({ endsAt }: { endsAt: number }) {
       >
         {seconds}
       </motion.span>
-      <span className="text-ink/50 text-lg sm:text-2xl">วินาที</span>
+      <span className="text-ink/70 text-lg sm:text-2xl">วินาที</span>
     </div>
   )
 }
@@ -385,7 +386,7 @@ function HostAnswering({ room }: { room: RoomSnapshot }) {
             />
           </motion.div>
           <p className="font-display text-3xl sm:text-5xl 2xl:text-7xl text-ink">{room.round?.itemName}</p>
-          <p className="text-ink/55 mt-2">ทิ้งถังไหนดี?</p>
+          <p className="text-ink/70 text-lg sm:text-xl mt-2">ทิ้งถังไหนดี?</p>
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-5">
@@ -393,13 +394,13 @@ function HostAnswering({ room }: { room: RoomSnapshot }) {
             <div key={bin.id} className="pop-card flex flex-col items-center py-3">
               <MascotBin color={bin.color} className="w-20 sm:w-28" />
               <p className="text-ink text-base sm:text-xl 2xl:text-3xl font-medium mt-1">{bin.type}</p>
-              <p className="text-ink/50 text-xs sm:text-sm">{bin.name}</p>
+              <p className="text-ink/70 text-sm sm:text-base">{bin.name}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <p className="text-center text-ink/60 tabular text-lg mt-4 shrink-0">
+      <p className="text-center text-ink/70 tabular text-lg mt-4 shrink-0">
         ตอบแล้ว {room.answeredCount} / {room.playerCount} คน
       </p>
     </div>
@@ -414,10 +415,10 @@ function HostReveal({ room }: { room: RoomSnapshot }) {
   return (
     <div className="h-full grid lg:grid-cols-2 gap-6 items-center">
       <div className="pop-card p-8 text-center">
-        <p className="text-ink/55 mb-3">{room.round?.itemName} ต้องทิ้ง</p>
+        <p className="text-ink/70 mb-3">{room.round?.itemName} ต้องทิ้ง</p>
         <MascotBin color={bin.color} mood="correct" className="w-32 sm:w-44 mx-auto" />
         <p className="font-display text-3xl sm:text-5xl text-ink mt-3">{bin.type}</p>
-        <p className="text-ink/60 text-lg">{bin.name}</p>
+        <p className="text-ink/70 text-lg">{bin.name}</p>
       </div>
       <div className="pop-card p-6">
         <p className="text-ink font-medium mb-4">คนในห้องเลือกถังไหนกันบ้าง</p>
@@ -438,7 +439,7 @@ function HostExplain({ room }: { room: RoomSnapshot }) {
         <div className="flex items-center gap-4 mb-5">
           <MascotBin color={bin.color} mood="correct" className="w-20 shrink-0" />
           <div>
-            <p className="text-ink/55 text-sm">ทำไมต้องทิ้งถังนี้</p>
+            <p className="text-ink/70 text-base">ทำไมต้องทิ้งถังนี้</p>
             <p className="font-display text-2xl sm:text-3xl text-ink">
               {room.round?.itemName} → {bin.type}
             </p>
@@ -446,7 +447,7 @@ function HostExplain({ room }: { room: RoomSnapshot }) {
         </div>
         <p className="text-ink/85 text-xl sm:text-3xl leading-relaxed">{reveal.explanation}</p>
         {reveal.source && (
-          <p className="text-ink/45 text-base sm:text-lg mt-6">
+          <p className="text-ink/70 text-base sm:text-lg mt-6">
             อ้างอิง: {reveal.source.label} — {reveal.source.url}
           </p>
         )}
@@ -482,7 +483,7 @@ function HostFinale({ room }: { room: RoomSnapshot }) {
       <p className="font-display text-2xl sm:text-4xl text-ink text-center mb-0.5 shrink-0">
         {done ? 'ผู้ชนะเกมแยกขยะ' : 'ประกาศผล 10 อันดับ'}
       </p>
-      <p className="text-ink/55 text-center text-sm sm:text-base mb-3 shrink-0">
+      <p className="text-ink/70 text-center text-sm sm:text-base mb-3 shrink-0">
         {done
           ? `${champion?.name ?? '-'} · ${champion?.score.toLocaleString('th-TH') ?? 0} คะแนน`
           : 'เฉลยจากอันดับท้ายขึ้นไปหาที่หนึ่ง'}
@@ -513,7 +514,7 @@ function HostFinale({ room }: { room: RoomSnapshot }) {
               }`}
             >
               <span className="tabular w-10 sm:w-12 shrink-0 text-center text-xl sm:text-2xl font-semibold text-ink/70">
-                {entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : entry.rank}
+                <RankBadge rank={entry.rank} size="lg" />
               </span>
               {revealed ? (
                 <>
@@ -528,7 +529,7 @@ function HostFinale({ room }: { room: RoomSnapshot }) {
                   </span>
                 </>
               ) : (
-                <span className="flex-1 text-ink/30 text-lg sm:text-xl tracking-[0.4em]">? ? ?</span>
+                <span className="flex-1 text-ink/70 text-lg sm:text-xl tracking-[0.4em]">? ? ?</span>
               )}
             </motion.div>
           )

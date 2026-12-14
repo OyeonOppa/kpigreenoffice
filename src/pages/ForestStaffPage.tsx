@@ -73,12 +73,12 @@ export default function ForestStaffPage() {
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-10">
         <h1 className="font-display text-2xl text-ink mb-1">ให้แต้มกิจกรรม</h1>
-        <p className="text-ink/60 text-sm mb-5">
+        <p className="text-ink/70 text-sm mb-5">
           สำหรับสตาฟ — ให้แต้มคนที่มาร่วมกิจกรรมของหน่วยงาน แต้มส่วนนี้ไม่ติดเพดานรายวัน
         </p>
 
         <div className="relative mb-4">
-          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/40" />
+          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-ink/70" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -92,7 +92,7 @@ export default function ForestStaffPage() {
         )}
 
         {members.length === 0 && (
-          <p className="text-ink/50 text-sm text-center py-10">
+          <p className="text-ink/70 text-sm text-center py-10">
             {query ? 'ไม่พบชื่อนี้' : 'ยังไม่มีใครปลูกต้นไม้'}
           </p>
         )}
@@ -110,13 +110,13 @@ export default function ForestStaffPage() {
                   <PlayerAvatar look={member.look} size={38} />
                   <span className="min-w-0 flex-1">
                     <span className="block text-ink text-sm truncate">{member.name}</span>
-                    <span className="block text-ink/45 text-xs truncate">{member.team}</span>
+                    <span className="block text-ink/70 text-xs truncate">{member.team}</span>
                   </span>
                   <span className="text-right shrink-0">
                     <span className="tabular block text-accent-deep font-medium">
                       {member.points}
                     </span>
-                    <span className="block text-ink/40 text-[11px]">
+                    <span className="block text-ink/70 text-xs">
                       {stageOf(member.points).stage.label}
                     </span>
                   </span>

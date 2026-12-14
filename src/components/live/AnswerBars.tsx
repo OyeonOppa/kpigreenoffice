@@ -22,7 +22,7 @@ export default function AnswerBars({ distribution, correctBin, myBin }: AnswerBa
         const isCorrect = bin.id === correctBin
         return (
           <div key={bin.id} className="flex flex-col items-center justify-end h-full gap-1.5">
-            <span className={`tabular text-sm ${isCorrect ? 'text-ink font-semibold' : 'text-ink/60'}`}>
+            <span className={`tabular text-sm ${isCorrect ? 'text-ink font-semibold' : 'text-ink/70'}`}>
               {pct}%
             </span>
             <motion.div
@@ -36,14 +36,14 @@ export default function AnswerBars({ distribution, correctBin, myBin }: AnswerBa
               }}
             >
               {myBin === bin.id && (
-                <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-lg" aria-hidden>
-                  👇
+                <span className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-2 py-0.5 text-xs font-medium text-white">
+                  คุณ
                 </span>
               )}
             </motion.div>
             <span
-              className={`text-[11px] sm:text-xs text-center leading-tight ${
-                isCorrect ? 'text-ink font-medium' : 'text-ink/55'
+              className={`text-xs sm:text-xs text-center leading-tight ${
+                isCorrect ? 'text-ink font-medium' : 'text-ink/70'
               }`}
             >
               {bin.type}

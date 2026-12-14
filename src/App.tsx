@@ -83,7 +83,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
       </Suspense>
     )
   }
-  if (route === '/forest' || route === '/forest/staff' || route === '/tree-lab') {
+  // ป่า 3R ยังไม่เปิด (hiddenGames.ts) — เปิดลิงก์เก่าแล้วได้หน้าแรกแทน
+  const forestOpen = !isHidden('#/forest')
+  if (forestOpen && (route === '/forest' || route === '/forest/staff' || route === '/tree-lab')) {
     return (
       <Suspense fallback={<div className="min-h-dvh bg-canvas" />}>
         {route === '/forest' && <ForestPage />}

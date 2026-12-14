@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, TreeDeciduous, Zap } from 'lucide-react'
 import { THREE_R, WASTE } from '../../content'
 import { EXTERNAL_GAME_URL } from '../../hiddenGames'
 import {
@@ -66,12 +66,9 @@ export default function FactsBento() {
 
             <ul className="mt-7 space-y-3">
               {DECOMPOSE_SHOWCASE.map((d, i) => (
-                <li key={d.name} className="grid grid-cols-[2.25rem_1fr] gap-x-3 gap-y-1.5 items-center">
-                  <span
-                    className="row-span-2 h-9 w-9 grid place-items-center text-2xl [&_svg]:h-8 [&_svg]:w-8"
-                    aria-hidden
-                  >
-                    {d.emoji ?? (d.svg ? <span className="contents" dangerouslySetInnerHTML={{ __html: d.svg }} /> : null)}
+                <li key={d.name} className="grid grid-cols-[2.75rem_1fr] gap-x-3 gap-y-1.5 items-center">
+                  <span className="row-span-2 h-11 w-11 rounded-xl bg-white/90 p-1" aria-hidden>
+                    <img src={d.image} alt="" loading="lazy" className="h-full w-full object-contain" />
                   </span>
                   <span className="flex items-baseline justify-between gap-3 text-sm">
                     <span className="text-white/85 truncate">{d.name}</span>
@@ -90,7 +87,7 @@ export default function FactsBento() {
                 </li>
               ))}
             </ul>
-            <p className="text-white/40 text-xs mt-4">
+            <p className="text-white/65 text-xs mt-4">
               ความยาวแถบแบ่งตามช่วงเวลา: สัปดาห์ → ปี → สิบปี → ร้อยปี · ที่มา: US EPA, US NPS, NOAA, Mote Marine Lab
             </p>
           </Card>
@@ -105,11 +102,8 @@ export default function FactsBento() {
 
             <ul className="mt-7 space-y-2.5">
               {FOOD_SHOWCASE.map((f, i) => (
-                <li key={f.en} className="grid grid-cols-[1.75rem_4.5rem_1fr] items-center gap-3">
-                  <span className="text-xl" aria-hidden>
-                    {f.emoji}
-                  </span>
-                  <span className="text-sm text-white/85">{f.label}</span>
+                <li key={f.en} className="grid grid-cols-[5rem_1fr] items-center gap-3">
+                  <span className="text-sm text-white/90">{f.label}</span>
                   <span className="flex items-center gap-2">
                     <motion.span
                       initial={{ width: 0 }}
@@ -118,12 +112,12 @@ export default function FactsBento() {
                       transition={{ duration: 0.9, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] }}
                       className={`h-3 rounded-full shrink-0 ${i === 0 ? 'bg-rose-400' : 'bg-lime/80'}`}
                     />
-                    <span className="text-xs text-white/70 tabular whitespace-nowrap">{nf1.format(f.kg)}</span>
+                    <span className="text-sm text-white/80 tabular whitespace-nowrap">{nf1.format(f.kg)}</span>
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="text-white/40 text-xs mt-4">หน่วย: กก.CO₂e ต่ออาหาร 1 กก. · ที่มา: Poore &amp; Nemecek (2018), Science</p>
+            <p className="text-white/65 text-xs mt-4">หน่วย: กก.CO₂e ต่ออาหาร 1 กก. · ที่มา: Poore &amp; Nemecek (2018), Science</p>
           </Card>
 
           {/* ---- ถัง 4 สี ---- */}
@@ -136,7 +130,7 @@ export default function FactsBento() {
                   <HoverBin color={b.color} name={b.name} className="w-full max-w-20 h-auto" />
                   <span className="mt-2 h-1 w-8 rounded-full" style={{ background: b.color }} aria-hidden />
                   <span className="text-xs sm:text-sm font-medium mt-2">{b.type}</span>
-                  <span className="text-[11px] text-white/50 leading-snug mt-0.5 hidden sm:block">{b.examples}</span>
+                  <span className="text-xs text-white/65 leading-snug mt-0.5 hidden sm:block">{b.examples}</span>
                 </div>
               ))}
             </div>
@@ -153,15 +147,15 @@ export default function FactsBento() {
             </p>
             <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
               <div className="rounded-2xl bg-white/5 p-4">
-                <p className="text-2xl">⚡</p>
-                <p className="mt-1 text-white/85">ไฟ 1 หน่วย ≈ {KG_PER_KWH} กก.CO₂e</p>
+                <Zap size={24} className="text-lime" aria-hidden />
+                <p className="mt-2 text-white/85">ไฟ 1 หน่วย ≈ {KG_PER_KWH} กก.CO₂e</p>
               </div>
               <div className="rounded-2xl bg-white/5 p-4">
-                <p className="text-2xl">🌳</p>
-                <p className="mt-1 text-white/85">ต้นไม้ 1 ต้น ≈ {TREE_KG} กก./ปี</p>
+                <TreeDeciduous size={24} className="text-lime" aria-hidden />
+                <p className="mt-2 text-white/85">ต้นไม้ 1 ต้น ≈ {TREE_KG} กก./ปี</p>
               </div>
             </div>
-            <p className="text-white/40 text-xs mt-4">ที่มา: องค์การบริหารจัดการก๊าซเรือนกระจก (TGO)</p>
+            <p className="text-white/65 text-xs mt-4">ที่มา: องค์การบริหารจัดการก๊าซเรือนกระจก (TGO)</p>
           </Card>
 
           {/* ---- 3R ---- */}

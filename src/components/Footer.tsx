@@ -26,9 +26,11 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className={`grid grid-cols-1 sm:grid-cols-2 gap-10 mb-14 ${hasContact ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
           <div>
-            <div className="inline-flex items-center gap-2 mb-5 rounded-full bg-white px-3 py-2">
-              <img src="/images/low carbon logo.webp" alt="" className="h-7 w-7 shrink-0 object-contain" />
-              <span className="font-display font-semibold text-base text-white whitespace-nowrap">
+            <div className="inline-flex items-center gap-2.5 mb-5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white">
+                <img src="/images/low carbon logo.webp" alt="" className="h-7 w-7 object-contain" />
+              </span>
+              <span className="font-display font-semibold text-lg text-white whitespace-nowrap">
                 Low Carbon <span className="text-lime">KPI</span>
               </span>
             </div>
@@ -97,7 +99,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-6">
-          <p className="text-white/45 text-xs text-center">{FOOTER.copyright}</p>
+          <p className="text-white/65 text-xs text-center">{FOOTER.copyright}</p>
         </div>
       </div>
     </footer>

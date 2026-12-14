@@ -93,7 +93,7 @@ function LiveCard({ game }: { game: Game }) {
         </div>
 
         <h3 className="relative font-display font-semibold text-3xl sm:text-4xl md:text-6xl tracking-tight leading-[1.15] mt-6">
-          {game.emoji} {game.title}
+          {game.title}
         </h3>
         <p className="relative text-white/70 text-base md:text-lg leading-relaxed max-w-lg mt-4">{game.description}</p>
 
@@ -135,14 +135,6 @@ function GameCard({ game }: { game: Game }) {
       href={game.href}
       className={`group relative h-full min-h-[240px] overflow-hidden rounded-[2rem] bg-gradient-to-br ${tone.bg} p-7 flex flex-col transition-transform duration-300 hover:-translate-y-1`}
     >
-      {!mascot && (
-        <span
-          className="absolute -right-3 -top-4 text-[7.5rem] leading-none opacity-90 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
-          aria-hidden
-        >
-          {game.emoji}
-        </span>
-      )}
       <Tags tags={game.tags} className={tone.chip} />
       {mascot && <Mascot src={mascot.mascot ?? ''} says={mascot.mascotSays ?? ''} />}
       <h3 className={`relative font-display font-semibold text-2xl md:text-[1.7rem] tracking-tight leading-snug ${mascot ? 'mt-2 text-center' : 'mt-auto pt-16'} ${tone.ink}`}>
@@ -181,16 +173,21 @@ function CalcBand({ game }: { game: Game }) {
     <Reveal className="md:col-span-2 lg:col-span-3">
       <a
         href={game.href}
-        className="group relative overflow-hidden rounded-[2rem] bg-accent text-white p-7 md:p-10 flex flex-col md:flex-row md:items-center gap-6"
+        className="group relative overflow-hidden rounded-[2rem] bg-accent-deep text-white p-7 md:p-10 flex flex-col md:flex-row md:items-center gap-6"
       >
         <div className="absolute inset-0 bg-[radial-gradient(60%_120%_at_100%_0%,oklch(89%_0.18_128/0.45),transparent)]" aria-hidden />
-        <span className="relative text-6xl md:text-7xl" aria-hidden>
-          {game.emoji}
-        </span>
+        {'image' in game && (
+          <img
+            src={game.image}
+            alt=""
+            loading="lazy"
+            className="relative h-24 w-24 md:h-28 md:w-28 shrink-0 rounded-3xl object-cover ring-4 ring-white/15"
+          />
+        )}
         <div className="relative flex-1">
           <Tags tags={game.tags} className="bg-white/15 text-white" />
           <h3 className="font-display font-semibold text-3xl md:text-4xl tracking-tight leading-snug mt-3">{game.title}</h3>
-          <p className="text-white/80 mt-1.5">{game.description}</p>
+          <p className="text-white/85 mt-1.5">{game.description}</p>
         </div>
         <span className="relative inline-flex items-center justify-center gap-2 rounded-full bg-white text-accent-deep px-7 py-4 font-semibold shrink-0 transition-transform group-hover:translate-x-1">
           {game.cta}

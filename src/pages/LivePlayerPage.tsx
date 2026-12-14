@@ -234,7 +234,7 @@ function AvatarStudio({
 
       {!open ? null : (
       <>
-      <p className="text-ink/60 text-xs mb-1.5">สีพื้น</p>
+      <p className="text-ink/70 text-xs mb-1.5">สีพื้น</p>
       <div className="grid grid-cols-8 gap-1.5 mb-3">
         {AVATAR_PARTS.colors.map((c) => (
           <button
@@ -250,7 +250,7 @@ function AvatarStudio({
         ))}
       </div>
 
-      <p className="text-ink/60 text-xs mb-1.5">กรอบ</p>
+      <p className="text-ink/70 text-xs mb-1.5">กรอบ</p>
       <div className="grid grid-cols-6 gap-1.5 mb-3">
         {AVATAR_PARTS.rings.map((r) => (
           <button
@@ -272,7 +272,7 @@ function AvatarStudio({
 
       {rows.map((row) => (
         <div key={row.key}>
-          <p className="text-ink/60 text-xs mb-1.5">{row.label}</p>
+          <p className="text-ink/70 text-xs mb-1.5">{row.label}</p>
           <div className={`grid ${row.cols} gap-1.5 mb-3`}>
             {row.options.map((option) => (
               <button
@@ -284,7 +284,7 @@ function AvatarStudio({
                   look[row.key] === option ? 'bg-accent/20 ring-2 ring-accent' : 'bg-ink/5'
                 }`}
               >
-                {option || <span className="text-ink/35 text-xs">ไม่มี</span>}
+                {option || <span className="text-ink/70 text-xs">ไม่มี</span>}
               </button>
             ))}
           </div>
@@ -364,14 +364,14 @@ function PlayerHeader({ room, score, rank }: { room: RoomSnapshot; score: number
   const playing = room.status === 'running'
   return (
     <div className="flex items-center justify-between gap-3 mb-2 sm:mb-4 shrink-0">
-      <p className="text-ink/60 text-sm">
+      <p className="text-ink/70 text-sm">
         {playing
           ? `ข้อ ${room.roundIndex + 1} / ${room.totalRounds}`
           : room.status === 'finished'
             ? 'จบเกมแล้ว'
             : 'ห้องรอเริ่มเกม'}
       </p>
-      <p className="text-ink/60 text-sm">
+      <p className="text-ink/70 text-sm">
         <span className="tabular text-accent-deep text-lg font-semibold">
           {score.toLocaleString('th-TH')}
         </span>{' '}
@@ -395,12 +395,12 @@ function PlayerLobby({ room, onLeave }: { room: RoomSnapshot; onLeave: () => voi
       <p className="text-ink text-lg font-medium mb-6">{me.name}</p>
 
       <p className="text-ink/70 text-sm mb-2">เข้าห้องแล้ว รอสตาฟเริ่มเกม</p>
-      <p className="text-ink/55 text-sm mb-6">
+      <p className="text-ink/70 text-sm mb-6">
         ตอนนี้มี <span className="tabular text-accent-deep font-medium">{room.playerCount}</span> คนในห้อง
         — ดูรายชื่อทั้งหมดได้ที่จอหน้าห้อง
       </p>
 
-      <button type="button" onClick={onLeave} className="text-ink/50 text-sm underline">
+      <button type="button" onClick={onLeave} className="text-ink/70 text-sm underline">
         ออกจากห้อง
       </button>
     </div>
@@ -412,7 +412,7 @@ function PhaseCountdown({ room }: { room: RoomSnapshot }) {
   const seconds = Math.max(1, Math.ceil((room.phaseEndsAt - now) / 1000))
   return (
     <div className="pop-card py-16 text-center">
-      <p className="text-ink/60 mb-2">ข้อ {room.roundIndex + 1} พร้อมนะ</p>
+      <p className="text-ink/70 mb-2">ข้อ {room.roundIndex + 1} พร้อมนะ</p>
       <motion.p
         key={seconds}
         initial={{ scale: 0.6, opacity: 0 }}
@@ -449,7 +449,7 @@ function AnsweringView({
         countdown={{ endsAt, totalMs: LIVE_CONFIG.answerMs }}
       />
 
-      <p className="text-ink/45 text-[11px] sm:text-xs text-center mt-2 sm:mt-4 tabular">
+      <p className="text-ink/70 text-xs sm:text-xs text-center mt-2 sm:mt-4 tabular">
         ตอบแล้ว {room.answeredCount} / {room.playerCount} คน
       </p>
     </div>
@@ -521,7 +521,7 @@ function ExplainView({ room }: { room: RoomSnapshot }) {
       <div className="flex items-center gap-3 mb-4">
         <MascotBin color={bin.color} mood="correct" className="w-16 shrink-0" />
         <div>
-          <p className="text-ink/55 text-xs">คำตอบที่ถูกต้อง</p>
+          <p className="text-ink/70 text-xs">คำตอบที่ถูกต้อง</p>
           <p className="text-ink text-lg font-medium">
             {bin.type} · {bin.name}
           </p>
@@ -548,7 +548,7 @@ function BoardView({ room, uid, rank }: { room: RoomSnapshot; uid: string; rank:
     <div className="pop-card p-5">
       <div className="flex items-center justify-between mb-4">
         <p className="text-ink font-medium">อันดับตอนนี้</p>
-        <p className="text-ink/60 text-sm">
+        <p className="text-ink/70 text-sm">
           คุณอยู่อันดับ <span className="tabular text-accent-deep font-semibold">{rank}</span> จาก{' '}
           {room.playerCount}
         </p>
@@ -565,7 +565,7 @@ function PlayerFinale({ room, uid }: { room: RoomSnapshot; uid: string }) {
   return (
     <div className="pop-card p-5 text-center">
       <p className="font-display text-xl text-ink mb-1">ประกาศผล</p>
-      <p className="text-ink/55 text-sm mb-5">
+      <p className="text-ink/70 text-sm mb-5">
         {nextRank > 0 ? `กำลังเฉลยอันดับ ${nextRank}…` : 'ครบทุกอันดับแล้ว'}
       </p>
       <Leaderboard entries={revealed} highlightUid={uid} />
@@ -588,7 +588,7 @@ function PlayerSummary({ room, uid }: { room: RoomSnapshot; uid: string }) {
       {champion?.uid === uid && <Confetti count={70} seed="win" />}
 
       <div className="pop-card p-6 text-center">
-        <p className="text-ink/55 text-sm mb-1">จบเกมแล้ว</p>
+        <p className="text-ink/70 text-sm mb-1">จบเกมแล้ว</p>
         <p className="font-display text-5xl text-accent-deep tabular mb-1">
           {me.score.toLocaleString('th-TH')}
         </p>
@@ -604,7 +604,7 @@ function PlayerSummary({ room, uid }: { room: RoomSnapshot; uid: string }) {
 
       <div className="pop-card p-5">
         <p className="text-ink font-medium mb-1">ข้อที่ยังไม่ถูก ({wrong.length} ข้อ)</p>
-        <p className="text-ink/55 text-xs mb-4">อ่านทวนตรงนี้ได้ ครั้งหน้าจะไม่พลาดอีก</p>
+        <p className="text-ink/70 text-xs mb-4">อ่านทวนตรงนี้ได้ ครั้งหน้าจะไม่พลาดอีก</p>
         {wrong.length === 0 ? (
           <p className="text-emerald-700 text-sm">ถูกหมดทุกข้อ เก่งมาก</p>
         ) : (
@@ -614,8 +614,9 @@ function PlayerSummary({ room, uid }: { room: RoomSnapshot; uid: string }) {
               const mineBin = r.result?.bin ? binById(r.result.bin) : null
               return (
                 <li key={r.round.index} className="rounded-2xl bg-ink/[0.04] p-3">
-                  <p className="text-ink text-sm font-medium mb-1">
-                    {r.round.itemEmoji} {r.round.itemName}
+                  <p className="flex items-center gap-2 text-ink text-sm font-medium mb-1">
+                    <img src={r.round.itemImage} alt="" loading="lazy" className="h-9 w-9 object-contain" />
+                    {r.round.itemName}
                   </p>
                   <p className="text-ink/70 text-xs mb-2">
                     คุณตอบ {mineBin ? mineBin.type : 'ไม่ทัน'} · ที่ถูกคือ{' '}
@@ -627,7 +628,7 @@ function PlayerSummary({ room, uid }: { room: RoomSnapshot; uid: string }) {
                       href={r.reveal.source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1.5 inline-flex items-start gap-1 text-accent-deep text-[11px] leading-snug underline decoration-accent-deep/40 underline-offset-2"
+                      className="mt-1.5 inline-flex items-start gap-1 text-accent-deep text-xs leading-snug underline decoration-accent-deep/40 underline-offset-2"
                     >
                       <ExternalLink size={11} className="shrink-0 mt-0.5" />
                       <span>{r.reveal.source.label}</span>

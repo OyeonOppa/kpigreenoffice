@@ -23,7 +23,7 @@ function NumberField({ label, value, onChange, unit }: NumberFieldProps) {
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="เติมตัวเลข"
-          className="w-full bg-transparent text-ink placeholder:text-ink/30 px-4 py-3 outline-none text-sm"
+          className="w-full bg-transparent text-ink placeholder:text-ink/50 px-4 py-3 outline-none text-sm"
         />
         {unit && <span className="text-ink/65 text-xs whitespace-nowrap">{unit}</span>}
       </div>

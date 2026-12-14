@@ -7,7 +7,7 @@
 // แก้ข้อมูลต้นทางแล้วหน้าแรกเปลี่ยนตามเอง
 
 import { EMISSION_FACTORS } from '../../content'
-import { ITEMS, SVGS, TIERS, type Item } from '../../decompose/cards'
+import { ITEMS, TIERS, type Item } from '../../decompose/cards'
 import { FOOD_CARBON } from '../../knowledge/foodCarbon'
 
 const item = (name: string): Item => {
@@ -26,21 +26,23 @@ const food = (en: string) => {
 const stripApprox = (t: string) => t.replace(/^ราว\s*/, '')
 
 // ---------- ขยะในทะเล: เรียงจากย่อยเร็วไปช้า ----------
-export const DECOMPOSE_SHOWCASE = [
-  'เปลือกกล้วย',
-  'หนังสือพิมพ์',
-  'ก้นบุหรี่',
-  'ถุงพลาสติกหูหิ้ว',
-  'กระป๋องอะลูมิเนียม',
-  'ขวดน้ำพลาสติก',
-  'เอ็นตกปลา',
-].map((name) => {
+// เลือกเฉพาะของที่มีภาพถ่ายจริง (ไฟล์เดียวกับที่ใช้ในเกม) และไล่ครบทุกช่วงเวลา
+export const DECOMPOSE_SHOWCASE = (
+  [
+    ['เปลือกกล้วย', 'banana-peel'],
+    ['หนังสือพิมพ์', 'newspaper'],
+    ['กล่องนมเคลือบไข', 'uht-carton'],
+    ['ถุงพลาสติกหูหิ้ว', 'dirty-plastic-bag'],
+    ['กระป๋องอะลูมิเนียม', 'aluminum-can'],
+    ['ขวดน้ำพลาสติก', 'plastic-bottle'],
+    ['ขวดแก้ว', 'glass-bottle'],
+  ] as const
+).map(([name, file]) => {
   const it = item(name)
   const tier = TIERS.find((t) => t.n === it.tier)!
   return {
     name: it.name,
-    emoji: it.emoji,
-    svg: it.svg ? SVGS[it.svg] : undefined,
+    image: `/images/item-${file}.webp`,
     time: it.time,
     tier: it.tier,
     tierName: tier.name,
@@ -50,13 +52,13 @@ export const DECOMPOSE_SHOWCASE = [
 
 // ---------- อาหาร: kgCO2e ต่ออาหาร 1 กก. ----------
 export const FOOD_SHOWCASE = [
-  { en: 'Beef (beef herd)', label: 'เนื้อวัว', emoji: '🥩' },
-  { en: 'Prawns (farmed)', label: 'กุ้งเลี้ยง', emoji: '🦐' },
-  { en: 'Pig Meat', label: 'เนื้อหมู', emoji: '🐖' },
-  { en: 'Poultry Meat', label: 'เนื้อไก่', emoji: '🍗' },
-  { en: 'Eggs', label: 'ไข่', emoji: '🥚' },
-  { en: 'Rice', label: 'ข้าว', emoji: '🍚' },
-  { en: 'Tofu', label: 'เต้าหู้', emoji: '🌱' },
+  { en: 'Beef (beef herd)', label: 'เนื้อวัว' },
+  { en: 'Prawns (farmed)', label: 'กุ้งเลี้ยง' },
+  { en: 'Pig Meat', label: 'เนื้อหมู' },
+  { en: 'Poultry Meat', label: 'เนื้อไก่' },
+  { en: 'Eggs', label: 'ไข่' },
+  { en: 'Rice', label: 'ข้าว' },
+  { en: 'Tofu', label: 'เต้าหู้' },
 ].map((f) => ({ ...f, kg: food(f.en).kg }))
 
 const beef = food('Beef (beef herd)')

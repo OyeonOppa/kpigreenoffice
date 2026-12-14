@@ -31,7 +31,7 @@ export default function ImpactStats() {
       <p className="text-ink/65 text-sm sm:text-base leading-relaxed mb-4 max-w-2xl mx-auto text-center">
         {ORG_IMPACT.intro}
       </p>
-      <p className="text-ink/55 text-xs sm:text-sm text-center mb-7 max-w-2xl mx-auto">
+      <p className="text-ink/70 text-xs sm:text-sm text-center mb-7 max-w-2xl mx-auto">
         {ORG_IMPACT.periodLabel}
       </p>
 
@@ -45,7 +45,7 @@ export default function ImpactStats() {
                 <span className="font-display text-3xl sm:text-4xl text-ink leading-none tabular">
                   {nf.format(carbonSavedKg)}
                 </span>
-                <span className="text-ink/55 text-xs">kg CO₂e</span>
+                <span className="text-ink/70 text-xs">kg CO₂e</span>
               </div>
               <p className="text-ink text-sm font-medium mt-1">คาร์บอนที่ทั้งองค์กรลดได้แล้ว</p>
 
@@ -55,7 +55,7 @@ export default function ImpactStats() {
                   style={{ width: `${carbonPct * 100}%` }}
                 />
               </div>
-              <p className="text-ink/50 text-xs leading-snug mt-2">
+              <p className="text-ink/70 text-xs leading-snug mt-2">
                 {Math.round(carbonPct * 100)}% ของเป้าปีนี้ ({nf.format(carbonGoalKg)} kg CO₂e) ·
                 เทียบเท่าการปลูกต้นไม้ราว {nf.format(trees)} ต้น ให้ดูดซับคาร์บอนหนึ่งปี
               </p>
@@ -64,7 +64,7 @@ export default function ImpactStats() {
             <>
               <Pending label={pendingLabel} />
               <p className="text-ink text-sm font-medium mt-2">คาร์บอนที่ทั้งองค์กรลดได้</p>
-              <p className="text-ink/50 text-xs leading-snug mt-1">
+              <p className="text-ink/70 text-xs leading-snug mt-1">
                 รวมทุกมาตรการเป็นหน่วยเดียวกัน (kg CO₂e) เทียบกับเป้าหมายที่หน่วยงานประกาศ
               </p>
             </>
@@ -83,19 +83,19 @@ export default function ImpactStats() {
                   <span className="font-display text-2xl sm:text-3xl text-ink leading-none tabular">
                     {nf.format(s.value)}
                   </span>
-                  <span className="text-ink/55 text-xs">{s.unit}</span>
+                  <span className="text-ink/70 text-xs">{s.unit}</span>
                 </div>
               ) : (
                 <Pending label={pendingLabel} />
               )}
               <p className="text-ink text-sm font-medium mt-1">{s.label}</p>
-              <p className="text-ink/50 text-xs leading-snug mt-1">{s.caption}</p>
+              <p className="text-ink/70 text-xs leading-snug mt-1">{s.caption}</p>
             </div>
           )
         })}
       </div>
 
-      <p className="text-ink/50 text-[11px] mt-4">{ORG_IMPACT.note}</p>
+      <p className="text-ink/70 text-xs mt-4">{ORG_IMPACT.note}</p>
     </div>
   )
 }
@@ -103,7 +103,7 @@ export default function ImpactStats() {
 /** ป้ายแทนตัวเลขตอนที่ยังไม่มีรายงาน — ให้ที่ว่างดูตั้งใจ ไม่ใช่ตัวเลขที่โหลดไม่ขึ้น */
 function Pending({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.06] text-ink/55 text-xs px-2.5 py-1">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-ink/[0.06] text-ink/70 text-xs px-2.5 py-1">
       <span className="w-1.5 h-1.5 rounded-full bg-ink/25" aria-hidden />
       {label}
     </span>

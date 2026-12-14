@@ -80,7 +80,7 @@ export default function SignInDialog({ open, onClose }: { open: boolean; onClose
               type="button"
               onClick={onClose}
               aria-label="ปิด"
-              className="absolute right-3 top-3 rounded-full p-2 text-ink/45 hover:text-ink hover:bg-ink/5 transition-colors"
+              className="absolute right-3 top-3 rounded-full p-2 text-ink/70 hover:text-ink hover:bg-ink/5 transition-colors"
             >
               <X size={18} />
             </button>
@@ -89,7 +89,7 @@ export default function SignInDialog({ open, onClose }: { open: boolean; onClose
             <h2 id="signin-title" className="font-display text-xl text-ink text-center mb-1">
               {FOREST.auth.title}
             </h2>
-            <p className="text-ink/60 text-sm text-center mb-5">{FOREST.auth.intro}</p>
+            <p className="text-ink/70 text-sm text-center mb-5">{FOREST.auth.intro}</p>
 
             <label className="block text-ink/70 text-sm mb-1" htmlFor="signin-username">
               ชื่อผู้ใช้
@@ -107,7 +107,7 @@ export default function SignInDialog({ open, onClose }: { open: boolean; onClose
               aria-describedby="signin-username-hint"
               className="w-full rounded-2xl border-2 border-line bg-surface px-4 py-2.5 outline-none focus:border-accent"
             />
-            <p id="signin-username-hint" className="text-ink/50 text-xs mt-1 leading-relaxed">
+            <p id="signin-username-hint" className="text-ink/70 text-xs mt-1 leading-relaxed">
               {FOREST.auth.usernameHint}
             </p>
 
@@ -124,7 +124,7 @@ export default function SignInDialog({ open, onClose }: { open: boolean; onClose
               aria-describedby="signin-password-hint"
               className="w-full rounded-2xl border-2 border-line bg-surface px-4 py-2.5 outline-none focus:border-accent"
             />
-            <p id="signin-password-hint" className="text-ink/50 text-xs mt-1 leading-relaxed">
+            <p id="signin-password-hint" className="text-ink/70 text-xs mt-1 leading-relaxed">
               {FOREST.auth.passwordHint}
             </p>
 
@@ -140,7 +140,7 @@ export default function SignInDialog({ open, onClose }: { open: boolean; onClose
             </button>
 
             {FOREST_REHEARSAL && (
-              <p className="text-ink/45 text-xs text-center mt-4 leading-relaxed">
+              <p className="text-ink/70 text-xs text-center mt-4 leading-relaxed">
                 {FOREST.auth.mockHint}
               </p>
             )}

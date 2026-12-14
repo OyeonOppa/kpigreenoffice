@@ -37,7 +37,7 @@ export function PolicySection() {
                     <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/10 text-accent-deep group-hover:bg-accent group-hover:text-white transition-colors">
                       <Icon size={22} />
                     </span>
-                    <span className="font-display text-ink/20 text-3xl font-semibold tabular">0{i + 1}</span>
+                    <span className="font-display text-accent text-3xl font-semibold tabular" aria-hidden>0{i + 1}</span>
                   </div>
                   <h3 className="font-display font-semibold text-2xl text-ink mt-8">{p.title}</h3>
                   <p className="text-ink/65 text-sm leading-relaxed mt-2">{p.body}</p>

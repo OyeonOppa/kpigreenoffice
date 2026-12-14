@@ -1,7 +1,7 @@
 import Navbar from '../components/Navbar'
-import ContentShell, { CARD_LINK, PageCards, PageHero, Section } from '../components/seo/ContentShell'
+import ContentShell, { CARD_LINK, PageCards, PageHero, Section, Thumb } from '../components/seo/ContentShell'
 import { GAMES_PROMO } from '../content'
-import { EXTERNAL_GAME_URL } from '../hiddenGames'
+import { EXTERNAL_GAME_URL, isHidden } from '../hiddenGames'
 import { SEO_PAGES, pageByPath } from '../seo/pages'
 
 const articles = SEO_PAGES.filter((p) => p.kind === 'article')
@@ -28,7 +28,7 @@ export function KnowledgeHubPage() {
   )
 }
 
-const internalGames = GAMES_PROMO.items.filter((g) => g.href === '/#/forest' || g.href === '/#/live')
+const internalGames = GAMES_PROMO.items.filter((g) => (g.href === '/#/forest' || g.href === '/#/live') && !isHidden(g.href))
 const externalGames = GAMES_PROMO.items.filter((g) => g.href === EXTERNAL_GAME_URL)
 
 export function GamesHubPage() {
@@ -41,7 +41,7 @@ export function GamesHubPage() {
         <GameLinks items={externalGames} />
         {games.length > 0 && <PageCards pages={games} />}
       </Section>
-      <Section title="กิจกรรมสำหรับบุคลากรในหน่วยงาน">
+      <Section title="เล่นพร้อมกันหลายคน">
         <GameLinks items={internalGames} />
       </Section>
     </ContentShell>
@@ -54,7 +54,7 @@ function GameLinks({ items }: { items: typeof GAMES_PROMO.items }) {
       {items.map((g) => (
         <li key={g.href}>
           <a href={g.href} className={CARD_LINK}>
-            <span className="text-3xl shrink-0" aria-hidden>{g.emoji}</span>
+            {'image' in g && g.image && <Thumb src={g.image} />}
             <span className="min-w-0">
               <span className="block font-semibold text-lg text-ink">{g.title}</span>
               <span className="block text-sm text-ink/65 leading-snug mt-0.5">{g.description}</span>
@@ -72,7 +72,7 @@ export function NotFoundPage() {
       <Navbar />
       <PageHero>
         <div className="text-center py-10">
-          <div className="text-7xl mb-4" aria-hidden>🗑️</div>
+          <img src="/images/mascot.webp" alt="" width={595} height={720} className="mascot-float h-36 w-auto mx-auto mb-6 drop-shadow-xl" />
           <h1 className="font-display font-semibold text-4xl sm:text-6xl tracking-tight">ไม่พบหน้านี้</h1>
           <p className="text-white/70 mt-4">หน้านี้อาจถูกย้ายหรือไม่มีอยู่จริง ลองเริ่มจากหน้าด้านล่าง</p>
           <div className="flex flex-wrap justify-center gap-3 mt-8">

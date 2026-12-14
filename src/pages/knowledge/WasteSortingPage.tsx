@@ -39,7 +39,7 @@ export default function WasteSortingPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-sm text-ink/60">
+        <p className="text-sm text-ink/70">
           สีเหล่านี้เป็นแนวทางที่ใช้กันทั่วไปในไทย แต่ละพื้นที่หรืออาคารอาจกำหนดต่างออกไป ควรดูป้ายกำกับของถังและประกาศของท้องถิ่นก่อนเสมอ
         </p>
       </Section>
