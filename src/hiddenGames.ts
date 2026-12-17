@@ -13,5 +13,5 @@ export const HIDDEN_GAMES: readonly string[] = [
 /** รับได้ทั้ง '#/x' และ '/#/x' */
 export const isHidden = (href: string) => HIDDEN_GAMES.includes(href.startsWith('#/') ? `/${href}` : href)
 
-/** เกมชุดใหม่ (อีกโปรเจกต์หนึ่ง) — ทิ้งให้ถูกถัง + ย่อยนานแค่ไหน? */
-export const EXTERNAL_GAME_URL = 'https://low-carbon-game.webmaster-af3.workers.dev'
+/** เกมชุดใหม่ (มาจาก repo trash-game-kickoff) — build ด้วย base /play/ แล้ววางไว้ใน public/play/ เพื่อให้นับยอดใน GA4 ชุดเดียวกับเว็บ */
+export const EXTERNAL_GAME_URL = 'https://lowcarbon.kpi.ac.th/play/'
