@@ -46,7 +46,7 @@ game/
   backend.ts      interface กลาง — หน้าจอคุยกับหลังบ้านผ่านตัวนี้ตัวเดียว
   mockBackend.ts  หลังบ้านจำลอง (localStorage + BroadcastChannel)
   index.ts        จุดสลับ adapter   ← เปลี่ยนไปใช้ของจริงที่บรรทัดเดียวนี้
-  hooks.ts        useAuth / useRoom / useNow / useHashRoute
+  hooks.ts        useAuth / useRoom / useNow
   sfx.ts          เสียงประกอบ สังเคราะห์ด้วย Web Audio ไม่ต้องมีไฟล์เสียง
   avatar.ts       สุ่ม/ประกอบตัวละครประจำตัวผู้เล่น
 

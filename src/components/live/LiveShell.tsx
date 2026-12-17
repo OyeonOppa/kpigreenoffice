@@ -19,7 +19,7 @@ export default function LiveShell({ children, fill = false, topRight }: LiveShel
       <div className="flex items-center justify-between gap-3 bg-night text-white px-4 sm:px-6 py-2 sm:py-3 mb-3 sm:mb-5 shrink-0">
         <a href="/" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-white/80 hover:text-lime transition-colors">
           <span className="grid place-items-center rounded-full bg-white h-8 w-8">
-            <img src="/images/low carbon logo.webp" alt="" className="h-5 w-5 object-contain" />
+            <img src="/images/logo-small.webp" alt="" className="h-5 w-5 object-contain" />
           </span>
           <Home size={16} /> <span className="hidden sm:inline">หน้าแรก</span>
         </a>

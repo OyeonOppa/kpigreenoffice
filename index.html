@@ -2,8 +2,19 @@
 <html lang="th">
   <head>
     <meta charset="UTF-8" />
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    <!-- ใช้ส่งเหตุการณ์เข้า GA4 (src/analytics.ts) -->
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() { dataLayer.push(arguments) }
+      // GA4 ตัดส่วนหลัง # ทิ้ง ต้องบอกก่อน GTM โหลดว่าเปิดมาที่ห้องแข่ง ไม่ใช่หน้าแรก
+      ;(function () {
+        var titles = { '/live': 'ประลองแยกขยะ (ผู้เล่น)', '/live/host': 'ประลองแยกขยะ (จอกลาง)' }
+        var route = location.hash.slice(1).split('?')[0].replace(/\/+$/, '')
+        if (titles[route]) gtag('set', { page_location: location.origin + route + '/' + location.search, page_title: titles[route] })
+      })()
+    </script>
+    <!-- Google Tag Manager — โหลดเฉพาะโดเมนจริง การทดสอบในเครื่องและบน pages.dev จะได้ไม่ปนยอด -->
+    <script>if(location.hostname==='lowcarbon.kpi.ac.th')(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -12,10 +23,9 @@
     <link rel="icon" type="image/webp" href="/images/logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f3f8f4" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" />
+    <!-- ฟอนต์ที่ใช้ในหัวข้อและเนื้อความส่วนแรกของทุกหน้า ที่เหลือโหลดตาม src/index.css -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/kanit/files/kanit-thai-600-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/kanit/files/kanit-thai-400-normal.woff2" />
     <!--seo:start--><title>Low Carbon KPI</title><!--seo:end-->
   </head>
   <body>

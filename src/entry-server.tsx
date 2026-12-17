@@ -4,7 +4,7 @@ import App from './App'
 
 export { SEO_PAGES } from './seo/pages'
 export { HIDDEN_GAMES } from './hiddenGames'
-export { headFor, llmsTxt, notFoundHead, sitemapXml } from './seo/head'
+export { headFor, llmsTxt, notFoundHead, sitemapXml, standaloneIntro } from './seo/head'
 
 /** แปลงหน้าเป็น HTML ตอน build — ใช้ prerender เพราะต้องรอหน้าที่โหลดแบบ lazy ให้เสร็จก่อน */
 export async function render(path: string): Promise<string> {

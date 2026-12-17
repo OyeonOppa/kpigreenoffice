@@ -33,6 +33,16 @@ export default function OrgShowcase() {
         </dl>
 
         <Slideshow />
+
+        {/* ตัวหนังสือในภาพเล็กบนมือถือ และโปรแกรมอ่านจอกับเครื่องมือค้นหาอ่านภาพไม่ได้ */}
+        <details className="w-full max-w-5xl mx-auto mt-4 text-ink/80">
+          <summary className="cursor-pointer w-fit rounded-full px-4 py-2 text-sm font-medium text-accent-deep hover:bg-accent/10">อ่านเนื้อหาในสไลด์เป็นข้อความ</summary>
+          <ol className="list-decimal pl-9 pr-4 mt-2 space-y-2 leading-relaxed">
+            {slides.map((s) => (
+              <li key={s.src}>{s.alt}</li>
+            ))}
+          </ol>
+        </details>
       </div>
     </section>
   )
@@ -48,6 +58,11 @@ function Slideshow() {
   const playing = choice ?? !reduced
   const [inView, setInView] = useState(false)
   const [full, setFull] = useState(false)
+
+  // โหลดเฉพาะหน้าที่เปิดแล้วกับหน้าถัดไป ไม่งั้นคนที่แค่ผ่านมาต้องโหลดรูปครบทุกหน้า
+  const [seen, setSeen] = useState<ReadonlySet<number>>(() => new Set([0]))
+  if (!seen.has(index)) setSeen(new Set([...seen, index]))
+  const upcoming = inView || full ? (index + 1) % slides.length : -1
 
   const go = useCallback((i: number) => setIndex((i + slides.length) % slides.length), [])
 
@@ -125,7 +140,7 @@ function Slideshow() {
           swipeFrom.current = null
         }}
       >
-        {slides.map((s, i) => (
+        {slides.map((s, i) => (seen.has(i) || i === upcoming) && (
           <img
             key={s.src}
             src={s.src}
@@ -143,7 +158,7 @@ function Slideshow() {
       {/* แถบความคืบหน้า: หนึ่งช่องต่อหนึ่งหน้า กดข้ามไปหน้านั้นได้ */}
       <div className="flex gap-1 px-4 pt-2">
         {slides.map((s, i) => (
-          <button key={s.src} type="button" aria-label={`ไปหน้า ${i + 1}`} aria-current={i === index} onClick={() => go(i)} className="group flex-1 py-2">
+          <button key={s.src} type="button" aria-label={`ไปหน้า ${i + 1}`} aria-current={i === index} onClick={() => go(i)} className="group flex-1 py-[9px]">
             <span className={`block h-1.5 rounded-full ${i === index ? 'bg-lime' : 'bg-white/30 group-hover:bg-white/60'}`} />
           </button>
         ))}

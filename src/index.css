@@ -1,4 +1,8 @@
-/* ฟอนต์ Kanit โหลดจาก <link> ใน index.html — @import ในนี้ทำให้เบราว์เซอร์เจอฟอนต์ช้า */
+/* ฟอนต์ Kanit เก็บไว้ในเว็บเอง ไม่ต้องรอเซิร์ฟเวอร์ของ Google — ไฟล์ที่ใช้ตอนเปิดหน้าสั่งโหลดล่วงหน้าใน index.html */
+@import '@fontsource/kanit/400.css';
+@import '@fontsource/kanit/500.css';
+@import '@fontsource/kanit/600.css';
+@import '@fontsource/kanit/700.css';
 @import 'tailwindcss';
 
 @theme {
@@ -27,6 +31,22 @@
   --color-lime: oklch(89% 0.18 128);
 
   --animate-marquee: marquee 70s linear infinite;
+}
+
+/* ส่วนแรกของหน้าแรกค่อยๆ โผล่ — เริ่มได้เลยไม่ต้องรอจาวาสคริปต์ */
+.hero-in {
+  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
 }
 
 @keyframes marquee {

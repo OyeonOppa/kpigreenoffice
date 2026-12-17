@@ -1,7 +1,7 @@
 import Navbar from '../components/Navbar'
 import ContentShell, { CARD_LINK, PageCards, PageHero, Section, Thumb } from '../components/seo/ContentShell'
 import { GAMES_PROMO } from '../content'
-import { EXTERNAL_GAME_URL, isHidden } from '../hiddenGames'
+import { isHidden } from '../hiddenGames'
 import { SEO_PAGES, pageByPath } from '../seo/pages'
 
 const articles = SEO_PAGES.filter((p) => p.kind === 'article')
@@ -21,15 +21,13 @@ export function KnowledgeHubPage() {
         <PageCards pages={tools} />
       </Section>
       <Section title="เรียนรู้ผ่านเกม">
-        <GameLinks items={externalGames} />
-        {games.length > 0 && <PageCards pages={games} />}
+        <PageCards pages={games} />
       </Section>
     </ContentShell>
   )
 }
 
 const internalGames = GAMES_PROMO.items.filter((g) => (g.href === '/#/forest' || g.href === '/#/live') && !isHidden(g.href))
-const externalGames = GAMES_PROMO.items.filter((g) => g.href === EXTERNAL_GAME_URL)
 
 export function GamesHubPage() {
   return (
@@ -38,12 +36,22 @@ export function GamesHubPage() {
         เกมสั้นเรื่องการแยกขยะและเวลาย่อยสลาย เล่นบนเว็บได้ทันทีโดยไม่ต้องสมัครสมาชิก เหมาะกับห้องเรียน ชุมชน และกิจกรรมองค์กร
       </p>
       <Section title="เกมที่เล่นได้เลย">
-        <GameLinks items={externalGames} />
-        {games.length > 0 && <PageCards pages={games} />}
+        <PageCards pages={games} />
       </Section>
       <Section title="เล่นพร้อมกันหลายคน">
         <GameLinks items={internalGames} />
       </Section>
+      {/* เกมที่ build แยกไม่มีที่ให้อ่านกติกาบนหน้าตัวเอง จึงอธิบายไว้ตรงนี้ */}
+      {games.map((g) => g.standalone && g.guide && (
+        <Section key={g.path} title={`วิธีเล่น ${g.name}`}>
+          <p>{g.guide.summary}</p>
+          <ol className="list-decimal pl-5 space-y-1.5">
+            {g.guide.steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </Section>
+      ))}
     </ContentShell>
   )
 }

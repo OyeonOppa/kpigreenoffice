@@ -1,7 +1,8 @@
-import { useState, useSyncExternalStore, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
-import JoinQr from '../live/JoinQr'
 import MascotBin from '../live/MascotBin'
+
+const JoinQr = lazy(() => import('../live/JoinQr'))
 
 /** ค่อยๆ โผล่ขึ้นมาตอนเลื่อนถึง — ใช้ซ้ำทุก section ของหน้าแรก */
 export function Reveal({
@@ -79,6 +80,28 @@ export function SectionHeading({
   )
 }
 
+/** QR ที่สร้างเมื่อเลื่อนมาใกล้ — บนมือถือ QR ใน hero ถูกซ่อน จึงไม่ต้องโหลดตัวสร้าง QR เลย */
+export function LazyQr({ url, size, alt, className = '' }: { url: string; size: number; alt: string; className?: string }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '300px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const blank = <div ref={box} className={`rounded-2xl bg-ink/5 ${className}`} style={{ width: size, height: size }} aria-hidden />
+  if (!near) return blank
+  return (
+    <Suspense fallback={blank}>
+      <JoinQr url={url} size={size} className={className} alt={alt} />
+    </Suspense>
+  )
+}
+
 /**
  * ที่อยู่เว็บที่กำลังเปิดอยู่ — ใช้ทำ QR ให้คนที่บูธสแกนแล้วเปิดเว็บเดียวกันบนมือถือ
  * อ่านจาก location ฝั่งเบราว์เซอร์ (ตอน prerender ไม่มี window ได้ null) จึงตรงกับโดเมนที่ใช้จริงเสมอ
@@ -97,7 +120,7 @@ export function SiteQr({ path = '/', size = 160, className = '' }: { path?: stri
   const origin = useOrigin()
   const url = origin ? `${origin}${path}` : null
   if (!url) return <div className={`rounded-2xl bg-ink/5 ${className}`} style={{ width: size, height: size }} aria-hidden />
-  return <JoinQr url={url} size={size} className={className} alt={`สแกนเพื่อเปิด ${url} บนมือถือ`} />
+  return <LazyQr url={`${url}?utm_source=home&utm_medium=qr`} size={size} className={className} alt={`สแกนเพื่อเปิด ${url} บนมือถือ`} />
 }
 
 export function SiteHost({ className = '' }: { className?: string }) {

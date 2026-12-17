@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { AlertCircle, Check, ChevronDown, ExternalLink, Shuffle, X } from 'lucide-react'
+import { track, trackOnce } from '../analytics'
 import { AVATAR_PARTS, WASTE } from '../content'
 import { LIVE_CONFIG, backend, type AvatarLook, type BinId, type RoomSnapshot } from '../game'
 import { lookFromSeed, randomLook, ringStyle } from '../game/avatar'
@@ -121,6 +122,7 @@ function JoinCard({
       setError(result.reason ?? 'เข้าห้องไม่สำเร็จ')
       return
     }
+    track('live_join', { entry: pinFromQr && pinFromQr === pin ? 'qr' : 'pin' })
     sfx.join()
     onJoined(pin.trim())
   }
@@ -310,6 +312,17 @@ function PlayerGame({
   onLeave: () => void
 }) {
   const me = room.me!
+
+  // นับเริ่มและจบเกมคนละครั้งต่อห้อง — finale คือเล่นครบทุกข้อแล้ว ไม่รอสตาฟเฉลยอันดับจนจบ
+  const started = room.status === 'running'
+  const finished = room.phase === 'finale' || room.phase === 'ended'
+  useEffect(() => {
+    if (started) trackOnce(`${pin}:start`, 'game_start', { game: 'live-quiz' })
+  }, [started, pin])
+  useEffect(() => {
+    if (finished) trackOnce(`${pin}:complete`, 'game_complete', { game: 'live-quiz', score: me.score, correct: me.correct })
+  }, [finished, pin, me.score, me.correct])
+
   const [optimistic, setOptimistic] = useState<{ round: number; bin: BinId } | null>(null)
 
   const storedAnswer = backend.getMyAnswer(pin, room.roundIndex)

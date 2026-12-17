@@ -13,6 +13,7 @@
     "worker:deploy": "npm --prefix worker run deploy"
   },
   "dependencies": {
+    "@fontsource/kanit": "^5.3.1",
     "@tailwindcss/vite": "^4.3.3",
     "framer-motion": "^12.42.2",
     "lucide-react": "^1.25.0",

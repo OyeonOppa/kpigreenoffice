@@ -1,5 +1,6 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { trackOnce } from '../analytics'
 import { CALCULATOR, EMISSION_FACTORS as EF } from '../content'
 
 type TransportId = (typeof CALCULATOR.transportOptions)[number]['id']
@@ -72,6 +73,15 @@ export default function CarbonCalculator() {
 
   const hasInput =
     [distance, flightDom, flightIntl, beef, chicken, pork, electricBill].some((v) => num(v) > 0)
+
+  // ไม่มีปุ่มส่ง จึงถือว่าคำนวณเสร็จเมื่อตอบอย่างน้อย 3 ใน 4 หมวดแล้วหยุดพิมพ์ 2 วินาที (ไม่ส่งตัวเลขที่กรอก)
+  const answered = [distance, flightDom + flightIntl, beef + chicken + pork, electricBill].filter(Boolean).length
+  useEffect(() => {
+    if (answered > 0) trackOnce('calculator:start', 'calculator_start')
+    if (answered < 3) return
+    const t = window.setTimeout(() => trackOnce('calculator:complete', 'calculator_complete'), 2000)
+    return () => window.clearTimeout(t)
+  }, [answered, distance, flightDom, flightIntl, beef, chicken, pork, electricBill])
 
   return (
     <motion.div

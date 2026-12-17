@@ -1,5 +1,5 @@
 // สร้างแท็กใน <head>, sitemap และ llms.txt จากทะเบียนหน้า — เรียกตอน build เท่านั้น (scripts/prerender.mjs)
-import { PARENT_ORG, SEO_PAGES, SITE_BRAND, SITE_IMAGE, SITE_URL, breadcrumbs, type SeoPage } from './pages'
+import { PARENT_ORG, SEO_PAGES, SITE_BRAND, SITE_IMAGE, SITE_URL, breadcrumbs, pageByPath, type SeoPage } from './pages'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const abs = (path: string) => `${SITE_URL}${path}`
@@ -120,8 +120,31 @@ export function headFor(page: SeoPage): string {
     `<script type="application/ld+json">${jsonLd(page)}</script>`,
   ]
   // รูปใหญ่สุดของหน้าแรก ให้เบราว์เซอร์เริ่มโหลดก่อนที่จาวาสคริปต์จะทำงาน
-  if (page.kind === 'home') lines.push(`<link rel="preload" as="image" href="/images/hero.webp" fetchpriority="high" />`)
+  // เงื่อนไขจอต้องตรงกับ <picture> ใน HomeHero.tsx ไม่งั้นจะโหลดสองรูป
+  if (page.kind === 'home') {
+    lines.push(`<link rel="preload" as="image" href="/images/hero-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />`)
+    lines.push(`<link rel="preload" as="image" href="/images/hero.webp" media="(min-width: 768px)" fetchpriority="high" />`)
+  }
   return lines.join('\n    ')
+}
+
+/**
+ * ข้อความแนะนำของหน้าที่ build แยก — เห็นระหว่างรอเกมโหลด แล้วเกมจะวาดทับ
+ * บอทที่ไม่รันจาวาสคริปต์จะได้รู้ว่าหน้านี้คืออะไร ใส่สไตล์ในแท็กเพราะหน้านั้นไม่มี CSS ของเว็บนี้
+ */
+export function standaloneIntro(page: SeoPage): string {
+  const { guide } = page
+  if (!guide) return ''
+  const list = (tag: 'ul' | 'ol', items: string[]) => `<${tag} style="margin:.5em 0 1em;padding-left:1.4em;list-style:${tag === 'ol' ? 'decimal' : 'disc'}">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>`
+  const links = (page.related ?? []).map(pageByPath).filter((p): p is SeoPage => Boolean(p))
+  return `<main style="box-sizing:border-box;height:100%;overflow:auto;padding:24px;font-size:17px;line-height:1.6"><div style="max-width:640px;margin:0 auto;padding:24px;border-radius:24px;background:#fffdf5">
+<h1 style="font-size:1.6em;font-weight:700;line-height:1.3">เกมแยกขยะออนไลน์ ${esc(page.name)}</h1>
+<p>กำลังโหลดเกม…</p>
+<p>${esc(guide.summary)}</p>
+${list('ul', guide.facts)}<h2 style="font-weight:700">วิธีเล่น</h2>
+${list('ol', guide.steps)}<h2 style="font-weight:700">เล่นแล้วได้เรียนรู้อะไร</h2>
+${list('ul', guide.learn)}<p>${links.map((p) => `<a href="${p.path}" style="text-decoration:underline">${esc(p.name)}</a>`).join(' · ')}</p>
+</div></main>`
 }
 
 export function notFoundHead(): string {
@@ -161,5 +184,6 @@ ${group(['tool'])}
 ## เกม
 
 ${group(['game'])}
+- [ประลองแยกขยะ และเกมทั้งหมด](${abs('/games/')}): ${pageByPath('/games/')?.description ?? ''}
 `
 }

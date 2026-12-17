@@ -34,7 +34,7 @@ export default function Navbar() {
           <a href="/" className="flex items-center gap-2 min-w-0" aria-label={SITE_NAME}>
             {/* ไอคอนเป็นสีเขียวเข้ม จึงรองด้วยวงขาวให้เห็นชัดบนพื้นมืด */}
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white">
-              <img src="/images/low carbon logo.webp" alt="" className="h-6 w-6 object-contain" />
+              <img src="/images/logo-small.webp" alt="" className="h-6 w-6 object-contain" />
             </span>
             <span className="font-display font-semibold text-base text-white whitespace-nowrap">
               Low Carbon <span className="text-lime">KPI</span>

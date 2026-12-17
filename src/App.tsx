@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect, type ComponentType, type LazyExoticComponent } from 'react'
-import { useHashRoute } from './game/hooks'
+import { lazy, Suspense, useEffect, useRef, type ComponentType, type LazyExoticComponent } from 'react'
+import { trackHashRoute } from './analytics'
+import { useHashRoute } from './hashRoute'
 import { isHidden } from './hiddenGames'
 import HomePage from './pages/HomePage'
 import { normalizePath } from './seo/pages'
@@ -62,6 +63,14 @@ export default function App({ initialPath }: { initialPath?: string }) {
     }
     // เข้าหน้าเกมแล้วให้เริ่มที่บนสุดเสมอ ไม่ค้างตำแหน่งเดิมจากหน้าแรก
     if (route !== '/') window.scrollTo(0, 0)
+  }, [route])
+
+  // หน้าแรกที่เปิดมา GA4 นับให้แล้ว ที่นี่นับเฉพาะตอนเปลี่ยนหน้าหลังจากนั้น
+  const countedRoute = useRef(route)
+  useEffect(() => {
+    if (countedRoute.current === route) return
+    countedRoute.current = route
+    if (!LEGACY_HASH[route]) trackHashRoute(route)
   }, [route])
 
   if (path !== '/') {

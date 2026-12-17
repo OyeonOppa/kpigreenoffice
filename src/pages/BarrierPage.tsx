@@ -174,6 +174,8 @@ export default function BarrierPage() {
 
   return (
     <div className={`arena flex flex-col h-dvh ${game ? 'overflow-hidden' : 'overflow-y-auto'}`}>
+      {/* ฟอนต์บนหน้าการ์ด (.pc ใน index.css) ใช้หน้านี้หน้าเดียว */}
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" precedence="default" />
       {!game && (
         <div className="relative z-20 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 shrink-0">
           <a href="/" className="hud-btn !px-4 !py-1.5 text-sm gap-1.5">

@@ -1,0 +1,2 @@
+# git apply อ่าน patch ที่ขึ้นบรรทัดแบบ CRLF ไม่ได้
+scripts/play-game/embed.patch -text

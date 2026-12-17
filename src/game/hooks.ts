@@ -70,27 +70,6 @@ export function useCountdown(endsAt: number, totalMs: number, active = true) {
   return { remaining, fraction: totalMs > 0 ? remaining / totalMs : 0 }
 }
 
-/**
- * เส้นทางแบบ hash — `#/live` = หน้าเกม ส่วน `#waste` เดิมยังเป็น anchor ในหน้าแรกเหมือนเดิม
- * ตัด query string ทิ้งก่อนเทียบเส้นทาง (`#/live?pin=123456` ยังนับเป็น `/live`)
- */
-export function useHashRoute(): string {
-  const read = () => {
-    const hash = typeof window === 'undefined' ? '' : window.location.hash
-    if (!hash.startsWith('#/')) return '/'
-    return hash.slice(1).split('?')[0].replace(/\/+$/, '') || '/'
-  }
-  const [route, setRoute] = useState(read)
-
-  useEffect(() => {
-    const onChange = () => setRoute(read())
-    window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
-  }, [])
-
-  return route
-}
-
 /** อ่านค่าจาก query string ต่อท้าย hash เช่น `#/live?pin=123456` → "123456" */
 export function useHashQueryParam(key: string): string | null {
   const read = useCallback(() => {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Download, Forward, Pause, Play, Plus } from 'lucide-react'
+import { track, trackOnce } from '../analytics'
 import { LIVE_GAME, WASTE } from '../content'
 import { IS_REHEARSAL, LIVE_CONFIG, backend, type BinId, type RoomSnapshot } from '../game'
 import { useAuth, useNow, useRoom } from '../game/hooks'
@@ -27,7 +28,9 @@ const joinUrl = () =>
 
 // URL ที่ใส่ไว้ใน QR — พ่วง PIN ไปด้วยเพื่อสแกนแล้วกรอก PIN ให้อัตโนมัติ
 // (ยังพิมพ์เองได้ตามปกติ อันนี้แค่ลัดขั้นตอนให้คนที่สแกน)
-const joinUrlWithPin = (pin: string) => `${joinUrl()}?pin=${pin}`
+// utm ให้ GA4 แยกได้ว่าคนมาจาก QR หน้าห้อง
+const joinUrlWithPin = (pin: string) =>
+  `${window.location.origin}${window.location.pathname}?utm_source=live&utm_medium=qr${LIVE_GAME.joinPath}?pin=${pin}`
 
 export default function LiveHostPage() {
   const { user, signIn } = useAuth()
@@ -53,6 +56,13 @@ export default function LiveHostPage() {
     return backend.runHostLoop(pin)
   }, [pin])
 
+  const hosting = room?.isHost ?? false
+  const finished = room?.phase === 'finale' || room?.phase === 'ended'
+  const playerCount = room?.playerCount ?? 0
+  useEffect(() => {
+    if (pin && hosting && finished) trackOnce(`${pin}:host`, 'live_room_finish', { players: playerCount })
+  }, [pin, hosting, finished, playerCount])
+
   const setHostPin = (value: string | null) => {
     setPin(value)
     try {
@@ -73,7 +83,10 @@ export default function LiveHostPage() {
           </p>
           <button
             type="button"
-            onClick={async () => setHostPin(await backend.createRoom())}
+            onClick={async () => {
+              setHostPin(await backend.createRoom())
+              track('live_room_create')
+            }}
             className="pop-btn bg-accent text-white w-full py-3 font-medium"
           >
             สร้างห้องใหม่

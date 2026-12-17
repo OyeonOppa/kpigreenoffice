@@ -1,6 +1,5 @@
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { FOOTER, NAV_LINKS } from '../content'
-import { EXTERNAL_GAME_URL } from '../hiddenGames'
 import { SEO_PAGES } from '../seo/pages'
 
 const LINK_GROUPS = [
@@ -8,10 +7,7 @@ const LINK_GROUPS = [
   {
     title: 'เกม',
     kinds: ['game'],
-    extra: [
-      { path: '/#/live', name: 'ประลองแยกขยะ' },
-      { path: EXTERNAL_GAME_URL, name: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?' },
-    ],
+    extra: [{ path: '/#/live', name: 'ประลองแยกขยะ' }],
   },
 ]
 
@@ -28,7 +24,7 @@ export default function Footer() {
           <div>
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white">
-                <img src="/images/low carbon logo.webp" alt="" className="h-7 w-7 object-contain" />
+                <img src="/images/logo-small.webp" alt="" className="h-7 w-7 object-contain" />
               </span>
               <span className="font-display font-semibold text-lg text-white whitespace-nowrap">
                 Low Carbon <span className="text-lime">KPI</span>

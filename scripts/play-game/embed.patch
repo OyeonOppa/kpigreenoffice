@@ -1,0 +1,208 @@
+diff --git a/index.html b/index.html
+index 8af4d75..7f41595 100644
+--- a/index.html
++++ b/index.html
+@@ -2,10 +2,19 @@
+ <html lang="th">
+   <head>
+     <meta charset="UTF-8" />
++    <!-- ใช้ส่งเหตุการณ์เข้า GA4 (src/analytics.ts) -->
++    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}</script>
++    <!-- Google Tag Manager — โหลดเฉพาะโดเมนจริง -->
++    <script>if(location.hostname==='lowcarbon.kpi.ac.th')(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
++    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
++    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
++    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
++    })(window,document,'script','dataLayer','GTM-PLP6XLP2');</script>
++    <!-- End Google Tag Manager -->
+     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+-    <title>Low Carbon Game - สถาบันพระปกเกล้า</title>
+-    <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
+-    <link rel="apple-touch-icon" href="/icons/favicon-180.png" />
++    <!--seo:start--><title>Low Carbon Game - สถาบันพระปกเกล้า</title><!--seo:end-->
++    <link rel="icon" type="image/png" sizes="64x64" href="%BASE_URL%icons/favicon-64.png" />
++    <link rel="apple-touch-icon" href="%BASE_URL%icons/favicon-180.png" />
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/src/App.tsx b/src/App.tsx
+index e501392..f32167b 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,6 @@
+ import { motion } from 'motion/react';
+ import { useCallback, useEffect, useRef, useState } from 'react';
++import { trackGame } from './analytics';
+ import { playSfx, resumeAudio, setBgm, startMusic } from './audio';
+ import { LogoCorner } from './components/LogoCorner';
+ import { PLAY_LAYOUT } from './config';
+@@ -65,6 +66,7 @@ export default function App() {
+   const handleTimeUp = useCallback((r: PlayResult) => {
+     playSfx('timeup');
+     const s = sessionRef.current;
++    if (!settingsRef.current.testMode) trackGame('game_complete', s.game, { score: r.score, correct: r.correct, wrong: r.wrong, cleared: r.cleared === true });
+     // โหมดทดสอบ: แสดงผลตามปกติแต่ไม่บันทึกคะแนน
+     const input = { game: s.game, name: s.name, bin: null, score: r.score, correct: r.correct, wrong: r.wrong };
+     const entry = settingsRef.current.testMode ? makeEntry(input) : addScore(input);
+@@ -119,6 +121,7 @@ export default function App() {
+       {screen === 'BRIEF' && session.game === 'timeline' && (
+         <TimelineBriefScreen
+           onReady={() => {
++            trackGame('game_start', session.game);
+             setRound((r) => r + 1);
+             setScreen('PLAY');
+           }}
+@@ -127,6 +130,7 @@ export default function App() {
+       {screen === 'BRIEF' && session.game === 'sort' && (
+         <BriefScreen
+           onReady={() => {
++            trackGame('game_start', session.game);
+             setRound((r) => r + 1);
+             setScreen('PLAY');
+           }}
+diff --git a/src/analytics.ts b/src/analytics.ts
+new file mode 100644
+index 0000000..af5fb73
+--- /dev/null
++++ b/src/analytics.ts
+@@ -0,0 +1,14 @@
++// ส่งเหตุการณ์เข้า GA4 (gtag ประกาศไว้ใน index.html) — ห้ามส่งชื่อผู้เล่น
++import type { GameId } from './store/scores';
++
++declare global {
++  interface Window {
++    gtag?: (...args: unknown[]) => void;
++  }
++}
++
++// ชื่อในรายงาน GA4 ใช้ชุดเดียวกับเว็บหลัก (game_start / game_complete)
++const GAME_NAME: Record<GameId, string> = { sort: 'waste-sorting', timeline: 'decompose-timeline' };
++
++export const trackGame = (event: 'game_start' | 'game_complete', game: GameId, params: Record<string, number | boolean> = {}) =>
++  window.gtag?.('event', event, { game: GAME_NAME[game], ...params });
+diff --git a/src/data/assets.ts b/src/data/assets.ts
+index 99afdcd..9407e3c 100644
+--- a/src/data/assets.ts
++++ b/src/data/assets.ts
+@@ -6,47 +6,49 @@
+ export type SfxName = 'correct' | 'wrong' | 'tick' | 'timeup' | 'spin' | 'tap';
+ export type BgmName = 'title' | 'play';
+ 
++const B = import.meta.env.BASE_URL;
++
+ export const ASSETS = {
+   brand: {
+-    logo: '/assets/brand/kpi-logo.png',
+-    carbonNeutral: '/assets/brand/carbon-neutral.png',
+-    mascot: '/assets/brand/mascot.webp',
++    logo: `${B}assets/brand/kpi-logo.png`,
++    carbonNeutral: `${B}assets/brand/carbon-neutral.png`,
++    mascot: `${B}assets/brand/mascot.webp`,
+   },
+   ui: {
+-    titleLogo: '/assets/ui/title-logo.png', // ไม่บังคับ
++    titleLogo: `${B}assets/ui/title-logo.png`, // ไม่บังคับ
+   },
+   bg: {
+-    title: '/assets/bg/title.webp',
+-    name: '/assets/bg/name.webp',
+-    spin: '/assets/bg/spin.webp',
+-    play: '/assets/bg/play.webp',
+-    result: '/assets/bg/result.webp',
++    title: `${B}assets/bg/title.webp`,
++    name: `${B}assets/bg/name.webp`,
++    spin: `${B}assets/bg/spin.webp`,
++    play: `${B}assets/bg/play.webp`,
++    result: `${B}assets/bg/result.webp`,
+   },
+   bins: {
+-    green: '/assets/bins/green.webp',
+-    yellow: '/assets/bins/yellow.webp',
+-    blue: '/assets/bins/blue.webp',
+-    red: '/assets/bins/red.webp',
++    green: `${B}assets/bins/green.webp`,
++    yellow: `${B}assets/bins/yellow.webp`,
++    blue: `${B}assets/bins/blue.webp`,
++    red: `${B}assets/bins/red.webp`,
+   },
+   /** ถังเปิดฝา (ไม่บังคับ) */
+   binsOpen: {
+-    green: '/assets/bins/green-open.webp',
+-    yellow: '/assets/bins/yellow-open.webp',
+-    blue: '/assets/bins/blue-open.webp',
+-    red: '/assets/bins/red-open.webp',
++    green: `${B}assets/bins/green-open.webp`,
++    yellow: `${B}assets/bins/yellow-open.webp`,
++    blue: `${B}assets/bins/blue-open.webp`,
++    red: `${B}assets/bins/red-open.webp`,
+   },
+   audio: {
+     bgm: {
+-      title: '/assets/audio/bgm-title.mp3',
+-      play: '/assets/audio/bgm-play.mp3',
++      title: `${B}assets/audio/bgm-title.mp3`,
++      play: `${B}assets/audio/bgm-play.mp3`,
+     } satisfies Record<BgmName, string>,
+     sfx: {
+-      correct: '/assets/audio/sfx-correct.mp3',
+-      wrong: '/assets/audio/sfx-wrong.mp3',
+-      tick: '/assets/audio/sfx-tick.mp3',
+-      timeup: '/assets/audio/sfx-timeup.mp3',
+-      spin: '/assets/audio/sfx-spin.mp3',
+-      tap: '/assets/audio/sfx-tap.mp3',
++      correct: `${B}assets/audio/sfx-correct.mp3`,
++      wrong: `${B}assets/audio/sfx-wrong.mp3`,
++      tick: `${B}assets/audio/sfx-tick.mp3`,
++      timeup: `${B}assets/audio/sfx-timeup.mp3`,
++      spin: `${B}assets/audio/sfx-spin.mp3`,
++      tap: `${B}assets/audio/sfx-tap.mp3`,
+     } satisfies Record<SfxName, string>,
+   },
+ } as const;
+diff --git a/src/data/items.ts b/src/data/items.ts
+index 06d3e80..c1d3d7d 100644
+--- a/src/data/items.ts
++++ b/src/data/items.ts
+@@ -40,7 +40,7 @@ const RAW: ReadonlyArray<Omit<TrashItem, 'image'>> = [
+ 
+ export const ITEMS: readonly TrashItem[] = RAW.map((r) => ({
+   ...r,
+-  image: `/assets/items/${r.id}.webp`,
++  image: `${import.meta.env.BASE_URL}assets/items/${r.id}.webp`,
+ }));
+ 
+ export const ITEMS_BY_ID: ReadonlyMap<string, TrashItem> = new Map(ITEMS.map((i) => [i.id, i]));
+diff --git a/src/main.tsx b/src/main.tsx
+index 3c00a14..3faedc7 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -7,7 +7,8 @@ import { initKiosk } from './kiosk';
+ import { startSync } from './store/sync';
+ 
+ initKiosk();
+-startSync(); // คะแนนรวมหลายเครื่อง (มีผลเฉพาะเมื่อเปิดด้วย npm run lan)
++// ฉบับฝังในเว็บ lowcarbon (base /play/) ไม่มีเครื่องกลาง ไม่ต้องถามซ้ำให้ได้ 404 ทุก 30 วินาที
++if (import.meta.env.BASE_URL === '/') startSync(); // คะแนนรวมหลายเครื่อง
+ registerSW({ immediate: true }); // autoUpdate: ติดตั้ง service worker เพื่อเล่น offline (ทำงานเฉพาะ build จริง)
+ 
+ createRoot(document.getElementById('root')!).render(
+diff --git a/vite.config.ts b/vite.config.ts
+index 152660e..3ec15b4 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -7,6 +7,7 @@ import { sharedScores } from './server/sharedScores.ts';
+ 
+ // PWA (SPEC ข้อ 10): precache ทุกไฟล์ให้เล่น offline ได้ครบหลังเปิดครั้งแรกตอนมีเน็ต
+ const pwa = VitePWA({
++  disable: !!process.env.GAME_BASE, // ฉบับฝังในเว็บ lowcarbon ไม่ติดตั้ง service worker
+   registerType: 'autoUpdate',
+   manifest: {
+     name: 'Low Carbon Game - สถาบันพระปกเกล้า',
+@@ -32,6 +33,7 @@ const pwa = VitePWA({
+ });
+ 
+ export default defineConfig({
++  base: process.env.GAME_BASE ?? '/',
+   plugins: [react(), tailwindcss(), sharedScores(), ...(process.env.VITEST ? [] : [pwa])],
+   test: {
+     environment: 'node',
