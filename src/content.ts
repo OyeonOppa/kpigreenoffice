@@ -44,6 +44,7 @@ const ALL_NAV_LINKS: NavLink[] = [
       { label: 'ขยะย่อยสลายนานแค่ไหน', href: '/knowledge/waste-decomposition-time/' },
       { label: 'อาหารกับคาร์บอน', href: '/knowledge/food-carbon-footprint/' },
       { label: 'ถังขยะ 4 สี', href: '/knowledge/waste-sorting/' },
+      { label: 'ขยะอันตราย', href: '/knowledge/hazardous-waste/' },
       { label: 'หลัก 3R', href: '/knowledge/3r/' },
       { label: 'Green Office', href: '/knowledge/green-office/' },
       { label: 'Carbon Neutral กับ Net Zero', href: '/knowledge/carbon-neutral-vs-net-zero/' },

@@ -26,6 +26,7 @@ const PAGES = [
   { slug: 'knowledge-green-office', title: 'Green Office คืออะไร?|เกณฑ์ 6 หมวด ปี 2569', sub: 'น้ำหนักคะแนน ระดับรับรอง|และวิธีเริ่มในสำนักงาน', img: 'item-office-paper.webp', fit: 'cutout' },
   { slug: 'knowledge-carbon-neutral-vs-net-zero', title: 'Carbon Neutral|กับ Net Zero', sub: 'ต่างกันอย่างไร? ตารางเทียบ|และเป้าหมายของไทย', img: 'philosophy.webp', fit: 'photo' },
   { slug: 'knowledge-carbon-credit', title: 'คาร์บอนเครดิต|คืออะไร?', sub: 'T-VER ซื้อขายอย่างไร|และตลาดไทยเป็นอย่างไร', img: 'news-2.webp', fit: 'photo' },
+  { slug: 'knowledge-hazardous-waste', title: 'ขยะอันตราย|ทิ้งอย่างไรให้ถูก?', sub: 'ตัวอย่างในสำนักงาน|ฉลาก และข้อห้าม', img: 'bin-hazard.webp', fit: 'cutout', bg: '#fff' },
   { slug: 'carbon-calculator', title: 'คำนวณคาร์บอน|ฟุตพริ้นท์ของคุณ', sub: 'ฟรี รู้ผลทันที|ไม่ต้องสมัครสมาชิก', img: 'service-energy.webp', fit: 'photo' },
   { slug: 'games', title: 'เกมแยกขยะออนไลน์|เล่นฟรี', sub: 'เรียนรู้เรื่องขยะและคาร์บอน', img: 'mascot.webp', fit: 'cutout' },
   { slug: 'play', title: 'ทิ้งให้ถูกถัง|ย่อยนานแค่ไหน?', sub: 'เกมแยกขยะ|รอบละไม่เกิน 60 วินาที', img: 'mascot.webp', fit: 'cutout' },
@@ -66,7 +67,7 @@ p{margin-top:26px;font-size:34px;line-height:1.45;color:#c8f04a;font-weight:400}
 <div class="glow"></div><div class="glow2"></div>
 <div class="brand"><b><img src="${dataUrl('logo-small.webp')}"></b><span>Low Carbon <i>KPI</i></span></div>
 <div class="text"><h1>${esc(p.title)}</h1><p>${esc(p.sub)}</p></div>
-<div class="tile ${p.fit}"><img ${p.zoom ? `class="zoom" style="--z:${p.zoom}"` : ''} src="${dataUrl(p.img)}"></div>
+<div class="tile ${p.fit}"${p.bg ? ` style="background:${p.bg}"` : ''}><img ${p.zoom ? `class="zoom" style="--z:${p.zoom}"` : ''} src="${dataUrl(p.img)}"></div>
 <div class="foot">สถาบันพระปกเกล้า · lowcarbon.kpi.ac.th</div>`
 
 const chrome =
