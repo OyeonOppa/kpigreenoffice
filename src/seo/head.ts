@@ -1,5 +1,5 @@
 // สร้างแท็กใน <head>, sitemap และ llms.txt จากทะเบียนหน้า — เรียกตอน build เท่านั้น (scripts/prerender.mjs)
-import { PARENT_ORG, SEO_PAGES, SITE_BRAND, SITE_IMAGE, SITE_URL, breadcrumbs, pageByPath, type SeoPage } from './pages'
+import { PARENT_ORG, SEO_PAGES, SITE_BRAND, SITE_URL, breadcrumbs, ogImage, pageByPath, type SeoPage } from './pages'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const abs = (path: string) => `${SITE_URL}${path}`
@@ -46,7 +46,7 @@ function jsonLd(page: SeoPage) {
       description: page.description,
       inLanguage: lang,
       mainEntityOfPage: url,
-      image: abs(SITE_IMAGE),
+      image: abs(ogImage(page)),
       datePublished: page.updated,
       dateModified: page.updated,
       author: orgRef,
@@ -67,6 +67,21 @@ function jsonLd(page: SeoPage) {
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' },
       publisher: orgRef,
+    })
+  }
+
+  if (page.kind === 'org') {
+    graph.push({
+      '@type': page.schemaType ?? 'WebPage',
+      name: page.title,
+      description: page.description,
+      url,
+      inLanguage: lang,
+      dateModified: page.updated,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: orgRef,
+      publisher: orgRef,
+      citation: page.sources?.map((s) => (s.href.startsWith('/') ? abs(s.href) : s.href)),
     })
   }
 
@@ -98,7 +113,7 @@ function jsonLd(page: SeoPage) {
 
 export function headFor(page: SeoPage): string {
   const url = abs(page.path)
-  const image = abs(SITE_IMAGE)
+  const image = abs(ogImage(page))
   const lines = [
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.description)}" />`,
@@ -113,6 +128,7 @@ export function headFor(page: SeoPage): string {
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(page.title)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(page.title)}" />`,
     `<meta name="twitter:description" content="${esc(page.description)}" />`,
@@ -172,6 +188,10 @@ export function llmsTxt(): string {
 > เว็บไซต์โครงการสถาบันคาร์บอนต่ำของ${PARENT_ORG.name} (${PARENT_ORG.url}) ภาษาไทย รวมความรู้เรื่องการลดคาร์บอน การจัดการขยะ เครื่องคำนวณคาร์บอนฟุตพริ้นท์ และเกมเพื่อการเรียนรู้ที่เล่นได้ฟรี
 
 ตัวเลขบนเว็บนี้อ้างอิงแหล่งข้อมูลที่ระบุไว้ท้ายแต่ละหน้า เวลาย่อยสลายของขยะเป็นค่าประมาณสำหรับขยะในทะเล และคาร์บอนจากอาหารเป็นค่าเฉลี่ยทั่วโลก
+
+## เกี่ยวกับโครงการ
+
+${group(['org'])}
 
 ## ความรู้
 

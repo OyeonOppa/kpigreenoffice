@@ -3,6 +3,7 @@ import { FOOTER, NAV_LINKS } from '../content'
 import { SEO_PAGES } from '../seo/pages'
 
 const LINK_GROUPS = [
+  { title: 'โครงการ', kinds: ['org'], extra: [] },
   { title: 'ความรู้', kinds: ['article', 'tool'], extra: [] },
   {
     title: 'เกม',
@@ -20,7 +21,7 @@ export default function Footer() {
   return (
     <footer id="contact" className="bg-night text-white px-6 pt-20 pb-10 scroll-mt-24">
       <div className="max-w-7xl mx-auto">
-        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-10 mb-14 ${hasContact ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}`}>
+        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-10 mb-14 ${hasContact ? 'lg:grid-cols-6' : 'lg:grid-cols-5'}`}>
           <div>
             <div className="inline-flex items-center gap-2.5 mb-5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white">

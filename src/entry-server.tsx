@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { prerenderToNodeStream } from 'react-dom/static'
 import App from './App'
 
-export { SEO_PAGES } from './seo/pages'
+export { SEO_PAGES, ogImage } from './seo/pages'
 export { HIDDEN_GAMES } from './hiddenGames'
 export { headFor, llmsTxt, notFoundHead, sitemapXml, standaloneIntro } from './seo/head'
 

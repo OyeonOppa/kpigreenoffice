@@ -5,6 +5,7 @@
 //
 // ลำดับ: vite build → vite build --ssr → สคริปต์นี้ (ดู "build" ใน package.json)
 
+import { existsSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -13,11 +14,15 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const ssrDir = join(root, 'dist-ssr')
 
-const { HIDDEN_GAMES, SEO_PAGES, render, headFor, notFoundHead, sitemapXml, llmsTxt, standaloneIntro } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
+const { HIDDEN_GAMES, SEO_PAGES, ogImage, render, headFor, notFoundHead, sitemapXml, llmsTxt, standaloneIntro } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href)
 
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 const HEAD = /<!--seo:start-->[\s\S]*?<!--seo:end-->/
 const ROOT = '<div id="root"></div>'
+
+// หน้าที่เพิ่มใน seo/pages.ts ต้องมีรูปแชร์ของตัวเอง (สร้างด้วย scripts/og/gen.mjs) ไม่งั้นลิงก์ที่แชร์จะไม่มีรูป
+const noImage = SEO_PAGES.filter((p) => !existsSync(join(dist, ogImage(p))))
+if (noImage.length) throw new Error(`ไม่มีรูปแชร์ของ: ${noImage.map((p) => `${p.path} (${ogImage(p)})`).join(', ')} — รัน node scripts/og/gen.mjs`)
 
 const fill = (html, head, body, file = 'index.html') => {
   if (!HEAD.test(html) || !html.includes(ROOT)) throw new Error(`${file} ไม่มีจุดแทรก <!--seo:start--> หรือ ${ROOT}`)

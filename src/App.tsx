@@ -25,6 +25,8 @@ const ThreeRPage = lazy(() => import('./pages/knowledge/ThreeRPage'))
 const CarbonCalculatorPage = lazy(() => import('./pages/CarbonCalculatorPage'))
 const KnowledgeHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.KnowledgeHubPage })))
 const GamesHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.GamesHubPage })))
+const AboutPage = lazy(() => import('./pages/OrgPages').then((m) => ({ default: m.AboutPage })))
+const ResultsPage = lazy(() => import('./pages/OrgPages').then((m) => ({ default: m.ResultsPage })))
 const NotFoundPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.NotFoundPage })))
 
 // หน้าที่ต้องค้นหาเจอใช้ URL จริง เพราะ Google ไม่นับส่วนหลัง # เป็นคนละหน้า (ทะเบียนอยู่ที่ seo/pages.ts)
@@ -35,6 +37,8 @@ const PATH_ROUTES: Record<string, LazyExoticComponent<ComponentType>> = {
   '/knowledge/waste-sorting/': WasteSortingPage,
   '/knowledge/3r/': ThreeRPage,
   '/carbon-calculator/': CarbonCalculatorPage,
+  '/about/': AboutPage,
+  '/results/': ResultsPage,
   '/games/': GamesHubPage,
   '/games/decompose/': DecomposePage,
   '/games/pass-trash/': PassTrashPage,

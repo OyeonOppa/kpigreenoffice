@@ -34,6 +34,21 @@ export default function OrgShowcase() {
 
         <Slideshow />
 
+        <div className="w-full max-w-5xl mx-auto mt-6 flex flex-wrap gap-3">
+          <a
+            href="/results/"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-sm font-medium text-ink hover:bg-ink hover:text-white transition-colors"
+          >
+            ผลการดำเนินงานและกำหนดการแต่ละมาตรการ
+          </a>
+          <a
+            href="/about/"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-sm font-medium text-ink hover:bg-ink hover:text-white transition-colors"
+          >
+            Low Carbon KPI คืออะไร
+          </a>
+        </div>
+
         {/* ตัวหนังสือในภาพเล็กบนมือถือ และโปรแกรมอ่านจอกับเครื่องมือค้นหาอ่านภาพไม่ได้ */}
         <details className="w-full max-w-5xl mx-auto mt-4 text-ink/80">
           <summary className="cursor-pointer w-fit rounded-full px-4 py-2 text-sm font-medium text-accent-deep hover:bg-accent/10">อ่านเนื้อหาในสไลด์เป็นข้อความ</summary>
