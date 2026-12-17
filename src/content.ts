@@ -46,6 +46,7 @@ const ALL_NAV_LINKS: NavLink[] = [
       { label: 'ถังขยะ 4 สี', href: '/knowledge/waste-sorting/' },
       { label: 'หลัก 3R', href: '/knowledge/3r/' },
       { label: 'Green Office', href: '/knowledge/green-office/' },
+      { label: 'Carbon Neutral กับ Net Zero', href: '/knowledge/carbon-neutral-vs-net-zero/' },
       { label: 'คำนวณคาร์บอนฟุตพริ้นท์', href: '/carbon-calculator/' },
     ],
   },

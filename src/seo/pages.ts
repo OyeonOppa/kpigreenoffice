@@ -120,6 +120,25 @@ const RECYCLE_SOURCES: Source[] = [
   },
 ]
 
+const NEUTRAL_SOURCES: Source[] = [
+  {
+    label: 'สถาบันการพัฒนาทรัพยากรธรรมชาติและสิ่งแวดล้อมอย่างยั่งยืน (สพท.) — ความแตกต่างของ Carbon Neutrality และ Net-Zero GHG Emissions (ที่มา: องค์การบริหารจัดการก๊าซเรือนกระจก, 23 ธ.ค. 2565)',
+    href: 'https://isdnre.mnre.go.th/th/news/detail/141887',
+  },
+  {
+    label: 'Thai PBS Policy Watch — COP30: ไทยเสนอแผนลดก๊าซเรือนกระจก 47% ในปี 2035 (8 พ.ย. 2568)',
+    href: 'https://policywatch.thaipbs.or.th/article/environment-145',
+  },
+  {
+    label: 'Argus Media — Thailand advances net zero emissions target to 2050 (5 พ.ย. 2568)',
+    href: 'https://www.argusmedia.com/en/news-and-insights/latest-market-news/2750067-thailand-advances-net-zero-emissions-target-to-2050',
+  },
+  {
+    label: 'Climate Action Tracker — Thailand: net zero targets (LT-LEDS ฉบับปรับปรุง พ.ย. 2565)',
+    href: 'https://climateactiontracker.org/countries/thailand/net-zero-targets/',
+  },
+]
+
 const GREEN_OFFICE_SOURCES: Source[] = [
   {
     label: 'กรมการเปลี่ยนแปลงสภาพภูมิอากาศและสิ่งแวดล้อม — เกณฑ์การประเมินสำนักงานสีเขียว (Green Office) ปี 2569 (PDF 70 หน้า)',
@@ -178,7 +197,7 @@ const ALL_PAGES: SeoPage[] = [
       { label: POLICY_DOC.title, href: POLICY_DOC.pdf },
       { label: 'สถาบันพระปกเกล้า — นโยบายขับเคลื่อนโครงการสถาบันคาร์บอนต่ำ (Low Carbon KPI)', href: POLICY_DOC.page },
     ],
-    related: ['/results/', '/knowledge/green-office/', '/knowledge/3r/', '/play/'],
+    related: ['/results/', '/knowledge/green-office/', '/knowledge/carbon-neutral-vs-net-zero/', '/play/'],
     faq: [
       {
         q: 'Low Carbon KPI คืออะไร?',
@@ -375,6 +394,40 @@ const ALL_PAGES: SeoPage[] = [
       {
         q: 'เริ่มทำ 3R ในออฟฟิศจากอะไรก่อนดี?',
         a: 'เริ่มจากพกแก้วส่วนตัว พิมพ์สองหน้าหรือส่งเป็นไฟล์แทน แล้วตั้งถังแยกขยะให้เห็นชัดในพื้นที่ส่วนกลาง',
+      },
+    ],
+  },
+  {
+    path: '/knowledge/carbon-neutral-vs-net-zero/',
+    kind: 'article',
+    name: 'Carbon Neutral กับ Net Zero',
+    image: '/images/philosophy.webp',
+    title: 'Carbon Neutral กับ Net Zero ต่างกันอย่างไร? ตารางเทียบและเป้าหมายของไทย',
+    description:
+      'Carbon Neutral นับเฉพาะ CO₂ และชดเชยด้วยคาร์บอนเครดิตได้ ส่วน Net Zero นับก๊าซเรือนกระจก 7 ชนิดและชดเชยได้เฉพาะการดูดกลับ ตามนิยามของ อบก. พร้อมเป้าหมายของไทย',
+    updated: '2026-12-17',
+    sources: NEUTRAL_SOURCES,
+    related: ['/carbon-calculator/', '/knowledge/green-office/', '/knowledge/3r/', '/about/'],
+    faq: [
+      {
+        q: 'Carbon Neutral กับ Net Zero ต่างกันอย่างไร?',
+        a: 'ตามนิยามของ อบก. Carbon Neutral นับเฉพาะก๊าซคาร์บอนไดออกไซด์ และชดเชยส่วนที่ลดไม่ได้ด้วยการซื้อคาร์บอนเครดิตจากโครงการลดก๊าซเรือนกระจกได้ ส่วน Net Zero นับก๊าซเรือนกระจก 7 ชนิด และชดเชยได้เฉพาะจากโครงการหรือกิจกรรมที่ดูดกลับก๊าซ เช่น การปลูกป่าหรือ CCUS',
+      },
+      {
+        q: 'ก๊าซเรือนกระจก 7 ชนิดคืออะไร?',
+        a: 'นิยามของ อบก. ที่ สพท. เผยแพร่ระบุเพียงว่า Net Zero นับก๊าซเรือนกระจก 7 ชนิด โดยไม่ได้ไล่รายชื่อ เว็บนี้จึงไม่ระบุรายชื่อเอง ดูรายการที่ใช้ในการรายงานได้จากเว็บไซต์ของ อบก.',
+      },
+      {
+        q: 'ซื้อคาร์บอนเครดิตแล้วเป็น Net Zero ได้ไหม?',
+        a: 'ตามนิยามของ อบก. ไม่ได้ Net Zero ชดเชยได้เฉพาะจากโครงการหรือกิจกรรมดูดกลับก๊าซเรือนกระจก ส่วนการซื้อเครดิตจากโครงการลดก๊าซทั่วไป ใช้ได้กับ Carbon Neutral',
+      },
+      {
+        q: 'เป้าหมาย Net Zero ของไทยคือปีไหน?',
+        a: 'แผนระยะยาวฉบับปรับปรุงปี 2565 ระบุเป็นกลางทางคาร์บอนปี 2050 และ Net Zero ปี 2065 ต่อมารายงานข่าวเมื่อพฤศจิกายน 2568 ระบุว่า NDC 3.0 เร่งเป้าหมาย Net Zero ให้เร็วขึ้นเป็นปี 2050 ควรตรวจกับเอกสารที่ไทยยื่นต่อ UNFCCC',
+      },
+      {
+        q: 'NDC 3.0 ของไทยตั้งเป้าอะไรไว้?',
+        a: 'ลดก๊าซเรือนกระจกทั้งระบบเศรษฐกิจ 47% จากปี 2019 ภายในปี 2035 ให้ระดับการปล่อยสุทธิอยู่ที่ 152 ล้านตันคาร์บอนไดออกไซด์เทียบเท่า คณะรัฐมนตรีเห็นชอบเมื่อ 4 พฤศจิกายน 2568',
       },
     ],
   },
