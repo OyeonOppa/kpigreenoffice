@@ -23,6 +23,7 @@ const PAGES = [
   { slug: 'knowledge-food-carbon-footprint', title: 'อาหารอะไรปล่อย|คาร์บอนมากที่สุด?', sub: 'ตาราง 38 ชนิด ต่ออาหาร 1 กิโลกรัม', img: 'item-food-scraps.webp', fit: 'cutout', zoom: 1.7 },
   { slug: 'knowledge-waste-sorting', title: 'ถังขยะ 4 สี|ทิ้งอะไรถังไหน?', sub: 'สรุปครบ พร้อมตัวอย่างที่เจอบ่อย', img: 'service-waste.webp', fit: 'photo' },
   { slug: 'knowledge-3r', title: '3R คืออะไร?|ลดใช้ ใช้ซ้ำ แยกขยะ', sub: 'ตัวอย่างที่ทำได้ทันที|ในที่ทำงาน', img: 'item-carton-box.webp', fit: 'cutout' },
+  { slug: 'knowledge-green-office', title: 'Green Office คืออะไร?|เกณฑ์ 6 หมวด ปี 2569', sub: 'น้ำหนักคะแนน ระดับรับรอง|และวิธีเริ่มในสำนักงาน', img: 'item-office-paper.webp', fit: 'cutout' },
   { slug: 'carbon-calculator', title: 'คำนวณคาร์บอน|ฟุตพริ้นท์ของคุณ', sub: 'ฟรี รู้ผลทันที|ไม่ต้องสมัครสมาชิก', img: 'service-energy.webp', fit: 'photo' },
   { slug: 'games', title: 'เกมแยกขยะออนไลน์|เล่นฟรี', sub: 'เรียนรู้เรื่องขยะและคาร์บอน', img: 'mascot.webp', fit: 'cutout' },
   { slug: 'play', title: 'ทิ้งให้ถูกถัง|ย่อยนานแค่ไหน?', sub: 'เกมแยกขยะ|รอบละไม่เกิน 60 วินาที', img: 'mascot.webp', fit: 'cutout' },

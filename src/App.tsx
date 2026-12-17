@@ -22,6 +22,7 @@ const WasteDecompositionPage = lazy(() => import('./pages/knowledge/WasteDecompo
 const FoodCarbonPage = lazy(() => import('./pages/knowledge/FoodCarbonPage'))
 const WasteSortingPage = lazy(() => import('./pages/knowledge/WasteSortingPage'))
 const ThreeRPage = lazy(() => import('./pages/knowledge/ThreeRPage'))
+const GreenOfficePage = lazy(() => import('./pages/knowledge/GreenOfficePage'))
 const CarbonCalculatorPage = lazy(() => import('./pages/CarbonCalculatorPage'))
 const KnowledgeHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.KnowledgeHubPage })))
 const GamesHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.GamesHubPage })))
@@ -36,6 +37,7 @@ const PATH_ROUTES: Record<string, LazyExoticComponent<ComponentType>> = {
   '/knowledge/food-carbon-footprint/': FoodCarbonPage,
   '/knowledge/waste-sorting/': WasteSortingPage,
   '/knowledge/3r/': ThreeRPage,
+  '/knowledge/green-office/': GreenOfficePage,
   '/carbon-calculator/': CarbonCalculatorPage,
   '/about/': AboutPage,
   '/results/': ResultsPage,

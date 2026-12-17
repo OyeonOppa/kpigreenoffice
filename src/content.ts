@@ -45,6 +45,7 @@ const ALL_NAV_LINKS: NavLink[] = [
       { label: 'อาหารกับคาร์บอน', href: '/knowledge/food-carbon-footprint/' },
       { label: 'ถังขยะ 4 สี', href: '/knowledge/waste-sorting/' },
       { label: 'หลัก 3R', href: '/knowledge/3r/' },
+      { label: 'Green Office', href: '/knowledge/green-office/' },
       { label: 'คำนวณคาร์บอนฟุตพริ้นท์', href: '/carbon-calculator/' },
     ],
   },
