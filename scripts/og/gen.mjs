@@ -27,6 +27,7 @@ const PAGES = [
   { slug: 'knowledge-carbon-neutral-vs-net-zero', title: 'Carbon Neutral|กับ Net Zero', sub: 'ต่างกันอย่างไร? ตารางเทียบ|และเป้าหมายของไทย', img: 'philosophy.webp', fit: 'photo' },
   { slug: 'knowledge-carbon-credit', title: 'คาร์บอนเครดิต|คืออะไร?', sub: 'T-VER ซื้อขายอย่างไร|และตลาดไทยเป็นอย่างไร', img: 'news-2.webp', fit: 'photo' },
   { slug: 'knowledge-hazardous-waste', title: 'ขยะอันตราย|ทิ้งอย่างไรให้ถูก?', sub: 'ตัวอย่างในสำนักงาน|ฉลาก และข้อห้าม', img: 'bin-hazard.webp', fit: 'cutout', bg: '#fff' },
+  { slug: 'knowledge-carbon-footprint-organization', title: 'คาร์บอนฟุตพริ้นท์|องค์กร (CFO)', sub: 'คำนวณอย่างไร 6 ขั้นตอน|และต้องเก็บข้อมูลอะไร', img: 'news-1.webp', fit: 'photo' },
   { slug: 'carbon-calculator', title: 'คำนวณคาร์บอน|ฟุตพริ้นท์ของคุณ', sub: 'ฟรี รู้ผลทันที|ไม่ต้องสมัครสมาชิก', img: 'service-energy.webp', fit: 'photo' },
   { slug: 'games', title: 'เกมแยกขยะออนไลน์|เล่นฟรี', sub: 'เรียนรู้เรื่องขยะและคาร์บอน', img: 'mascot.webp', fit: 'cutout' },
   { slug: 'play', title: 'ทิ้งให้ถูกถัง|ย่อยนานแค่ไหน?', sub: 'เกมแยกขยะ|รอบละไม่เกิน 60 วินาที', img: 'mascot.webp', fit: 'cutout' },

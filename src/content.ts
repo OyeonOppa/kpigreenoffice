@@ -49,6 +49,7 @@ const ALL_NAV_LINKS: NavLink[] = [
       { label: 'Green Office', href: '/knowledge/green-office/' },
       { label: 'Carbon Neutral กับ Net Zero', href: '/knowledge/carbon-neutral-vs-net-zero/' },
       { label: 'คาร์บอนเครดิต', href: '/knowledge/carbon-credit/' },
+      { label: 'คาร์บอนฟุตพริ้นท์องค์กร', href: '/knowledge/carbon-footprint-organization/' },
       { label: 'คำนวณคาร์บอนฟุตพริ้นท์', href: '/carbon-calculator/' },
     ],
   },

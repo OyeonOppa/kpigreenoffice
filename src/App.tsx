@@ -26,6 +26,7 @@ const GreenOfficePage = lazy(() => import('./pages/knowledge/GreenOfficePage'))
 const CarbonNeutralPage = lazy(() => import('./pages/knowledge/CarbonNeutralPage'))
 const CarbonCreditPage = lazy(() => import('./pages/knowledge/CarbonCreditPage'))
 const HazardousWastePage = lazy(() => import('./pages/knowledge/HazardousWastePage'))
+const CarbonFootprintOrgPage = lazy(() => import('./pages/knowledge/CarbonFootprintOrgPage'))
 const CarbonCalculatorPage = lazy(() => import('./pages/CarbonCalculatorPage'))
 const KnowledgeHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.KnowledgeHubPage })))
 const GamesHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.GamesHubPage })))
@@ -44,6 +45,7 @@ const PATH_ROUTES: Record<string, LazyExoticComponent<ComponentType>> = {
   '/knowledge/carbon-neutral-vs-net-zero/': CarbonNeutralPage,
   '/knowledge/carbon-credit/': CarbonCreditPage,
   '/knowledge/hazardous-waste/': HazardousWastePage,
+  '/knowledge/carbon-footprint-organization/': CarbonFootprintOrgPage,
   '/carbon-calculator/': CarbonCalculatorPage,
   '/about/': AboutPage,
   '/results/': ResultsPage,
