@@ -120,6 +120,21 @@ const RECYCLE_SOURCES: Source[] = [
   },
 ]
 
+const CREDIT_SOURCES: Source[] = [
+  {
+    label: 'Thai PBS Policy Watch — ลดปล่อยก๊าซแบบสมัครใจ ต้นตอตลาดคาร์บอนเครดิตซบ (21 ธ.ค. 2567)',
+    href: 'https://policywatch.thaipbs.or.th/article/environment-77',
+  },
+  {
+    label: 'Thai PBS Policy Watch — ทำโครงการคาร์บอนเครดิตไทย ต้องลงทุนอะไรบ้าง (3 มิ.ย. 2567)',
+    href: 'https://policywatch.thaipbs.or.th/article/environment-37',
+  },
+  {
+    label: 'สพท. กระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม — ความแตกต่างของ Carbon Neutrality และ Net-Zero GHG Emissions (ที่มา: อบก.)',
+    href: 'https://isdnre.mnre.go.th/th/news/detail/141887',
+  },
+]
+
 const NEUTRAL_SOURCES: Source[] = [
   {
     label: 'สถาบันการพัฒนาทรัพยากรธรรมชาติและสิ่งแวดล้อมอย่างยั่งยืน (สพท.) — ความแตกต่างของ Carbon Neutrality และ Net-Zero GHG Emissions (ที่มา: องค์การบริหารจัดการก๊าซเรือนกระจก, 23 ธ.ค. 2565)',
@@ -398,6 +413,44 @@ const ALL_PAGES: SeoPage[] = [
     ],
   },
   {
+    path: '/knowledge/carbon-credit/',
+    kind: 'article',
+    name: 'คาร์บอนเครดิต',
+    image: '/images/news-2.webp',
+    title: 'คาร์บอนเครดิตคืออะไร? T-VER ซื้อขายอย่างไร และตลาดไทยเป็นอย่างไร',
+    description:
+      '1 คาร์บอนเครดิตเท่ากับลดหรือหลีกเลี่ยงการปล่อย 1 ตัน CO₂e เครดิตของไทยมาจากโครงการ T-VER 7 ประเภทของ อบก. ซื้อขายผ่าน FTIX พร้อมปริมาณซื้อขายปี 2565–2567',
+    updated: '2026-12-17',
+    sources: CREDIT_SOURCES,
+    related: ['/knowledge/carbon-neutral-vs-net-zero/', '/carbon-calculator/', '/knowledge/green-office/', '/knowledge/3r/'],
+    faq: [
+      {
+        q: 'คาร์บอนเครดิตคืออะไร?',
+        a: 'คือปริมาณก๊าซเรือนกระจกที่ลดหรือกักเก็บได้จากโครงการลดก๊าซเรือนกระจก โดย 1 คาร์บอนเครดิตเท่ากับการลดหรือหลีกเลี่ยงการปล่อยก๊าซเรือนกระจก 1 ตันคาร์บอนไดออกไซด์เทียบเท่า (tCO₂e) นำไปแลกเปลี่ยนหรือซื้อขายได้',
+      },
+      {
+        q: 'T-VER คืออะไร?',
+        a: 'คือโครงการลดก๊าซเรือนกระจกภาคสมัครใจตามมาตรฐานของประเทศไทย (Thailand Voluntary Emission Reduction Program) โดยองค์การบริหารจัดการก๊าซเรือนกระจก (อบก.) เป็นผู้ขึ้นทะเบียนโครงการและรับรองคาร์บอนเครดิต',
+      },
+      {
+        q: 'โครงการแบบไหนได้คาร์บอนเครดิต?',
+        a: 'ต้องเข้าข่าย 7 ประเภทที่ อบก. กำหนด ได้แก่ พลังงานหมุนเวียน โรงงาน การขนส่ง ขยะ การใช้พลังงานอย่างมีประสิทธิภาพ การใช้ที่ดิน และการดักจับ ใช้ประโยชน์และกักเก็บคาร์บอน (CCUS) ครอบคลุมก๊าซ CO₂ มีเทน และไนตรัสออกไซด์',
+      },
+      {
+        q: 'คาร์บอนเครดิตซื้อขายที่ไหน?',
+        a: 'เครดิตที่ได้รับรอง T-VER ซื้อขายได้ที่ศูนย์ซื้อขายคาร์บอนเครดิต FTIX ซึ่ง Thai PBS Policy Watch ระบุว่าเป็นแพลตฟอร์มซื้อขายแลกเปลี่ยนคาร์บอนเครดิตแห่งชาติแห่งแรกของไทย',
+      },
+      {
+        q: 'ตลาดคาร์บอนเครดิตของไทยเป็นอย่างไร?',
+        a: 'เป็นตลาดภาคสมัครใจ ปริมาณซื้อขายลดลงจาก 1,187,327 tCO₂e ในปี 2565 เป็น 845,253 ในปี 2566 และ 686,079 ในปี 2567 ตามที่ Thai PBS Policy Watch รายงานเมื่อ 21 ธันวาคม 2567',
+      },
+      {
+        q: 'ซื้อคาร์บอนเครดิตแล้วเป็น Carbon Neutral ได้ไหม?',
+        a: 'ได้ตามนิยามของ อบก. Carbon Neutral อนุญาตให้ซื้อเครดิตจากโครงการลดก๊าซเรือนกระจกมาชดเชยส่วนที่ลดไม่ได้ในปริมาณเท่ากัน แต่ Net Zero ชดเชยได้เฉพาะจากโครงการดูดกลับก๊าซ',
+      },
+    ],
+  },
+  {
     path: '/knowledge/carbon-neutral-vs-net-zero/',
     kind: 'article',
     name: 'Carbon Neutral กับ Net Zero',
@@ -407,7 +460,7 @@ const ALL_PAGES: SeoPage[] = [
       'Carbon Neutral นับเฉพาะ CO₂ และชดเชยด้วยคาร์บอนเครดิตได้ ส่วน Net Zero นับก๊าซเรือนกระจก 7 ชนิดและชดเชยได้เฉพาะการดูดกลับ ตามนิยามของ อบก. พร้อมเป้าหมายของไทย',
     updated: '2026-12-17',
     sources: NEUTRAL_SOURCES,
-    related: ['/carbon-calculator/', '/knowledge/green-office/', '/knowledge/3r/', '/about/'],
+    related: ['/knowledge/carbon-credit/', '/carbon-calculator/', '/knowledge/green-office/', '/about/'],
     faq: [
       {
         q: 'Carbon Neutral กับ Net Zero ต่างกันอย่างไร?',

@@ -25,6 +25,7 @@ const PAGES = [
   { slug: 'knowledge-3r', title: '3R คืออะไร?|ลดใช้ ใช้ซ้ำ แยกขยะ', sub: 'ตัวอย่างที่ทำได้ทันที|ในที่ทำงาน', img: 'item-carton-box.webp', fit: 'cutout' },
   { slug: 'knowledge-green-office', title: 'Green Office คืออะไร?|เกณฑ์ 6 หมวด ปี 2569', sub: 'น้ำหนักคะแนน ระดับรับรอง|และวิธีเริ่มในสำนักงาน', img: 'item-office-paper.webp', fit: 'cutout' },
   { slug: 'knowledge-carbon-neutral-vs-net-zero', title: 'Carbon Neutral|กับ Net Zero', sub: 'ต่างกันอย่างไร? ตารางเทียบ|และเป้าหมายของไทย', img: 'philosophy.webp', fit: 'photo' },
+  { slug: 'knowledge-carbon-credit', title: 'คาร์บอนเครดิต|คืออะไร?', sub: 'T-VER ซื้อขายอย่างไร|และตลาดไทยเป็นอย่างไร', img: 'news-2.webp', fit: 'photo' },
   { slug: 'carbon-calculator', title: 'คำนวณคาร์บอน|ฟุตพริ้นท์ของคุณ', sub: 'ฟรี รู้ผลทันที|ไม่ต้องสมัครสมาชิก', img: 'service-energy.webp', fit: 'photo' },
   { slug: 'games', title: 'เกมแยกขยะออนไลน์|เล่นฟรี', sub: 'เรียนรู้เรื่องขยะและคาร์บอน', img: 'mascot.webp', fit: 'cutout' },
   { slug: 'play', title: 'ทิ้งให้ถูกถัง|ย่อยนานแค่ไหน?', sub: 'เกมแยกขยะ|รอบละไม่เกิน 60 วินาที', img: 'mascot.webp', fit: 'cutout' },
