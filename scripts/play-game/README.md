@@ -1,6 +1,6 @@
 # เกมที่ /play/
 
-`public/play/` เป็นไฟล์ที่ build จาก repo `OyeonOppa/trash-game-kickoff` (คอมมิต `474e47b`) ร่วมกับ `embed.patch`
+`public/play/` เป็นไฟล์ที่ build จาก repo `OyeonOppa/trash-game-kickoff` (คอมมิต `220baab`) ร่วมกับ `embed.patch`
 อย่าแก้ไฟล์ใน `public/play/` ตรงๆ เพราะจะหายเมื่อ build ใหม่
 
 `embed.patch` ทำสี่อย่าง: ให้ path รูปและเสียงตาม base, ปิด PWA และการซิงก์คะแนนเมื่อฝังในเว็บนี้, ใส่ GTM และส่ง `game_start` / `game_complete` เข้า GA4
