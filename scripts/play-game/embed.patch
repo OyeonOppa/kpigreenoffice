@@ -172,20 +172,6 @@ index 06d3e80..c1d3d7d 100644
  }));
  
  export const ITEMS_BY_ID: ReadonlyMap<string, TrashItem> = new Map(ITEMS.map((i) => [i.id, i]));
-diff --git a/src/main.tsx b/src/main.tsx
-index 3c00a14..3faedc7 100644
---- a/src/main.tsx
-+++ b/src/main.tsx
-@@ -7,7 +7,8 @@ import { initKiosk } from './kiosk';
- import { startSync } from './store/sync';
- 
- initKiosk();
--startSync(); // คะแนนรวมหลายเครื่อง (มีผลเฉพาะเมื่อเปิดด้วย npm run lan)
-+// ฉบับฝังในเว็บ lowcarbon (base /play/) ไม่มีเครื่องกลาง ไม่ต้องถามซ้ำให้ได้ 404 ทุก 30 วินาที
-+if (import.meta.env.BASE_URL === '/') startSync(); // คะแนนรวมหลายเครื่อง
- registerSW({ immediate: true }); // autoUpdate: ติดตั้ง service worker เพื่อเล่น offline (ทำงานเฉพาะ build จริง)
- 
- createRoot(document.getElementById('root')!).render(
 diff --git a/vite.config.ts b/vite.config.ts
 index 152660e..3ec15b4 100644
 --- a/vite.config.ts
