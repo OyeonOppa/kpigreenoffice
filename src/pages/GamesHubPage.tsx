@@ -169,15 +169,18 @@ function GameTile({ game, n }: { game: Game; n: number }) {
         </h3>
         <p className="mt-2 mb-5 text-sm leading-relaxed text-ink/70">{game.description}</p>
         {/* ปุ่มเล่นครอบทั้งการ์ด (after:inset-0) เด็กกดตรงไหนก็เข้าเกม
-            ห้ามใส่ transform หรือ filter ที่ปุ่มนี้ ไม่งั้นพื้นที่กดจะหดเหลือแค่ปุ่มตอนกด */}
-        <a href={game.href} className={`${BUTTON_BASE} mt-auto w-full py-4 text-xl after:absolute after:inset-0 after:content-[''] ${look.btn}`}>
-          {game.cta} <ArrowRight size={20} aria-hidden />
-        </a>
-        {'hostHref' in game && (
-          <a href={game.hostHref} className="relative z-10 mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-ink/70 underline underline-offset-4">
-            <MonitorPlay size={15} aria-hidden /> ผู้จัด: {game.hostCta}
+            ห้ามใส่ transform หรือ filter ที่ปุ่มนี้ ไม่งั้นพื้นที่กดจะหดเหลือแค่ปุ่มตอนกด
+            เกมที่มีจอผู้จัดแบ่งเป็นสองปุ่มในแถวเดียว ปุ่มของทุกการ์ดจะได้อยู่ระดับเดียวกัน */}
+        <div className="mt-auto flex w-full gap-3">
+          <a href={game.href} className={`${BUTTON_BASE} flex-1 whitespace-nowrap py-4 text-xl after:absolute after:inset-0 after:content-[''] ${look.btn}`}>
+            {'hostHref' in game ? 'เข้าแข่ง' : game.cta} <ArrowRight size={20} aria-hidden />
           </a>
-        )}
+          {'hostHref' in game && (
+            <a href={game.hostHref} title={game.hostCta} className={`${BUTTON_BASE} relative z-10 flex-1 whitespace-nowrap bg-white py-4 text-lg text-emerald-900 ring-2 ring-inset ring-emerald-900/25 shadow-[0_6px_0_var(--color-emerald-200)] hover:bg-emerald-50`}>
+              <MonitorPlay size={20} aria-hidden /> ผู้จัด
+            </a>
+          )}
+        </div>
       </div>
     </article>
   )
