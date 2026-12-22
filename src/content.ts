@@ -220,6 +220,16 @@ export const GAMES_PROMO = {
       mascotSays: 'มาเล่นกัน!',
     },
     {
+      id: 'greeny',
+      emoji: '🌱',
+      title: 'Greeny กู้เกาะ',
+      description:
+        'เกม 3D พา Greeny ไล่ควันคาร์บอนออกจากเกาะ แยกขยะ ปิดไฟ จัดการอาหารเหลือ เลือกวิธีเดินทาง และดูแลป่าชายฝั่ง',
+      href: '/greeny/',
+      cta: 'เล่นเลย',
+      tags: ['เกม 3D', 'โหมดเรื่องราว 5 บท', 'อาร์เคด'],
+    },
+    {
       id: 'barrier',
       emoji: '🔑',
       title: 'ฝ่าด่านลดคาร์บอน',

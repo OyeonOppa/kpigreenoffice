@@ -8,6 +8,7 @@ type Game = (typeof GAMES_PROMO.items)[number]
 // โทนสีของการ์ดแต่ละเกม — พื้นอ่อน + สีเข้มสำหรับป้าย ให้แต่ละเกมจำได้ด้วยสี
 const TONE: Record<string, { bg: string; ink: string; chip: string }> = {
   'lowcarbon-game': { bg: 'from-emerald-100 to-lime-50', ink: 'text-emerald-950', chip: 'bg-emerald-900/10 text-emerald-950' },
+  greeny: { bg: 'from-sky-100 to-lime-100', ink: 'text-emerald-950', chip: 'bg-emerald-900/10 text-emerald-950' },
   barrier: { bg: 'from-violet-100 to-fuchsia-50', ink: 'text-violet-900', chip: 'bg-violet-900/10 text-violet-900' },
   'pass-trash': { bg: 'from-amber-100 to-yellow-50', ink: 'text-amber-900', chip: 'bg-amber-900/10 text-amber-900' },
   'office-energy': { bg: 'from-sky-100 to-indigo-50', ink: 'text-sky-950', chip: 'bg-sky-900/10 text-sky-950' },
