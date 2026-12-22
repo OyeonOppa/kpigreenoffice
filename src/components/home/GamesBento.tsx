@@ -1,14 +1,13 @@
 import { ArrowRight, ArrowUpRight, MonitorPlay } from 'lucide-react'
-import { GAMES_PROMO, WASTE } from '../../content'
+import { GAMES_PROMO } from '../../content'
 import { isHidden } from '../../hiddenGames'
-import { HoverBin, Reveal, SectionHeading } from './shared'
+import { Reveal, SectionHeading } from './shared'
 
 type Game = (typeof GAMES_PROMO.items)[number]
 
 // โทนสีของการ์ดแต่ละเกม — พื้นอ่อน + สีเข้มสำหรับป้าย ให้แต่ละเกมจำได้ด้วยสี
 const TONE: Record<string, { bg: string; ink: string; chip: string }> = {
   'lowcarbon-game': { bg: 'from-emerald-100 to-lime-50', ink: 'text-emerald-950', chip: 'bg-emerald-900/10 text-emerald-950' },
-  greeny: { bg: 'from-sky-100 to-lime-100', ink: 'text-emerald-950', chip: 'bg-emerald-900/10 text-emerald-950' },
   barrier: { bg: 'from-violet-100 to-fuchsia-50', ink: 'text-violet-900', chip: 'bg-violet-900/10 text-violet-900' },
   'pass-trash': { bg: 'from-amber-100 to-yellow-50', ink: 'text-amber-900', chip: 'bg-amber-900/10 text-amber-900' },
   'office-energy': { bg: 'from-sky-100 to-indigo-50', ink: 'text-sky-950', chip: 'bg-sky-900/10 text-sky-950' },
@@ -17,15 +16,37 @@ const TONE: Record<string, { bg: string; ink: string; chip: string }> = {
   'waste-sort': { bg: 'from-emerald-100 to-lime-50', ink: 'text-emerald-950', chip: 'bg-emerald-900/10 text-emerald-950' },
 }
 
+// Greeny เป็นคาแรคเตอร์หลักของโครงการ — แต่ละเกมมีท่า ฉาก และคำพูดของตัวเอง
+// ภาพเรนเดอร์จากโมเดล 3 มิติ (public/images/greeny-card-*.webp)
+const SCENE: Record<string, { img: string; w: number; h: number; says: string; bg: string; ink: string; btn: string; chip: string; decor: string }> = {
+  'lowcarbon-game': {
+    img: 'sort', w: 677, h: 720, says: 'ขวดนี้ถังไหน?',
+    bg: 'bg-gradient-to-b from-amber-200 to-amber-50', ink: 'text-amber-950', btn: 'bg-amber-950 text-white', chip: 'bg-amber-900/10 text-amber-950',
+    // แสงกระจายเป็นแฉกหลังตัวน้อง
+    decor: 'bg-[repeating-conic-gradient(from_0deg_at_50%_32%,rgb(255_255_255/0.55)_0deg_9deg,transparent_9deg_20deg)] [mask-image:radial-gradient(circle_at_50%_32%,black,transparent_55%)]',
+  },
+  greeny: {
+    img: 'island', w: 663, h: 720, says: 'ช่วยกู้เกาะหน่อย!',
+    bg: 'bg-gradient-to-b from-sky-300 to-sky-50', ink: 'text-sky-950', btn: 'bg-sky-950 text-white', chip: 'bg-white/70 text-sky-950',
+    // ก้อนเมฆ
+    decor: 'bg-[radial-gradient(70px_28px_at_14%_24%,white_60%,transparent),radial-gradient(50px_22px_at_24%_21%,white_60%,transparent),radial-gradient(64px_24px_at_86%_40%,white_60%,transparent)]',
+  },
+  calculator: {
+    img: 'calc', w: 815, h: 720, says: 'ลองคิดดูไหม?',
+    bg: 'bg-gradient-to-b from-emerald-700 to-emerald-950', ink: 'text-white', btn: 'bg-lime text-night', chip: 'bg-white/15 text-white',
+    // ตารางจุดแบบกระดาษคิดเลข
+    decor: 'bg-[radial-gradient(rgb(255_255_255/0.18)_1.5px,transparent_1.6px)] bg-[length:22px_22px]',
+  },
+}
+
 /**
- * เกมทั้งหมดแบบ bento — เกมแข่งสด (เล่นพร้อมกันได้ทั้งบูธ) เป็นการ์ดใหญ่
- * เครื่องคำนวณคาร์บอนเป็นแถบกว้างปิดท้าย ที่เหลือเป็นการ์ดสีละใบ
+ * เกมบนหน้าแรก — เกมแข่งสดเป็นเวทีกว้างด้านบน เกมอื่นเป็นการ์ดฉากเรียงกันด้านล่าง
+ * เกมที่ยังไม่มีฉากใน SCENE ใช้การ์ดสีธรรมดา
  */
 export default function GamesBento() {
   const items = GAMES_PROMO.items.filter((g) => !('home' in g && g.home === false) && !isHidden(g.href))
   const live = items.find((g) => g.id === 'live')
-  const calc = items.find((g) => g.id === 'calculator')
-  const rest = items.filter((g) => g !== live && g !== calc)
+  const rest = items.filter((g) => g !== live)
 
   return (
     <section id="games" className="bg-canvas px-6 py-24 md:py-32 scroll-mt-20">
@@ -35,25 +56,29 @@ export default function GamesBento() {
           title={GAMES_PROMO.heading}
           intro={GAMES_PROMO.intro}
           action={
-            <a
-              href="/games/"
-              className="group inline-flex items-center gap-2 self-start md:self-auto rounded-full border border-ink/15 px-5 py-3 text-sm font-medium text-ink hover:bg-ink hover:text-white transition-colors"
-            >
-              ดูเกมทั้งหมด
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
-            </a>
+            <div className="flex flex-wrap gap-2 self-start md:self-auto">
+              <a href="/greeny/" className="inline-flex items-center gap-2 rounded-full bg-emerald-900/10 px-5 py-3 text-sm font-medium text-emerald-950 hover:bg-emerald-900/20 transition-colors">
+                <img src="/images/mascot-greeny.webp" alt="" className="-my-2 h-8 w-auto" />
+                รู้จักน้อง Greeny
+              </a>
+              <a
+                href="/games/"
+                className="group inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-sm font-medium text-ink hover:bg-ink hover:text-white transition-colors"
+              >
+                ดูเกมทั้งหมด
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+              </a>
+            </div>
           }
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-          {live && <LiveCard game={live} />}
+          {live && <LiveStage game={live} />}
           {rest.map((g, i) => (
-            // การ์ดใบสุดท้ายที่เหลือเศษแถว ให้ยืดเต็มแถว ไม่เว้นช่องโหว่ (2 ใบแรกอยู่ข้างการ์ด LIVE บนจอใหญ่)
-            <Reveal key={g.id} delay={0.05 * i} className={rest.length === 1 ? 'md:col-span-2 lg:col-span-1 lg:row-span-2' : i === rest.length - 1 ? lastSpan(rest.length) : ''}>
-              <GameCard game={g} />
+            <Reveal key={g.id} delay={0.05 * i} className={i === rest.length - 1 ? lastSpan(rest.length) : ''}>
+              {SCENE[g.id] ? <SceneCard game={g} /> : <GameCard game={g} />}
             </Reveal>
           ))}
-          {calc && <CalcBand game={calc} />}
         </div>
       </div>
     </section>
@@ -62,7 +87,7 @@ export default function GamesBento() {
 
 function lastSpan(n: number) {
   const md = n % 2 === 1 ? 'md:col-span-2' : ''
-  const lg = ['lg:col-span-1', 'lg:col-span-3', 'lg:col-span-2'][(n - 2) % 3]
+  const lg = ['lg:col-span-1', 'lg:col-span-3', 'lg:col-span-2'][n % 3]
   return `${md} ${lg}`
 }
 
@@ -78,123 +103,100 @@ function Tags({ tags, className }: { tags: readonly string[]; className: string 
   )
 }
 
-function LiveCard({ game }: { game: Game }) {
+function LiveStage({ game }: { game: Game }) {
   return (
-    <Reveal className="md:col-span-2 lg:row-span-2">
-      <div className="relative h-full min-h-[420px] overflow-hidden rounded-[2rem] bg-night text-white p-7 md:p-10 flex flex-col">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-lime/20 blur-3xl" aria-hidden />
-        <div className="absolute -left-10 bottom-0 h-56 w-56 rounded-full bg-emerald-500/20 blur-3xl" aria-hidden />
-
-        <div className="relative flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-lime text-night px-3 py-1 text-xs font-semibold">
-            <span className="h-1.5 w-1.5 rounded-full bg-night animate-pulse" aria-hidden />
-            LIVE
-          </span>
-          <Tags tags={game.tags} className="bg-white/10 text-white/85" />
-        </div>
-
-        <h3 className="relative font-display font-semibold text-3xl sm:text-4xl md:text-6xl tracking-tight leading-[1.15] mt-6">
-          {game.title}
-        </h3>
-        <p className="relative text-white/70 text-base md:text-lg leading-relaxed max-w-lg mt-4">{game.description}</p>
-
-        {/* ถัง 4 สีเรียงเป็นแถว — ตัวเดียวกับในเกม */}
-        <div className="relative flex items-end gap-3 md:gap-6 mt-auto pt-8">
-          {WASTE.bins.map((b) => (
-            <HoverBin key={b.id} color={b.color} name={b.name} className="w-16 md:w-24 h-auto" />
-          ))}
-        </div>
-
-        <div className="relative flex flex-wrap gap-3 mt-8">
-          <a
-            href={game.href}
-            className="group inline-flex items-center gap-2 rounded-full bg-lime text-night px-6 py-3.5 font-semibold hover:brightness-105 transition"
-          >
-            {game.cta}
-            <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
-          </a>
-          {'hostHref' in game && (
-            <a
-              href={game.hostHref}
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-medium text-white/90 hover:bg-white/10 transition"
-            >
-              <MonitorPlay size={17} />
-              {game.hostCta}
+    <Reveal className="md:col-span-2 lg:col-span-3">
+      <div className="group relative overflow-hidden rounded-[2rem] bg-night text-white grid lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        {/* ไฟสปอตไลต์ส่องเวที */}
+        <div className="absolute inset-0 bg-[conic-gradient(from_160deg_at_75%_-10%,transparent_0deg,oklch(89%_0.18_128/0.28)_14deg,transparent_30deg,transparent_38deg,oklch(89%_0.18_128/0.18)_50deg,transparent_66deg)]" aria-hidden />
+        <div className="relative p-7 md:p-10 lg:pr-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lime text-night px-3 py-1 text-xs font-semibold">
+              <span className="h-1.5 w-1.5 rounded-full bg-night animate-pulse" aria-hidden />
+              LIVE
+            </span>
+            <Tags tags={game.tags} className="bg-white/10 text-white/85" />
+          </div>
+          <h3 className="font-display font-semibold text-3xl sm:text-4xl md:text-6xl tracking-tight leading-[1.15] mt-6">{game.title}</h3>
+          <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-lg mt-4">{game.description}</p>
+          <div className="flex flex-wrap gap-3 mt-8">
+            <a href={game.href} className="inline-flex items-center gap-2 rounded-full bg-lime text-night px-6 py-3.5 font-semibold hover:brightness-105 transition">
+              {game.cta}
+              <ArrowRight size={17} />
             </a>
-          )}
+            {'hostHref' in game && (
+              <a href={game.hostHref} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-medium text-white/90 hover:bg-white/10 transition">
+                <MonitorPlay size={17} />
+                {game.hostCta}
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="relative px-4 pt-2 pb-6 md:px-8 lg:py-8">
+          <img
+            src="/images/greeny-card-live.webp"
+            alt="น้อง Greeny กระโดดเชียร์อยู่กลางถังขยะ 4 สี"
+            width={1064}
+            height={720}
+            loading="lazy"
+            className="mx-auto w-full max-w-2xl transition-transform duration-500 group-hover:scale-[1.03]"
+          />
         </div>
       </div>
     </Reveal>
   )
 }
 
-function GameCard({ game }: { game: Game }) {
-  const tone = TONE[game.id] ?? TONE['waste-sort']
-  const mascot = 'mascot' in game ? game : null
+function SceneCard({ game }: { game: Game }) {
+  const s = SCENE[game.id]
   return (
-    <a
-      href={game.href}
-      className={`group relative h-full min-h-[240px] overflow-hidden rounded-[2rem] bg-gradient-to-br ${tone.bg} p-7 flex flex-col transition-transform duration-300 hover:-translate-y-1`}
-    >
-      <Tags tags={game.tags} className={tone.chip} />
-      {mascot && <Mascot src={mascot.mascot ?? ''} says={mascot.mascotSays ?? ''} />}
-      <h3 className={`relative font-display font-semibold text-2xl md:text-[1.7rem] tracking-tight leading-snug ${mascot ? 'mt-2 text-center' : 'mt-auto pt-16'} ${tone.ink}`}>
+    <a href={game.href} className={`group relative h-full overflow-hidden rounded-[2rem] ${s.bg} ${s.ink} p-7 flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1`}>
+      <div className={`absolute inset-0 ${s.decor}`} aria-hidden />
+      <div className="relative self-stretch flex justify-center">
+        <Tags tags={game.tags} className={s.chip} />
+      </div>
+      <div className="relative mt-4">
+        <span className="absolute -right-2 top-0 z-10 rotate-3 whitespace-nowrap rounded-2xl rounded-bl-sm bg-white px-3 py-1.5 text-sm font-semibold text-emerald-900 shadow-lg transition-transform group-hover:-rotate-3 group-hover:scale-105">
+          {s.says}
+        </span>
+        {/* ลอยเบาๆ และกระโดดตอนชี้การ์ด (ท่าทางอยู่ใน index.css) */}
+        <div className="mascot-hop">
+          <img
+            src={`/images/greeny-card-${s.img}.webp`}
+            alt=""
+            width={s.w}
+            height={s.h}
+            loading="lazy"
+            className="mascot-float mt-6 h-56 lg:h-64 w-auto max-w-full object-contain drop-shadow-xl"
+          />
+        </div>
+      </div>
+      <h3 className="relative font-display font-semibold text-2xl md:text-[1.7rem] tracking-tight leading-snug mt-5">
         {/* ชื่อที่รวมสองเกม ให้ขึ้นบรรทัดละเกม ไม่ให้ตัดกลางชื่อ */}
-        {mascot ? game.title.split(' · ').map((t) => <span key={t} className="block">{t}</span>) : game.title}
+        {game.title.split(' · ').map((t) => (
+          <span key={t} className="block">{t}</span>
+        ))}
       </h3>
-      <p className={`relative text-sm leading-relaxed mt-2 opacity-75 ${mascot ? 'text-center' : ''} ${tone.ink}`}>{game.description}</p>
-      <span className={`relative inline-flex items-center gap-1 text-sm font-semibold mt-4 ${mascot ? 'self-center rounded-full bg-emerald-900 px-6 py-3 text-white' : tone.ink}`}>
+      <p className="relative text-sm leading-relaxed mt-2 mb-5 opacity-80">{game.description}</p>
+      <span className={`relative mt-auto inline-flex items-center gap-1 rounded-full px-6 py-3 text-sm font-semibold ${s.btn}`}>
         {game.cta}
-        <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight size={16} />
       </span>
     </a>
   )
 }
 
-/** มาสคอทลอยขึ้นลงเบาๆ พร้อมเงาที่พื้น ชี้เมาส์ที่การ์ดแล้วกระโดดดีใจ (ท่าทางอยู่ใน index.css) */
-function Mascot({ src, says }: { src: string; says: string }) {
+function GameCard({ game }: { game: Game }) {
+  const tone = TONE[game.id] ?? TONE['waste-sort']
   return (
-    <div className="relative flex-1 flex flex-col items-center justify-center pt-8 pb-2" aria-hidden>
-      <div className="absolute top-1/2 h-64 w-64 -translate-y-1/2 rounded-full bg-white/70 blur-2xl" />
-      <div className="relative">
-        <div className="mascot-hop">
-          <img src={src} alt="" width={595} height={720} loading="lazy" className="mascot-float h-52 lg:h-64 w-auto drop-shadow-xl" />
-        </div>
-        <span className="mascot-bubble absolute -right-10 top-1 whitespace-nowrap rounded-2xl rounded-bl-sm bg-white px-3 py-1.5 text-sm font-semibold text-emerald-900 shadow-lg">
-          {says}
-        </span>
-      </div>
-      <div className="mascot-shadow mt-1 h-3 w-28 rounded-[50%] bg-emerald-900/20 blur-[3px]" />
-    </div>
-  )
-}
-
-function CalcBand({ game }: { game: Game }) {
-  return (
-    <Reveal className="md:col-span-2 lg:col-span-3">
-      <a
-        href={game.href}
-        className="group relative overflow-hidden rounded-[2rem] bg-accent-deep text-white p-7 md:p-10 flex flex-col md:flex-row md:items-center gap-6"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(60%_120%_at_100%_0%,oklch(89%_0.18_128/0.45),transparent)]" aria-hidden />
-        {'image' in game && (
-          <img
-            src={game.image}
-            alt=""
-            loading="lazy"
-            className="relative h-24 w-24 md:h-28 md:w-28 shrink-0 rounded-3xl object-cover ring-4 ring-white/15"
-          />
-        )}
-        <div className="relative flex-1">
-          <Tags tags={game.tags} className="bg-white/15 text-white" />
-          <h3 className="font-display font-semibold text-3xl md:text-4xl tracking-tight leading-snug mt-3">{game.title}</h3>
-          <p className="text-white/85 mt-1.5">{game.description}</p>
-        </div>
-        <span className="relative inline-flex items-center justify-center gap-2 rounded-full bg-white text-accent-deep px-7 py-4 font-semibold shrink-0 transition-transform group-hover:translate-x-1">
-          {game.cta}
-          <ArrowRight size={18} />
-        </span>
-      </a>
-    </Reveal>
+    <a href={game.href} className={`group relative h-full min-h-[240px] overflow-hidden rounded-[2rem] bg-gradient-to-br ${tone.bg} p-7 flex flex-col transition-transform duration-300 hover:-translate-y-1`}>
+      <Tags tags={game.tags} className={tone.chip} />
+      <h3 className={`font-display font-semibold text-2xl tracking-tight leading-snug mt-auto pt-16 ${tone.ink}`}>{game.title}</h3>
+      <p className={`text-sm leading-relaxed mt-2 opacity-75 ${tone.ink}`}>{game.description}</p>
+      <span className={`inline-flex items-center gap-1 text-sm font-semibold mt-4 ${tone.ink}`}>
+        {game.cta}
+        <ArrowUpRight size={16} />
+      </span>
+    </a>
   )
 }

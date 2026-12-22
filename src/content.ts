@@ -216,8 +216,6 @@ export const GAMES_PROMO = {
       cta: 'เล่นเลย',
       tags: ['2 เกม', 'รอบละไม่ถึง 1 นาที', 'มีอันดับ'],
       count: 2,
-      mascot: '/images/mascot.webp',
-      mascotSays: 'มาเล่นกัน!',
     },
     {
       id: 'greeny',
