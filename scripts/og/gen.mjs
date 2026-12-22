@@ -30,9 +30,9 @@ const PAGES = [
   { slug: 'knowledge-carbon-footprint-organization', title: 'คาร์บอนฟุตพริ้นท์|องค์กร (CFO)', sub: 'คำนวณอย่างไร 6 ขั้นตอน|และต้องเก็บข้อมูลอะไร', img: 'news-1.webp', fit: 'photo' },
   { slug: 'carbon-calculator', title: 'คำนวณคาร์บอน|ฟุตพริ้นท์ของคุณ', sub: 'ฟรี รู้ผลทันที|ไม่ต้องสมัครสมาชิก', img: 'service-energy.webp', fit: 'photo' },
   { slug: 'games', title: 'เกมแยกขยะออนไลน์|เล่นฟรี', sub: 'เรียนรู้เรื่องขยะและคาร์บอน', img: 'mascot.webp', fit: 'cutout' },
-  { slug: 'play', title: 'ทิ้งให้ถูกถัง|ย่อยนานแค่ไหน?', sub: 'เกมแยกขยะ|รอบละไม่เกิน 60 วินาที', img: 'mascot.webp', fit: 'cutout' },
+  { slug: 'games-sort-and-decompose', title: 'ทิ้งให้ถูกถัง|ย่อยนานแค่ไหน?', sub: 'เกมแยกขยะ|รอบละไม่เกิน 60 วินาที', img: 'mascot.webp', fit: 'cutout' },
   { slug: 'greeny', title: 'รู้จักน้อง Greeny|คาแรคเตอร์ลดคาร์บอน', sub: 'ดูโมเดล 3 มิติ|และเล่นเกมกับน้อง', img: 'mascot-greeny.webp', fit: 'cutout' },
-  { slug: 'games-greeny', title: 'Greeny กู้เกาะ|เกม 3D ลดคาร์บอน', sub: 'โหมดเรื่องราว 5 บท|เล่นฟรีบนเว็บ', img: 'mascot-greeny.webp', fit: 'cutout' },
+  { slug: 'games-greeny-island', title: 'Greeny กู้เกาะ|เกม 3D ลดคาร์บอน', sub: 'โหมดเรื่องราว 5 บท|เล่นฟรีบนเว็บ', img: 'mascot-greeny.webp', fit: 'cutout' },
   { slug: 'about', title: 'Low Carbon KPI|คืออะไร?', sub: 'นโยบายสถาบันคาร์บอนต่ำ|สถาบันพระปกเกล้า', img: 'low carbon logo.webp', fit: 'cutout' },
   { slug: 'results', title: 'ผลการดำเนินงาน|Low Carbon KPI', sub: 'ตัวเลขที่รายงาน|และกำหนดการแต่ละมาตรการ', img: 'hero-mobile.webp', fit: 'photo' },
 ]

@@ -27,7 +27,7 @@ const ALL_NAV_LINKS: NavLink[] = [
     href: '/games/',
     children: [
       { label: 'เกมทั้งหมด', href: '/games/' },
-      { label: 'ประลองแยกขยะ (เล่นพร้อมกัน)', href: '#/live' },
+      { label: 'ประลองแยกขยะ (เล่นพร้อมกัน)', href: '/games/live/' },
       { label: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?', href: EXTERNAL_GAME_URL },
       { label: 'ฝ่าด่านลดคาร์บอน', href: '/games/barrier/' },
       { label: 'ส่งต่อขยะ', href: '/games/pass-trash/' },
@@ -199,9 +199,9 @@ export const GAMES_PROMO = {
       title: 'ประลองแยกขยะ',
       description:
         'ลากขยะลงถังให้ถูกและให้ไว 10 ข้อ ข้อละ 10 วินาที ตอบไวได้คะแนนเยอะกว่า จบเกมประกาศ 10 อันดับ สแกน QR หรือกรอก PIN เข้าเล่นได้เลย',
-      href: '/#/live',
+      href: '/games/live/',
       cta: 'เข้าห้องแข่ง',
-      hostHref: '/#/live/host',
+      hostHref: '/games/live/host/',
       hostCta: 'เปิดจอกลาง (ผู้จัด)',
       tags: ['เล่นพร้อมกันหลายคน', '10 ข้อ'],
     },
@@ -212,7 +212,7 @@ export const GAMES_PROMO = {
       title: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?',
       description:
         'สองเกมสั้นแบบจับเวลา ลากขยะลงถังให้ถูกสี และเรียงของตามเวลาที่ใช้ย่อยสลาย จบแล้วดูอันดับได้',
-      href: EXTERNAL_GAME_URL,
+      href: '/games/sort-and-decompose/',
       cta: 'เล่นเลย',
       tags: ['2 เกม', 'รอบละไม่ถึง 1 นาที', 'มีอันดับ'],
       count: 2,
@@ -223,7 +223,7 @@ export const GAMES_PROMO = {
       title: 'Greeny กู้เกาะ',
       description:
         'เกม 3D พา Greeny ไล่ควันคาร์บอนออกจากเกาะ แยกขยะ ปิดไฟ จัดการอาหารเหลือ เลือกวิธีเดินทาง และปลูกป่าชายหาด',
-      href: '/games/greeny/',
+      href: '/games/greeny-island/',
       cta: 'เล่นเลย',
       tags: ['เกม 3D', 'โหมดเรื่องราว 5 บท', 'อาร์เคด'],
     },
@@ -616,8 +616,8 @@ export const LIVE_GAME = {
   heading: 'ประลองแยกขยะ',
   intro:
     'แข่งแยกขยะพร้อมกันทั้งหน่วยงาน 10 ข้อ ลากขยะลงถังให้ถูกและให้ไว ยิ่งไวยิ่งได้คะแนน',
-  joinPath: '#/live',
-  hostPath: '#/live/host',
+  joinPath: '/games/live/',
+  hostPath: '/games/live/host/',
   // เกมแข่งสดไม่มีล็อกอิน ไม่มีทีม — เล่นเป็นรายคนล้วน แข่งด้วยคะแนนตัวเอง
   // allowedDomain ใช้กับแคมเปญป่า (#/forest) เท่านั้น
   allowedDomain: 'kpi.ac.th',

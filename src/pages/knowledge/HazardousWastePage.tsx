@@ -151,7 +151,7 @@ export default function HazardousWastePage() {
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <CtaLink href="/knowledge/waste-sorting/">ดูถังขยะ 4 สี</CtaLink>
-          <CtaLink href="/play/">ฝึกแยกขยะด้วยเกม</CtaLink>
+          <CtaLink href="/games/sort-and-decompose/">ฝึกแยกขยะด้วยเกม</CtaLink>
         </div>
       </Section>
     </ContentShell>

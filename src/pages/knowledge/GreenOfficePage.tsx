@@ -113,7 +113,7 @@ export default function GreenOfficePage() {
           </li>
           <li>
             <b>สื่อสารกับคนในสำนักงาน</b> สำหรับหมวด 2 เกมสั้นช่วยให้ทีมเข้าใจเรื่องถังขยะได้เร็ว ลอง{' '}
-            <a href="/play/" className={LINK}>
+            <a href="/games/sort-and-decompose/" className={LINK}>
               เกมทิ้งให้ถูกถัง
             </a>{' '}
             หรือเปิดห้อง{' '}

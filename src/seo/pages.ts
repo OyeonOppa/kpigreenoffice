@@ -230,7 +230,7 @@ const ALL_PAGES: SeoPage[] = [
       { label: POLICY_DOC.title, href: POLICY_DOC.pdf },
       { label: 'สถาบันพระปกเกล้า — นโยบายขับเคลื่อนโครงการสถาบันคาร์บอนต่ำ (Low Carbon KPI)', href: POLICY_DOC.page },
     ],
-    related: ['/results/', '/knowledge/green-office/', '/knowledge/carbon-neutral-vs-net-zero/', '/play/'],
+    related: ['/results/', '/knowledge/green-office/', '/knowledge/carbon-neutral-vs-net-zero/', '/games/sort-and-decompose/'],
     faq: [
       {
         q: 'Low Carbon KPI คืออะไร?',
@@ -304,7 +304,7 @@ const ALL_PAGES: SeoPage[] = [
       'ตารางเวลาย่อยสลายของขยะ 25 ชนิดเมื่อหลุดลงทะเล ตั้งแต่เปลือกกล้วยราว 2–5 สัปดาห์ถึงเอ็นตกปลาราว 600 ปี จากข้อมูล US EPA, NPS และ NOAA',
     updated: TODAY,
     sources: DECOMPOSE_SOURCES,
-    related: ['/play/', '/games/decompose/', '/knowledge/3r/', '/knowledge/waste-sorting/'],
+    related: ['/games/sort-and-decompose/', '/games/decompose/', '/knowledge/3r/', '/knowledge/waste-sorting/'],
     faq: [
       {
         q: 'ขวดพลาสติกใช้เวลาย่อยสลายนานแค่ไหน?',
@@ -372,7 +372,7 @@ const ALL_PAGES: SeoPage[] = [
       'ถังเขียวขยะอินทรีย์ ถังเหลืองขยะรีไซเคิล ถังน้ำเงินขยะทั่วไป ถังแดงขยะอันตราย ดูตัวอย่างขยะแต่ละประเภทและวิธีเตรียมก่อนทิ้ง',
     updated: TODAY,
     sources: SORTING_SOURCES,
-    related: ['/knowledge/hazardous-waste/', '/play/', '/knowledge/3r/', '/knowledge/waste-decomposition-time/'],
+    related: ['/knowledge/hazardous-waste/', '/games/sort-and-decompose/', '/knowledge/3r/', '/knowledge/waste-decomposition-time/'],
     faq: [
       {
         q: 'ถังขยะ 4 สีมีอะไรบ้าง?',
@@ -478,7 +478,7 @@ const ALL_PAGES: SeoPage[] = [
       'ขยะอันตรายในสำนักงาน เช่น ถ่านไฟฉาย แบตเตอรี่ หลอดฟลูออเรสเซนต์ กระป๋องสเปรย์ ตลับหมึก ยาหมดอายุ พร้อมวิธีสังเกตจากฉลาก ข้อควรทำและห้ามทำ ตามคู่มือของภาครัฐ',
     updated: '2026-12-17',
     sources: HAZARD_SOURCES,
-    related: ['/knowledge/waste-sorting/', '/knowledge/3r/', '/knowledge/green-office/', '/play/'],
+    related: ['/knowledge/waste-sorting/', '/knowledge/3r/', '/knowledge/green-office/', '/games/sort-and-decompose/'],
     faq: [
       {
         q: 'ขยะอันตรายคืออะไร?',
@@ -662,7 +662,7 @@ const ALL_PAGES: SeoPage[] = [
     ],
   },
   {
-    path: '/play/',
+    path: '/games/sort-and-decompose/',
     kind: 'game',
     standalone: true,
     name: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?',
@@ -686,7 +686,7 @@ const ALL_PAGES: SeoPage[] = [
     },
   },
   {
-    path: '/games/greeny/',
+    path: '/games/greeny-island/',
     kind: 'game',
     standalone: true,
     name: 'Greeny กู้เกาะ',
@@ -695,7 +695,7 @@ const ALL_PAGES: SeoPage[] = [
     description:
       'เกม 3D พา Greeny กู้เกาะเขียว 5 บท แยกขยะ ปิดไฟ จัดการอาหารเหลือ เลือกวิธีเดินทาง และปลูกป่าชายหาด มีโหมดเรื่องราวและอาร์เคด ไม่ต้องสมัครสมาชิก',
     updated: '2026-12-22',
-    related: ['/greeny/', '/play/', '/knowledge/waste-sorting/', '/games/'],
+    related: ['/greeny/', '/games/sort-and-decompose/', '/knowledge/waste-sorting/', '/games/'],
     guide: {
       summary:
         'เกมผจญภัยที่ผู้เล่นช่วย Greeny ไล่ควันคาร์บอนออกจากเกาะเขียวทีละที่ ตั้งแต่ตลาดเช้า บ้าน ครัว เมือง ไปจนถึงป่าและชายฝั่ง',
@@ -727,7 +727,7 @@ const ALL_PAGES: SeoPage[] = [
     title: 'น้อง Greeny คาแรคเตอร์ลดคาร์บอน | Low Carbon KPI สถาบันพระปกเกล้า',
     description: 'รู้จักน้อง Greeny คาแรคเตอร์ต้นอ่อนสีขาวเขียว ดูโมเดล 3 มิติ และเล่นเกม Greeny กู้เกาะ',
     updated: '2026-12-22',
-    related: ['/games/greeny/', '/games/', '/about/'],
+    related: ['/games/greeny-island/', '/games/', '/about/'],
   },
   {
     path: '/games/decompose/',

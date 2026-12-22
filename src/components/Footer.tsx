@@ -8,7 +8,7 @@ const LINK_GROUPS = [
   {
     title: 'เกม',
     kinds: ['game'],
-    extra: [{ path: '/#/live', name: 'ประลองแยกขยะ' }],
+    extra: [{ path: '/games/live/', name: 'ประลองแยกขยะ' }],
   },
 ]
 

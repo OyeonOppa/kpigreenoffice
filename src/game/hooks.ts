@@ -75,9 +75,8 @@ export function useHashQueryParam(key: string): string | null {
   const read = useCallback(() => {
     if (typeof window === 'undefined') return null
     const hash = window.location.hash
-    const q = hash.split('?')[1]
-    if (!q) return null
-    return new URLSearchParams(q).get(key)
+    // /games/live/?pin=... (แบบปัจจุบัน) หรือ #/live?pin=... (QR และลิงก์เก่า)
+    return new URLSearchParams(hash.split('?')[1] ?? '').get(key) ?? new URLSearchParams(window.location.search).get(key)
   }, [key])
   const [value, setValue] = useState(read)
 

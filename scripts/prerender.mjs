@@ -41,6 +41,16 @@ for (const page of SEO_PAGES) {
   console.log(`  ${page.path}  ${(html.length / 1024).toFixed(0)} KB`)
 }
 
+// ห้องแข่งสดวาดฝั่งเบราว์เซอร์ล้วนๆ (ต้องมีไฟล์จริง ไม่งั้นได้ 404)
+const SHELL_PAGES = [
+  ['/games/live/', 'ประลองแยกขยะ เล่นพร้อมกันหลายคน | Low Carbon KPI'],
+  ['/games/live/host/', 'ประลองแยกขยะ จอกลาง | Low Carbon KPI'],
+]
+for (const [path, title] of SHELL_PAGES) {
+  await mkdir(join(dist, path), { recursive: true })
+  await writeFile(join(dist, path, 'index.html'), build(`<title>${title}</title>\n    <meta name="robots" content="noindex" />`, ''))
+}
+
 // มีไฟล์นี้แล้ว Cloudflare Pages จะตอบ 404 จริงแทนการส่งหน้าแรกกลับไปทุก URL
 await writeFile(join(dist, '404.html'), build(notFoundHead(), await render('/__not-found__/')))
 await writeFile(join(dist, 'sitemap.xml'), sitemapXml())
@@ -48,7 +58,13 @@ await writeFile(join(dist, 'llms.txt'), llmsTxt())
 // เกมที่พักไว้: พาไปหน้ารวมเกม — Cloudflare ยังจำหน้าเก่าของ URL ที่ถูกลบได้นานถึง 7 วัน redirect มาก่อนแคชนั้น
 const hidden = HIDDEN_GAMES.filter((p) => p.startsWith('/games/'))
 // /live/ คือชื่อที่รายงาน GA4 ใช้แทน /#/live (src/analytics.ts) ให้เปิดได้จริงด้วย
-const redirects = [...hidden.map((p) => [p, '/games/']), ['/live/', '/#/live'], ['/live/host/', '/#/live/host']]
-await writeFile(join(dist, '_redirects'), redirects.flatMap(([from, to]) => [`${from} ${to} 302`, `${from.slice(0, -1)} ${to} 302`]).join('\n') + '\n')
+const redirects = [...hidden.map((p) => [p, '/games/']), ['/live/', '/games/live/'], ['/live/host/', '/games/live/host/']]
+// path เกมที่ย้ายแล้ว — ลิงก์และ QR เก่าต้องยังใช้ได้
+const moved = [['/play/', '/games/sort-and-decompose/'], ['/games/greeny/', '/games/greeny-island/']]
+const rules = [
+  ...redirects.flatMap(([from, to]) => [`${from} ${to} 302`, `${from.slice(0, -1)} ${to} 302`]),
+  ...moved.flatMap(([from, to]) => [`${from.slice(0, -1)} ${to} 301`, `${from}* ${to}:splat 301`]),
+]
+await writeFile(join(dist, '_redirects'), rules.join('\n') + '\n')
 await rm(ssrDir, { recursive: true, force: true })
 console.log(`prerender: ${SEO_PAGES.length} หน้า + 404, sitemap.xml, llms.txt`)

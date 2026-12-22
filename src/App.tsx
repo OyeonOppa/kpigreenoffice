@@ -29,7 +29,7 @@ const HazardousWastePage = lazy(() => import('./pages/knowledge/HazardousWastePa
 const CarbonFootprintOrgPage = lazy(() => import('./pages/knowledge/CarbonFootprintOrgPage'))
 const CarbonCalculatorPage = lazy(() => import('./pages/CarbonCalculatorPage'))
 const KnowledgeHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.KnowledgeHubPage })))
-const GamesHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.GamesHubPage })))
+const GamesHubPage = lazy(() => import('./pages/GamesHubPage'))
 const AboutPage = lazy(() => import('./pages/OrgPages').then((m) => ({ default: m.AboutPage })))
 const ResultsPage = lazy(() => import('./pages/OrgPages').then((m) => ({ default: m.ResultsPage })))
 const GreenyPage = lazy(() => import('./pages/GreenyPage'))
@@ -52,6 +52,9 @@ const PATH_ROUTES: Record<string, LazyExoticComponent<ComponentType>> = {
   '/results/': ResultsPage,
   '/greeny/': GreenyPage,
   '/games/': GamesHubPage,
+  // สองหน้านี้ไม่ได้ prerender เนื้อหา — scripts/prerender.mjs สร้างไฟล์เปล่าให้ (ดู SHELL_PAGES)
+  '/games/live/': LivePlayerPage,
+  '/games/live/host/': LiveHostPage,
   '/games/decompose/': DecomposePage,
   '/games/pass-trash/': PassTrashPage,
   '/games/barrier/': BarrierPage,

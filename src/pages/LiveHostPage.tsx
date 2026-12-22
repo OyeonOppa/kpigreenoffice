@@ -24,13 +24,13 @@ const LOBBY_WALL_LIMIT = 60
 const binById = (id: BinId) => WASTE.bins.find((b) => b.id === id)!
 
 const joinUrl = () =>
-  `${window.location.origin}${window.location.pathname}${LIVE_GAME.joinPath}`
+  `${window.location.origin}${LIVE_GAME.joinPath}`
 
 // URL ที่ใส่ไว้ใน QR — พ่วง PIN ไปด้วยเพื่อสแกนแล้วกรอก PIN ให้อัตโนมัติ
 // (ยังพิมพ์เองได้ตามปกติ อันนี้แค่ลัดขั้นตอนให้คนที่สแกน)
 // utm ให้ GA4 แยกได้ว่าคนมาจาก QR หน้าห้อง
 const joinUrlWithPin = (pin: string) =>
-  `${window.location.origin}${window.location.pathname}?utm_source=live&utm_medium=qr${LIVE_GAME.joinPath}?pin=${pin}`
+  `${window.location.origin}${LIVE_GAME.joinPath}?utm_source=live&utm_medium=qr&pin=${pin}`
 
 export default function LiveHostPage() {
   const { user, signIn } = useAuth()

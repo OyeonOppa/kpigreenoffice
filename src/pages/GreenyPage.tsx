@@ -3,7 +3,7 @@ import { Box } from 'lucide-react'
 import ContentShell, { CtaLink, Section } from '../components/seo/ContentShell'
 import { pageByPath } from '../seo/pages'
 
-/* หน้าแนะนำน้อง Greeny — เรื่องราวของน้องให้ตรงกับบทพูดในเกม (public/games/greeny/) แก้ที่ไหนต้องแก้อีกที่ด้วย */
+/* หน้าแนะนำน้อง Greeny — เรื่องราวของน้องให้ตรงกับบทพูดในเกม (public/games/greeny-island/) แก้ที่ไหนต้องแก้อีกที่ด้วย */
 const TRAITS = [
   ['นิสัย', 'ร่าเริง ขี้สงสัย ชอบชวนเพื่อนมาช่วยกัน ไม่ดุคนที่ยังทำไม่ถูก แต่จะบอกวิธีให้'],
   ['คำพูดติดปาก', '“คนละนิด เกาะก็เขียว”'],
@@ -81,7 +81,7 @@ export default function GreenyPage() {
 
       <Section title="เล่นกับน้อง Greeny">
         <p>พาน้องไปกู้เกาะเขียว 5 บท แยกขยะ ปิดไฟ จัดการอาหารเหลือ เลือกวิธีเดินทาง และปลูกป่าชายหาด</p>
-        <CtaLink href="/games/greeny/">เล่นเกม Greeny กู้เกาะ</CtaLink>
+        <CtaLink href="/games/greeny-island/">เล่นเกม Greeny กู้เกาะ</CtaLink>
       </Section>
     </ContentShell>
   )

@@ -1,6 +1,6 @@
-# เกมที่ /games/greeny/
+# เกมที่ /games/greeny-island/
 
-`public/games/greeny/` เป็นเกมแบบไฟล์เดี่ยว (HTML + JavaScript) ไม่ต้อง build แก้ในไฟล์ได้เลย
+`public/games/greeny-island/` เป็นเกมแบบไฟล์เดี่ยว (HTML + JavaScript) ไม่ต้อง build แก้ในไฟล์ได้เลย
 
 - `index.html` โค้ดเกมและหน้าจอทั้งหมด · โหลด three.js จาก jsdelivr และฟอนต์จาก Google Fonts
 - `greeny-model.js` โมเดล 3D ของ Greeny (GLB แบบ base64)

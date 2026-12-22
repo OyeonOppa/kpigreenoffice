@@ -93,7 +93,7 @@ export function AboutPage() {
 
       <div className="flex flex-wrap gap-3 pt-6">
         <CtaLink href="/results/">ดูผลการดำเนินงาน</CtaLink>
-        <CtaLink href="/play/">เล่นเกมแยกขยะ</CtaLink>
+        <CtaLink href="/games/sort-and-decompose/">เล่นเกมแยกขยะ</CtaLink>
       </div>
     </ContentShell>
   )
