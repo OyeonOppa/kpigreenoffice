@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { Box } from 'lucide-react'
 import ContentShell, { CtaLink, Section } from '../components/seo/ContentShell'
 import { pageByPath } from '../seo/pages'
