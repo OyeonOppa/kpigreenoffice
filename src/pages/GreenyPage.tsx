@@ -3,12 +3,31 @@ import { Box } from 'lucide-react'
 import ContentShell, { CtaLink, Section } from '../components/seo/ContentShell'
 import { pageByPath } from '../seo/pages'
 
-/* หน้าแนะนำน้อง Greeny — ฉบับโครง ช่อง <Pending> คือข้อความที่รอข้อมูลจริงจากโครงการ ห้ามเดาหรือแต่งเติม */
-function Pending({ children }: { children: ReactNode }) {
+/* หน้าแนะนำน้อง Greeny — เรื่องราวของน้องให้ตรงกับบทพูดในเกม (public/games/greeny/) แก้ที่ไหนต้องแก้อีกที่ด้วย */
+const TRAITS = [
+  ['นิสัย', 'ร่าเริง ขี้สงสัย ชอบชวนเพื่อนมาช่วยกัน ไม่ดุคนที่ยังทำไม่ถูก แต่จะบอกวิธีให้'],
+  ['คำพูดติดปาก', '“คนละนิด เกาะก็เขียว”'],
+  ['สิ่งที่ชอบ', 'แดดตอนเช้า ป่าริมหาด ตลาดที่พื้นสะอาด และการขี่จักรยานไปกับเพื่อน'],
+  ['สิ่งที่ไม่ชอบ', 'ไฟที่เปิดทิ้งไว้ อาหารเหลือทิ้ง และขยะที่ลงผิดถัง'],
+]
+
+const LOOKS = [
+  ['ต้นอ่อนบนหัว', 'การเริ่มต้นจากสิ่งเล็กๆ ดูแลทุกวันก็โตได้ เหมือนนิสัยรักษ์โลก'],
+  ['ลูกโลกบนอก', 'บอกสุขภาพของเกาะเขียว ถ้าใสและเขียว แปลว่าเกาะสบายดี'],
+  ['ใบไม้สองข้าง', 'คอยฟังเสียงธรรมชาติ ว่าตรงไหนกำลังต้องการความช่วยเหลือ'],
+  ['สีขาวกับสีเขียว', 'สีขาวคืออากาศสะอาด สีเขียวคือธรรมชาติที่กลับมา'],
+]
+
+function Cards({ items }: { items: string[][] }) {
   return (
-    <p className="rounded-3xl border-2 border-dashed border-accent/40 bg-surface p-5 text-ink/65">
-      <b className="text-ink">รอข้อมูลจากโครงการ:</b> {children}
-    </p>
+    <dl className="grid gap-4 sm:grid-cols-2">
+      {items.map(([title, text]) => (
+        <div key={title} className="rounded-3xl bg-surface border border-line p-5 sm:p-6">
+          <dt className="font-semibold text-ink">{title}</dt>
+          <dd className="mt-1 text-ink/80">{text}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
@@ -23,20 +42,22 @@ export default function GreenyPage() {
           <p className="text-lg text-ink/90 leading-relaxed">
             <b>Greeny</b> คือคาแรคเตอร์สีขาวเขียว มีต้นอ่อนอยู่บนหัวและลูกโลกอยู่บนอก เป็นตัวเอกของเกม Greeny กู้เกาะ
           </p>
-          <Pending>คำแนะนำตัวของน้อง 2–3 ประโยค</Pending>
+          <p className="text-ink/80 leading-relaxed">“สวัสดี! เราชื่อ Greeny เป็นต้นอ่อนตัวเล็กที่คอยดูแลเกาะเขียว บ้านของเรา เราตัวเล็กนิดเดียว ทำคนเดียวไม่ไหว ช่วยเราหน่อยได้ไหม”</p>
         </div>
       </div>
 
-      <Section title="ที่มาของน้อง Greeny">
-        <Pending>เกิดจากโครงการอะไร เมื่อไหร่ ใครเป็นผู้ออกแบบ และชื่อ Greeny หมายถึงอะไร</Pending>
+      <Section title="เรื่องราวของน้อง Greeny">
+        <p>Greeny โตมาจากป่าริมหาดบนเกาะเขียว และคอยดูแลเกาะนี้มาตลอด ลูกโลกเล็กๆ บนอกของน้องจะใสเมื่อเกาะสบายดี</p>
+        <p>วันหนึ่งควันคาร์บอนลอยมาปกคลุมเกาะ ควันมาจากขยะที่ทิ้งไม่ถูกที่ ไฟที่เปิดทิ้งไว้ อาหารที่เหลือทิ้ง และรถที่วิ่งเต็มถนน ต้นไม้เริ่มเหี่ยว น้องจึงออกมาชวนทุกคนช่วยกันกู้เกาะทีละที่</p>
       </Section>
 
       <Section title="ความหมายในการออกแบบ">
-        <Pending>ความหมายของต้นอ่อนบนหัว ลูกโลกบนอก และสีประจำตัว</Pending>
+        <p>ชื่อ Greeny มาจากคำว่า green (สีเขียว) เรียกง่ายแบบชื่อเล่นของเพื่อนคนหนึ่ง</p>
+        <Cards items={LOOKS} />
       </Section>
 
       <Section title="นิสัยและสิ่งที่ชอบ">
-        <Pending>นิสัย คำพูดติดปาก และสิ่งที่น้องชอบ (ถ้าไม่ได้กำหนดไว้ จะตัดหัวข้อนี้ออก)</Pending>
+        <Cards items={TRAITS} />
       </Section>
 
       <Section title="ดูน้องแบบ 3 มิติ">
@@ -50,7 +71,12 @@ export default function GreenyPage() {
       </Section>
 
       <Section title="น้อง Greeny กับ Low Carbon KPI">
-        <Pending>บทบาทของน้องในโครงการ เช่น ใช้ในสื่อ กิจกรรม หรือการรณรงค์เรื่องใด</Pending>
+        <p>
+          Greeny เป็นคาแรคเตอร์ของโครงการ Low Carbon KPI สถาบันพระปกเกล้า ชวนให้เรื่องลดคาร์บอนเป็นเรื่องที่เริ่มได้จากตัวเอง เช่น ลดพลาสติกแบบใช้ครั้งเดียว แยกขยะ ลดการใช้กระดาษ และปิดไฟเมื่อไม่ใช้{' '}
+          <a href="/about/" className="text-accent-deep underline underline-offset-2">
+            อ่านเกี่ยวกับโครงการ
+          </a>
+        </p>
       </Section>
 
       <Section title="เล่นกับน้อง Greeny">

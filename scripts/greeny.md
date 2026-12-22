@@ -11,5 +11,5 @@
 
 ## หน้าแนะนำน้อง Greeny ที่ /greeny/
 
-- `src/pages/GreenyPage.tsx` — ช่อง `<Pending>` ต้องเติมข้อมูลจริงให้ครบก่อน merge เข้า main
+- `src/pages/GreenyPage.tsx` — เรื่องราว ความหมาย และนิสัยของน้องเป็นฉบับร่าง ให้โครงการอนุมัติก่อน merge เข้า main
 - `public/greeny-3d/` ตัวดูโมเดล 3D (ฝังในหน้าด้วย iframe) ใช้โมเดลร่วมกับเกม
