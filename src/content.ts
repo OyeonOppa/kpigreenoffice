@@ -225,7 +225,7 @@ export const GAMES_PROMO = {
       title: 'Greeny กู้เกาะ',
       description:
         'เกม 3D พา Greeny ไล่ควันคาร์บอนออกจากเกาะ แยกขยะ ปิดไฟ จัดการอาหารเหลือ เลือกวิธีเดินทาง และปลูกป่าชายหาด',
-      href: '/greeny/',
+      href: '/games/greeny/',
       cta: 'เล่นเลย',
       tags: ['เกม 3D', 'โหมดเรื่องราว 5 บท', 'อาร์เคด'],
     },

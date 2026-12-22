@@ -32,6 +32,7 @@ const KnowledgeHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ de
 const GamesHubPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.GamesHubPage })))
 const AboutPage = lazy(() => import('./pages/OrgPages').then((m) => ({ default: m.AboutPage })))
 const ResultsPage = lazy(() => import('./pages/OrgPages').then((m) => ({ default: m.ResultsPage })))
+const GreenyPage = lazy(() => import('./pages/GreenyPage'))
 const NotFoundPage = lazy(() => import('./pages/HubPages').then((m) => ({ default: m.NotFoundPage })))
 
 // หน้าที่ต้องค้นหาเจอใช้ URL จริง เพราะ Google ไม่นับส่วนหลัง # เป็นคนละหน้า (ทะเบียนอยู่ที่ seo/pages.ts)
@@ -49,6 +50,7 @@ const PATH_ROUTES: Record<string, LazyExoticComponent<ComponentType>> = {
   '/carbon-calculator/': CarbonCalculatorPage,
   '/about/': AboutPage,
   '/results/': ResultsPage,
+  '/greeny/': GreenyPage,
   '/games/': GamesHubPage,
   '/games/decompose/': DecomposePage,
   '/games/pass-trash/': PassTrashPage,

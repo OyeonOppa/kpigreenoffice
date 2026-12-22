@@ -686,7 +686,7 @@ const ALL_PAGES: SeoPage[] = [
     },
   },
   {
-    path: '/greeny/',
+    path: '/games/greeny/',
     kind: 'game',
     standalone: true,
     name: 'Greeny กู้เกาะ',
@@ -695,7 +695,7 @@ const ALL_PAGES: SeoPage[] = [
     description:
       'เกม 3D พา Greeny กู้เกาะเขียว 5 บท แยกขยะ ปิดไฟ จัดการอาหารเหลือ เลือกวิธีเดินทาง และปลูกป่าชายหาด มีโหมดเรื่องราวและอาร์เคด ไม่ต้องสมัครสมาชิก',
     updated: '2026-12-22',
-    related: ['/play/', '/knowledge/waste-sorting/', '/games/'],
+    related: ['/greeny/', '/play/', '/knowledge/waste-sorting/', '/games/'],
     guide: {
       summary:
         'เกมผจญภัยที่ผู้เล่นช่วย Greeny ไล่ควันคาร์บอนออกจากเกาะเขียวทีละที่ ตั้งแต่ตลาดเช้า บ้าน ครัว เมือง ไปจนถึงป่าและชายฝั่ง',
@@ -717,6 +717,17 @@ const ALL_PAGES: SeoPage[] = [
         'เลือกวิธีเดินทางให้เหมาะกับแต่ละทริป และรู้ว่าต้นไม้ริมชายหาดช่วยลดแรงคลื่นลม',
       ],
     },
+  },
+  {
+    path: '/greeny/',
+    kind: 'org',
+    schemaType: 'WebPage',
+    name: 'น้อง Greeny',
+    image: '/images/mascot-greeny.webp',
+    title: 'น้อง Greeny คาแรคเตอร์ลดคาร์บอน | Low Carbon KPI สถาบันพระปกเกล้า',
+    description: 'รู้จักน้อง Greeny คาแรคเตอร์ต้นอ่อนสีขาวเขียว ดูโมเดล 3 มิติ และเล่นเกม Greeny กู้เกาะ',
+    updated: '2026-12-22',
+    related: ['/games/greeny/', '/games/', '/about/'],
   },
   {
     path: '/games/decompose/',
