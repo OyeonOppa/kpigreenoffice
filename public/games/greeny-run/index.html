@@ -24,7 +24,7 @@ html,body{margin:0;height:100%;background:#0f3d34;overflow:hidden;font-family:'K
 <canvas id="c" aria-label="Greeny Run"></canvas>
 <a id="home" href="/games/">← เกมทั้งหมด</a>
 <script>
-const SP={"run0": "img/greeny-run0.webp", "run1": "img/greeny-run1.webp", "run2": "img/greeny-run2.webp", "run3": "img/greeny-run3.webp", "run4": "img/greeny-run4.webp", "run5": "img/greeny-run5.webp", "run6": "img/greeny-run6.webp", "run7": "img/greeny-run7.webp", "jump": "img/greeny-jump.webp", "hit": "img/greeny-hit.webp", "slide": "img/greeny-slide.webp"}, IT=[["เปลือกกล้วย", 0, "/images/item-banana-peel.webp"], ["เศษอาหาร", 0, "/images/item-food-scraps.webp"], ["ใบไม้แห้ง", 0, "/images/item-dry-leaves.webp"], ["ขวดพลาสติก", 1, "/images/item-plastic-bottle.webp"], ["กระป๋องอะลูมิเนียม", 1, "/images/item-aluminum-can.webp"], ["ขวดแก้ว", 1, "/images/item-glass-bottle.webp"], ["ซองขนม", 2, "/images/item-snack-wrapper.webp"], ["ทิชชูใช้แล้ว", 2, "/images/item-used-tissue.webp"], ["กล่องโฟม", 2, "/images/item-foam-box.webp"], ["ถ่านไฟฉาย", 3, "/images/item-battery.webp"], ["กระป๋องสเปรย์", 3, "/images/item-spray-can.webp"], ["มือถือเก่า", 3, "/images/item-old-phone.webp"]], ART={"bag": "img/bag.webp", "bike": "img/bike.webp", "boat": "img/boat.webp", "bus": "img/bus.webp", "bush": "img/bush.webp", "cloud": "img/cloud.webp", "coin": "img/coin.webp", "home1": "img/home1.webp", "home2": "img/home2.webp", "hut": "img/hut.webp", "mang": "img/mang.webp", "mang2": "img/mang2.webp", "shop": "img/shop.webp", "smoke": "img/smoke.webp", "stall1": "img/stall1.webp", "stall2": "img/stall2.webp", "tall": "img/tall.webp", "tiffin": "img/tiffin.webp", "tower1": "img/tower1.webp", "tower2": "img/tower2.webp", "trash": "img/trash.webp", "tree": "img/tree.webp", "tree2": "img/tree2.webp", "water": "img/water.webp"};
+const SP={"run0": "img/greeny-run0.webp", "run1": "img/greeny-run1.webp", "run2": "img/greeny-run2.webp", "run3": "img/greeny-run3.webp", "run4": "img/greeny-run4.webp", "run5": "img/greeny-run5.webp", "run6": "img/greeny-run6.webp", "run7": "img/greeny-run7.webp", "jump": "img/greeny-jump.webp", "hit": "img/greeny-hit.webp", "slide": "img/greeny-slide.webp"}, IT=[["เปลือกกล้วย", 0, "/images/item-banana-peel.webp"], ["เศษอาหาร", 0, "/images/item-food-scraps.webp"], ["ใบไม้แห้ง", 0, "/images/item-dry-leaves.webp"], ["ขวดพลาสติก", 1, "/images/item-plastic-bottle.webp"], ["กระป๋องอะลูมิเนียม", 1, "/images/item-aluminum-can.webp"], ["ขวดแก้ว", 1, "/images/item-glass-bottle.webp"], ["ซองขนม", 2, "/images/item-snack-wrapper.webp"], ["ทิชชูใช้แล้ว", 2, "/images/item-used-tissue.webp"], ["กล่องโฟม", 2, "/images/item-foam-box.webp"], ["ถ่านไฟฉาย", 3, "/images/item-battery.webp"], ["กระป๋องสเปรย์", 3, "/images/item-spray-can.webp"], ["มือถือเก่า", 3, "/images/item-old-phone.webp"]], ART={"bag": "img/bag.webp", "bike": "img/bike.webp", "boat": "img/boat.webp", "boss": "img/boss.webp", "bus": "img/bus.webp", "bush": "img/bush.webp", "cloud": "img/cloud.webp", "coin": "img/coin.webp", "home1": "img/home1.webp", "home2": "img/home2.webp", "hut": "img/hut.webp", "leaf": "img/leaf.webp", "mang": "img/mang.webp", "mang2": "img/mang2.webp", "shop": "img/shop.webp", "smoke": "img/smoke.webp", "stall1": "img/stall1.webp", "stall2": "img/stall2.webp", "tall": "img/tall.webp", "tiffin": "img/tiffin.webp", "tower1": "img/tower1.webp", "tower2": "img/tower2.webp", "trash": "img/trash.webp", "tree": "img/tree.webp", "tree2": "img/tree2.webp", "water": "img/water.webp"};
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const img=s=>{const i=new Image();i.src=s;return i};
 const S={};for(const k in SP)S[k]=img(SP[k]);
@@ -45,16 +45,33 @@ addEventListener('resize',fit);fit();
 let best=0;try{best=+localStorage.getItem('greenyrun-best')||0}catch(e){}
 let st='title',G,mute=false,ac;
 function beep(f,d=.09,t='sine',v=.12){if(mute)return;try{ac=ac||new (window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),q=ac.createGain();o.type=t;o.frequency.value=f;q.gain.setValueAtTime(v,ac.currentTime);q.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(q).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function reset(){G={y:GY,vy:0,jumps:0,slide:false,dist:0,score:0,energy:100,inv:0,boost:0,t:0,obs:[],leaf:[],pick:[],next:W+100,quizAt:18,quiz:null,msg:'',msgT:0,right:0,wrong:0,deck:[],anim:0,leaves:0};st='play';window.gtag?.('event','game_start',{game:'greeny-run'})}
+function reset(){G={y:GY,vy:0,jumps:0,slide:false,dist:0,score:0,energy:100,inv:0,boost:0,t:0,obs:[],leaf:[],pick:[],next:W+100,quizAt:18,quiz:null,msg:'',msgT:0,right:0,wrong:0,deck:[],anim:0,leaves:0,done:0,boss:null,bossAt:500,bar:null,mis:null,safeFrom:0};st='play';newMission();tell('Greeny: ควันยักษ์กำลังลอยไปเกาะเขียว ตามไปหยุดมันกัน!','',4.5);window.gtag?.('event','game_start',{game:'greeny-run'})}
 function say(m,t=1.8){G.msg=m;G.msgT=t}
 /* ---------- ด่าน ---------- */
 const ZONES=[['ตลาดเช้า','#ffd9a0','#fff3da','#e59a62','#c9b08a'],['ชุมชนริมคลอง','#8fd6f2','#e3f8ff','#5fae8f','#8fc47a'],['ในเมือง','#a9c4f5','#eaf1ff','#7d8db5','#9aa4ad'],['ป่าชายเลน','#9fe3cf','#effff6','#2f8f66','#c7b27e']];
 const zone=()=>ZONES[Math.floor(G?G.dist/350:0)%4];
+/* ---------- ภารกิจ (ทำครบแล้วได้ข้อใหม่ เกมวิ่งต่อ) ---------- */
+const MIS=[['coin','เก็บเหรียญ',30,'เหรียญ'],['smoke','สไลด์ลอดควัน',3,'ครั้ง'],['pile','กระโดดข้ามกองขยะ',5,'ครั้ง'],['sort','แยกขยะให้ถูก',2,'ครั้ง'],['eco','เก็บถุงผ้าหรือปิ่นโต',1,'ชิ้น'],['safe','วิ่งไม่ชนอะไร',150,'ม.']];
+function newMission(){let i;do i=Math.floor(Math.random()*MIS.length);while(G.mis&&i===G.mis.i);G.mis={i,v:0}}
+function mission(k,v=1){const m=G.mis,d=MIS[m.i];if(d[0]!==k)return;m.v+=v;if(m.v>=d[2]){G.score+=400;G.energy=Math.min(100,G.energy+10);G.done++;say(`ภารกิจสำเร็จ: ${d[1]} +400`,2.2);beep(880,.1);setTimeout(()=>beep(1320,.2),100);newMission()}}
+/* ---------- เรื่องเล่าและเกร็ดความรู้ (แถบล่าง ไม่หยุดเกม) ---------- */
+const STORY=['ตลาดเช้าสะอาด ควันก็น้อยลง ตามต่อไปเลย','ริมคลองนี้มีบ้านเพื่อนๆ อยู่ อย่าให้ควันลอยเข้าบ้าน','เข้าเมืองแล้ว ปั่นจักรยานหรือนั่งรถโดยสาร ควันจะน้อยลง','ถึงป่าชายเลนแล้ว ป่านี้ช่วยเก็บคาร์บอนให้เกาะของเรา'];
+/* ตัวเลขชุดเดียวกับคลังความรู้ของเว็บ lowcarbon.kpi.ac.th */
+const FACTS=[['ขวดน้ำพลาสติกในทะเล ใช้เวลาย่อยสลายราว 450 ปี','EPA · NPS · NOAA'],['กระป๋องอะลูมิเนียมในทะเล อยู่ได้ราว 80–200 ปี','EPA · NOAA · NPS · Mote'],['ถุงพลาสติกหูหิ้ว ใช้เวลาย่อยสลายราว 10–20 ปี','NPS · NOAA'],['เอ็นตกปลาที่หลุดลงทะเล อยู่ได้ราว 600 ปี','EPA · NPS · NOAA'],['เปลือกกล้วยย่อยสลายในราว 2–5 สัปดาห์ ทิ้งถังเขียว','NPS'],['เนื้อวัว 1 กก. ปล่อยก๊าซเรือนกระจกมากกว่าเต้าหู้ราว 31 เท่า','Poore & Nemecek 2018'],['ใช้ไฟฟ้า 1 หน่วย ปล่อยก๊าซเรือนกระจกราว 0.5 กก.CO₂e','TGO'],['ต้นไม้ยืนต้น 1 ต้น ดูดซับ CO₂ ได้ราว 9.5 กก. ต่อปี','TGO']];
+let factDeck=[];
+const fact=()=>{if(!factDeck.length)factDeck=FACTS.slice().sort(()=>Math.random()-.5);return factDeck.pop()};
+function tell(a,b,t=4){G.bar={a,b,t,T:t}}
+/* ---------- บอสควันยักษ์: มาเป็นช่วง หลบให้พ้นแล้ววิ่งต่อ ---------- */
+function startBoss(){G.boss={t:13,T:13,next:1.3,n:0,x:W+220};tell('Greeny: ควันยักษ์มาแล้ว! หลบให้ดี','',3);beep(150,.5,'sawtooth')}
+function bossStep(dt){const b=G.boss;b.t-=dt;b.next-=dt;b.x+=((b.t>0?W-70:W+260)-b.x)*Math.min(1,dt*2.5);
+ if(b.t>1.6&&b.next<=0){const x=W+40;if(b.n++%2){G.obs.push({x,k:'trash',w:66,h:58,v:60})}else G.obs.push({x,k:'smoke',w:120,h:300});row(x+speed(G.dist)*.55,3,GY-56);b.next=Math.max(1.15,1.55-G.dist/5000)}
+ if(b.t<=-.8){G.boss=null;G.score+=800;G.energy=Math.min(100,G.energy+15);G.bossAt=G.dist+700;G.next=W+120;tell('ควันยักษ์ถอยไปแล้ว +800','Greeny: เก่งมาก ตามมันกลับไปที่เกาะกัน',3.5);beep(990,.25,'triangle')}}
+
 /* ---------- สร้างฉาก ---------- */
 function row(x,n,y,step=46){for(let i=0;i<n;i++)G.leaf.push({x:x+i*step,y})}
 /* เหรียญโค้งตามทางกระโดด กึ่งกลางอยู่เหนือสิ่งกีดขวาง */
 function arc(cx,n,peak,sec){const w=speed(G.dist)*sec;for(let i=0;i<n;i++){const t=i/(n-1);G.leaf.push({x:cx-w/2+w*t,y:GY-56-peak*4*t*(1-t)})}}
-function spawn(x){const r=Math.random(),lv=Math.min(1,G.dist/900),sp=speed(G.dist),d=G.dist;
+function spawn(x){if(G.quiz){row(x,5,GY-56);G.next=x+300;return}const r=Math.random(),lv=Math.min(1,G.dist/900),sp=speed(G.dist),d=G.dist;
  /* 600 ม. ขึ้นไป: กระโดดแล้วต้องดิ่งลงสไลด์ต่อ */
  if(d>600&&Math.random()<Math.min(.34,(d-600)/3000)){G.obs.push({x,k:'trash',w:66,h:58});arc(x+33,5,130,AIR);const x2=x+sp*.72;G.obs.push({x:x2,k:'smoke',w:120,h:300});row(x2+10,3,GY-30);G.next=x2+120+sp*(1-.3*lv);return}
  /* 1,000 ม. ขึ้นไป: ถุงขยะกลิ้งเข้าหา */
@@ -67,46 +84,49 @@ function spawn(x){const r=Math.random(),lv=Math.min(1,G.dist/900),sp=speed(G.dis
  G.next=x+sp*(1.3-.35*lv)+Math.random()*130}
 /* ---------- ควบคุม ---------- */
 function hop(){G.vy=G.jumps?-V2:-V1;G.jumps++;G.buf=0;beep(G.jumps>1?720:520,.1,'triangle')}
-function jump(){if(st==='title'||st==='over'){reset();return}if(st!=='play'||G.quiz)return;if(G.jumps<2)hop();else G.buf=BUF}
-function slide(on){if(st!=='play'||G.quiz)return;G.slide=on;if(on&&G.y<GY){G.vy=Math.max(G.vy,DIVE);G.buf=0}}
+function jump(){if(st==='title'||st==='over'){reset();return}if(st!=='play')return;if(G.jumps<2)hop();else G.buf=BUF}
+function slide(on){if(st!=='play')return;G.slide=on;if(on&&G.y<GY){G.vy=Math.max(G.vy,DIVE);G.buf=0}}
 addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();if(e.repeat)return;
  if(e.code==='Space'||e.code==='ArrowUp')jump();else if(e.code==='ArrowDown')slide(true);else if(/^(Digit|Numpad)[1-4]$/.test(e.code))answer(+e.code.slice(-1)-1);else if(e.code==='KeyP'&&(st==='play'||st==='pause'))st=st==='play'?'pause':'play'});
 addEventListener('keyup',e=>{if(e.code==='ArrowDown')slide(false)});
 const slidePtr=new Set();
 function at(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]}
 const inR=(x,y,r)=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3];
-const qRect=i=>[W/2-330+i*168,330,156,100];
+const qRect=i=>[W/2-158+i*105,88,98,82];
 addEventListener('pointerdown',e=>{e.preventDefault();const[x,y]=at(e);
  if(inR(x,y,[W-52,56,40,40])){mute=!mute;return}
  if((st==='play'||st==='pause')&&inR(x,y,[W-100,56,40,40])){st=st==='play'?'pause':'play';return}
  if(st==='pause'){st='play';return}
- if(st==='play'&&G.quiz){for(let i=0;i<4;i++)if(inR(x,y,qRect(i)))answer(i);return}
+ if(st==='play'&&G.quiz)for(let i=0;i<4;i++)if(inR(x,y,qRect(i))){answer(i);return}
  if(st==='play'&&x<W/2){slidePtr.add(e.pointerId);slide(true)}else jump()},{passive:false});
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(slidePtr.delete(e.pointerId)&&!slidePtr.size)slide(false)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='play')st='pause'});
 /* ---------- คำถามแยกขยะ ---------- */
-function openQuiz(){if(!G.deck.length)G.deck=WASTE.slice().sort(()=>Math.random()-.5);const T=Math.max(4,6-G.dist/1000);G.quiz={w:G.deck.pop(),t:T,T,done:null,wait:0};G.slide=false;slidePtr.clear();beep(660,.15)}
-function answer(i){const q=G&&G.quiz;if(st!=='play'||!q||q.done!==null)return;q.done=i;q.wait=1.5;
- if(i===q.w.b){G.right++;G.score+=300;G.energy=Math.min(100,G.energy+18);beep(880,.12);setTimeout(()=>beep(1175,.18),110)}
+function openQuiz(){if(!G.deck.length)G.deck=WASTE.slice().sort(()=>Math.random()-.5);const T=Math.max(4,6-G.dist/1000);G.quiz={w:G.deck.pop(),t:T,T,done:null,wait:0};beep(660,.15)}
+function answer(i){const q=G&&G.quiz;if(st!=='play'||!q||q.done!==null)return;q.done=i;q.wait=1.3;
+ if(i===q.w.b){G.right++;mission('sort');G.score+=300;G.energy=Math.min(100,G.energy+18);beep(880,.12);setTimeout(()=>beep(1175,.18),110)}
  else{G.wrong++;G.energy-=10;beep(180,.25,'sawtooth')}}
 /* ---------- อัปเดต ---------- */
 function update(dt){G.anim+=dt;G.msgT-=dt;
- const q=G.quiz;if(q){if(q.done===null){q.t-=dt;if(q.t<=0)answer(-1)}else{q.wait-=dt;if(q.wait<=0){if(q.done===q.w.b){G.boost=4;say('แยกถูก! ได้ปั่นจักรยาน')}G.quiz=null;G.inv=Math.max(G.inv,1.2);if(G.energy<=0)over()}}return}
- G.t+=dt;const zi=Math.floor(G.dist/350);if(zi>(G.zi||0)){G.zi=zi;say(`${ZONES[zi%4][0]} · ${zi===2?'ระวังกองขยะต่อด้วยควัน':zi===3?'ระวังถุงขยะกลิ้ง':zi>=5?'ควันหนาขึ้น พลังหมดเร็ว':'เร็วขึ้นอีกนิด'}`,2.4);beep(990,.2,'triangle')}const sp=speed(G.dist)*(G.boost>0?1.55:1),dx=sp*dt;
+ const q=G.quiz;if(q){if(q.done===null){q.t-=dt;if(q.t<=0)answer(-1)}else{q.wait-=dt;if(q.wait<=0){if(q.done===q.w.b){G.boost=4;say('แยกถูก! ได้ปั่นจักรยาน')}G.quiz=null;G.next=Math.max(G.next,W+120)}}}
+ G.t+=dt;const zi=Math.floor(G.dist/350);if(zi>(G.zi||0)){G.zi=zi;say(`${ZONES[zi%4][0]} · ${zi===2?'ระวังกองขยะต่อด้วยควัน':zi===3?'ระวังถุงขยะกลิ้ง':zi>=5?'ควันหนาขึ้น พลังหมดเร็ว':'เร็วขึ้นอีกนิด'}`,2.4);beep(990,.2,'triangle');if(!G.boss){const f=fact();tell('Greeny: '+STORY[(zi-1)%4],'รู้ไหม? '+f[0]+'  (ที่มา: '+f[1]+')',7)}}const sp=speed(G.dist)*(G.quiz?.55:G.boost>0?1.55:1),dx=sp*dt;
  G.dist+=dx/48;G.score+=dx/24;G.boost-=dt;G.inv-=dt;G.energy-=drain(G.dist)*dt;
  G.buf-=dt;G.vy+=(G.vy<0?GUP:GDOWN)*dt;G.y+=G.vy*dt;if(G.y>=GY){G.y=GY;G.vy=0;G.jumps=0;if(G.buf>0)hop()}
- G.next-=dx;if(G.next<W+80&&G.t<G.quizAt-1.6)spawn(Math.max(G.next,W+80));
- if(G.t>=G.quizAt&&!G.obs.some(o=>o.x>PX-80&&o.x<W)&&G.y===GY){G.quizAt=G.t+20;G.next=W+200;openQuiz();return}
+ G.next-=dx;if(G.boss)bossStep(dt);else if(G.next<W+80&&(G.quiz||G.t<G.quizAt-1.6))spawn(Math.max(G.next,W+80));
+ if(!G.boss&&!G.quiz&&G.dist>=G.bossAt&&!G.obs.some(o=>o.x>PX-80))startBoss();
+ if(G.bar&&(G.bar.t-=dt)<=0)G.bar=null;
+ if(!G.quiz&&!G.boss&&G.t>=G.quizAt&&!G.obs.some(o=>o.x>PX-80)){G.quizAt=G.t+20;G.next=W+80;openQuiz()}
  const sliding=G.slide&&G.y===GY,top=G.y-(sliding?56:112),L=PX-22,R=PX+22;
- for(const o of G.obs){o.x-=dx+(o.v||0)*dt;const l=o.x,r=o.x+o.w;const oy0=o.k==='smoke'?GY-300:GY-o.h,oy1=o.k==='smoke'?GY-68:GY;
-  if(!o.hit&&R>l+8&&L<r-8&&G.y>oy0+10&&top<oy1){o.hit=1;if(G.boost>0){o.gone=1;beep(300,.08,'square')}else if(G.inv<=0){G.energy-=hurt(G.dist);G.inv=1.3;say(o.k==='smoke'?'ควันต้องสไลด์ลอด':o.k==='tall'?'กองสูง กระโดด 2 ครั้ง':'กระโดดข้ามกองขยะ',1.4);beep(140,.25,'sawtooth')}}}
+ for(const o of G.obs){o.x-=dx+(o.v||0)*dt;if(!o.hit&&!o.passed&&o.x+o.w<L){o.passed=1;mission(o.k==='smoke'?'smoke':'pile')}const l=o.x,r=o.x+o.w;const oy0=o.k==='smoke'?GY-300:GY-o.h,oy1=o.k==='smoke'?GY-68:GY;
+  if(!o.hit&&R>l+8&&L<r-8&&G.y>oy0+10&&top<oy1){o.hit=1;if(G.boost>0){o.gone=1;beep(300,.08,'square')}else if(G.inv<=0){G.energy-=hurt(G.dist);G.inv=1.3;if(MIS[G.mis.i][0]==='safe')G.mis.v=0;say(o.k==='smoke'?'ควันต้องสไลด์ลอด':o.k==='tall'?'กองสูง กระโดด 2 ครั้ง':'กระโดดข้ามกองขยะ',1.4);beep(140,.25,'sawtooth')}}}
  const cy=(G.y+top)/2,hh=(G.y-top)/2;
  for(const a of G.leaf){a.x-=dx;if(G.boost>0&&a.x<PX+150){a.x+=(PX-a.x)*.2;a.y+=(cy-a.y)*.2}
-  if(!a.got&&Math.abs(a.x-PX)<38&&Math.abs(a.y-cy)<hh+16){a.got=1;G.leaves++;G.score+=10;G.energy=Math.min(100,G.energy+.35);beep(900+G.leaves%8*40,.05,'sine',.07)}}
- for(const p of G.pick){p.x-=dx;if(!p.got&&Math.abs(p.x-PX)<46&&Math.abs(p.y-cy)<hh+30){p.got=1;beep(1040,.2,'triangle');if(p.k==='bike'){G.boost=5;say('ปั่นจักรยาน ไม่ปล่อยควัน!')}else{G.energy=Math.min(100,G.energy+(p.k==='water'?25:12));G.score+=p.k==='water'?0:150;say(p.k==='water'?'เติมน้ำใส่กระบอกเดิม +พลัง':p.k==='bag'?'ใช้ถุงผ้า ลดถุงพลาสติก +150':'ใช้ปิ่นโต ลดกล่องโฟม +150')}}}
+  if(!a.got&&Math.abs(a.x-PX)<38&&Math.abs(a.y-cy)<hh+16){a.got=1;G.leaves++;mission('coin');G.score+=10;G.energy=Math.min(100,G.energy+.35);beep(900+G.leaves%8*40,.05,'sine',.07)}}
+ for(const p of G.pick){p.x-=dx;if(!p.got&&Math.abs(p.x-PX)<46&&Math.abs(p.y-cy)<hh+30){p.got=1;beep(1040,.2,'triangle');if(p.k==='bag'||p.k==='tiffin')mission('eco');if(p.k==='bike'){G.boost=5;say('ปั่นจักรยาน ไม่ปล่อยควัน!')}else{G.energy=Math.min(100,G.energy+(p.k==='water'?25:12));G.score+=p.k==='water'?0:150;say(p.k==='water'?'เติมน้ำใส่กระบอกเดิม +พลัง':p.k==='bag'?'ใช้ถุงผ้า ลดถุงพลาสติก +150':'ใช้ปิ่นโต ลดกล่องโฟม +150')}}}
  G.obs=G.obs.filter(o=>o.x>-200&&!o.gone);G.leaf=G.leaf.filter(a=>a.x>-30&&!a.got);G.pick=G.pick.filter(p=>p.x>-40&&!p.got);
+ mission('safe',dx/48);
  if(G.energy<=0)over()}
-function over(){G.energy=0;G.quiz=null;st='over';G.newBest=G.score>best;if(G.newBest){best=Math.floor(G.score);try{localStorage.setItem('greenyrun-best',best)}catch(e){}}window.gtag?.('event','game_complete',{game:'greeny-run',score:Math.floor(G.score),correct:G.right,wrong:G.wrong});beep(220,.5,'triangle')}
+function over(){G.tip=fact();G.bar=null;G.boss=null;G.energy=0;G.quiz=null;st='over';G.newBest=G.score>best;if(G.newBest){best=Math.floor(G.score);try{localStorage.setItem('greenyrun-best',best)}catch(e){}}window.gtag?.('event','game_complete',{game:'greeny-run',score:Math.floor(G.score),correct:G.right,wrong:G.wrong});beep(220,.5,'triangle')}
 /* ---------- วาด ---------- */
 function rr(x,y,w,h,r,c){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=c;g.fill()}
 function circ(x,y,r,c){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()}
@@ -144,16 +164,21 @@ function draw(){bg();
   for(const p of G.pick){const y=p.y+Math.sin(G.t*5)*6;circ(p.x,y,30,'#ffffffdd');p.k==='bike'?put('bike',p.x,y+16,0,54):put(p.k,p.x,y+23,46)}
   for(const o of G.obs)o.k==='smoke'?smoke(o.x,GY-68,G.t):pile(o);
   greeny(PX,G.y);
+  if(G.boss){const b=G.boss,y=GY-120+Math.sin(G.t*2.2)*14;put('boss',b.x-20,y+110,290)}
   rr(14,12,300,30,15,'#0006');rr(18,16,Math.max(0,292*G.energy/100),22,11,G.energy>30?'#5fd068':'#ff6b4a');txt('พลังสีเขียว',164,27,17);
   txt(Math.floor(G.score),W-16,28,36,'#14433a','right');txt(`${Math.floor(G.dist)} ม. · เหรียญ ${G.leaves}`,18,62,19,'#14433a','left');txt(zone()[0],W/2,28,22,'#14433a');
-  if(G.msgT>0){rr(W/2-190,62,380,42,21,'#ffffffe8');txt(G.msg,W/2,84,21,'#14433a')}
-  const q=G.quiz;if(q){g.fillStyle='#072b24b8';g.fillRect(0,0,W,H);txt('จุดแยกขยะ! ชิ้นนี้ทิ้งถังไหน',W/2,80,36);rr(W/2-70,112,140,140,28,'#fff');
-   const i=q.w.i,m=Math.min(112/(i.width||1),112/(i.height||1));g.drawImage(i,W/2-i.width*m/2,182-i.height*m/2,i.width*m,i.height*m);txt(q.w.n,W/2,278,28);
-   BINS.forEach((b,n)=>{const r=qRect(n);g.globalAlpha=q.done!==null&&n!==q.w.b&&n!==q.done?.3:1;btn(...r,b[2],b[0],b[1]);g.globalAlpha=1});
-   if(q.done===null){rr(W/2-200,458,400,12,6,'#ffffff33');rr(W/2-200,458,400*Math.max(0,q.t/q.T),12,6,'#ffd23f')}else txt(q.done===q.w.b?'ถูกต้อง +300':`ยังไม่ใช่ ต้องลงถัง${BINS[q.w.b][0]}`,W/2,465,30,q.done===q.w.b?'#8dff9a':'#ffd2c2')}
+  const q=G.quiz;
+  if(!q){const m=G.mis,d=MIS[m.i];rr(14,78,262,30,15,'#ffffffd9');rr(14,104,262*Math.min(1,m.v/d[2]),4,2,'#2f9e44');txt(`ภารกิจ: ${d[1]} ${Math.floor(m.v)}/${d[2]} ${d[3]}`,24,93,15,'#14433a','left')}
+  if(G.boss&&G.boss.t>0){rr(W/2-110,46,220,8,4,'#00000030');rr(W/2-110,46,220*G.boss.t/G.boss.T,8,4,'#6d7480')}
+  if(q){const x=W/2-270;rr(x,50,540,150,22,'#0c3b30f2');rr(x+10,60,92,92,16,'#fff');const i=q.w.i,m=Math.min(76/(i.width||1),76/(i.height||1));g.drawImage(i,x+56-i.width*m/2,106-i.height*m/2,i.width*m,i.height*m);
+   g.font='600 14px Kanit,system-ui,sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(q.w.n,x+56,172,96);txt(q.done===null?'ทิ้งถังไหน? แตะเลือก (หรือกด 1–4)':q.done===q.w.b?'ถูกต้อง +300':`ยังไม่ใช่ ต้องลงถัง${BINS[q.w.b][0]}`,W/2+54,70,18,q.done===null?'#fff':q.done===q.w.b?'#8dff9a':'#ffd2c2');
+   BINS.forEach((b,n)=>{const r=qRect(n);g.globalAlpha=q.done!==null&&n!==q.w.b&&n!==q.done?.3:1;rr(...r,14,b[2]);txt(b[0],r[0]+r[2]/2,r[1]+32,22);txt(b[1],r[0]+r[2]/2,r[1]+60,14,'#fff','center',400);g.globalAlpha=1});
+   if(q.done===null){rr(x+112,180,414,8,4,'#ffffff33');rr(x+112,180,414*Math.max(0,q.t/q.T),8,4,'#ffd23f')}}
+  if(G.msgT>0){const y=q?208:62;rr(W/2-190,y,380,42,21,'#ffffffe8');txt(G.msg,W/2,y+22,19,'#14433a')}
+  if(G.bar){const a=G.bar;g.globalAlpha=Math.min(1,a.t*2,(a.T-a.t)*4);rr(W/2-360,466,720,66,18,'#0c3b30ee');txt(a.a,W/2,a.b?486:500,20);if(a.b)txt(a.b,W/2,514,15,'#c9f6d3','center',400);g.globalAlpha=1}
   if(st==='pause'){g.fillStyle='#072b24b0';g.fillRect(0,0,W,H);txt('หยุดพัก',W/2,240,54);txt('แตะเพื่อเล่นต่อ',W/2,300,24)}
   if(st==='over'){g.fillStyle='#072b24c8';g.fillRect(0,0,W,H);txt('พลังหมดแล้ว',W/2,110,46);txt(Math.floor(G.score),W/2,192,80,'#ffd23f');txt(G.newBest?'สถิติใหม่!':'สถิติ '+best,W/2,250,24);
-   txt(`วิ่งได้ ${Math.floor(G.dist)} ม. · เก็บเหรียญลดคาร์บอน ${G.leaves} เหรียญ`,W/2,298,24);txt(`แยกขยะถูก ${G.right} จาก ${G.right+G.wrong} ครั้ง`,W/2,334,24);btn(W/2-120,390,240,64,'#e8590c','เล่นอีกครั้ง')}}
+   txt(`วิ่งได้ ${Math.floor(G.dist)} ม. · เก็บเหรียญลดคาร์บอน ${G.leaves} เหรียญ`,W/2,298,24);txt(`แยกขยะถูก ${G.right} จาก ${G.right+G.wrong} ครั้ง`,W/2,334,24);txt(`ภารกิจสำเร็จ ${G.done} ข้อ`,W/2,368,24,'#ffd23f');btn(W/2-120,394,240,58,'#e8590c','เล่นอีกครั้ง');if(G.tip){txt('รู้ไหม? '+G.tip[0],W/2,484,18);txt('ที่มา: '+G.tip[1],W/2,510,14,'#c9f6d3','center',400)}}}
  if(st==='play'||st==='pause'){circ(W-80,76,20,'#0005');txt(st==='pause'?'▶':'II',W-80,76,18)}
  circ(W-32,76,20,'#0005');txt('♪',W-32,77,22);if(mute){g.strokeStyle='#ff6b4a';g.lineWidth=4;g.beginPath();g.moveTo(W-44,88);g.lineTo(W-20,64);g.stroke()}
  const home=document.getElementById('home');if(home)home.hidden=!(st==='title'||st==='over');
