@@ -26,7 +26,7 @@ const LOOK: Record<string, { img: string; alt: string; who: string; sky: string;
     sky: 'bg-gradient-to-b from-sky-400 to-sky-100', btn: 'bg-sky-600 text-white shadow-[0_6px_0_var(--color-sky-900)]',
   },
   'greeny-run': {
-    img: 'run', alt: 'น้อง Greeny กำลังวิ่งท่ามกลางใบไม้', who: 'เล่นคนเดียว · เกมวิ่ง',
+    img: 'run', alt: 'น้อง Greeny กำลังวิ่งท่ามกลางเหรียญลดคาร์บอน', who: 'เล่นคนเดียว · เกมวิ่ง',
     sky: 'bg-gradient-to-b from-lime-300 to-lime-100', btn: 'bg-emerald-700 text-white shadow-[0_6px_0_var(--color-emerald-950)]',
   },
 }
