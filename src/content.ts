@@ -228,6 +228,16 @@ export const GAMES_PROMO = {
       tags: ['เกม 3D', 'โหมดเรื่องราว 5 บท', 'อาร์เคด'],
     },
     {
+      id: 'greeny-run',
+      emoji: '🏃',
+      title: 'Greeny Run',
+      description:
+        'วิ่งเก็บใบไม้ กระโดดข้ามกองขยะ สไลด์ลอดควัน แล้วหยุดแยกขยะให้ถูกถังระหว่างทาง วิ่งได้ไกลแค่ไหน',
+      href: '/games/greeny-run/',
+      cta: 'เล่นเลย',
+      tags: ['เกมวิ่ง', 'ทำสถิติ'],
+    },
+    {
       id: 'barrier',
       emoji: '🔑',
       title: 'ฝ่าด่านลดคาร์บอน',

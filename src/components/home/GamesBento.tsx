@@ -31,6 +31,12 @@ const SCENE: Record<string, { img: string; w: number; h: number; says: string; b
     // ก้อนเมฆ
     decor: 'bg-[radial-gradient(70px_28px_at_14%_24%,white_60%,transparent),radial-gradient(50px_22px_at_24%_21%,white_60%,transparent),radial-gradient(64px_24px_at_86%_40%,white_60%,transparent)]',
   },
+  'greeny-run': {
+    img: 'run', w: 680, h: 640, says: 'วิ่งด้วยกันไหม?',
+    bg: 'bg-gradient-to-b from-lime-300 to-lime-50', ink: 'text-emerald-950', btn: 'bg-emerald-950 text-white', chip: 'bg-white/70 text-emerald-950',
+    // เส้นความเร็ว
+    decor: 'bg-[repeating-linear-gradient(0deg,rgb(255_255_255/0.6)_0_3px,transparent_3px_26px)] [mask-image:linear-gradient(90deg,black,transparent_45%)]',
+  },
   calculator: {
     img: 'calc', w: 815, h: 720, says: 'ลองคิดดูไหม?',
     bg: 'bg-gradient-to-b from-emerald-700 to-emerald-950', ink: 'text-white', btn: 'bg-lime text-night', chip: 'bg-white/15 text-white',
