@@ -16,8 +16,8 @@ const TONE: Record<string, { bg: string; ink: string; chip: string }> = {
   'waste-sort': { bg: 'from-emerald-100 to-lime-50', ink: 'text-emerald-950', chip: 'bg-emerald-900/10 text-emerald-950' },
 }
 
-// Greeny เป็นคาแรคเตอร์หลักของโครงการ — แต่ละเกมมีท่า ฉาก และคำพูดของตัวเอง
-// ภาพเรนเดอร์จากโมเดล 3 มิติ (public/images/greeny-card-*.webp)
+// Greenie เป็นคาแรคเตอร์หลักของโครงการ — แต่ละเกมมีท่า ฉาก และคำพูดของตัวเอง
+// ภาพเรนเดอร์จากโมเดล 3 มิติ (public/images/greenie-card-*.webp)
 const SCENE: Record<string, { img: string; w: number; h: number; says: string; bg: string; ink: string; btn: string; chip: string; decor: string }> = {
   'lowcarbon-game': {
     img: 'sort', w: 677, h: 720, says: 'ขวดนี้ถังไหน?',
@@ -25,13 +25,13 @@ const SCENE: Record<string, { img: string; w: number; h: number; says: string; b
     // แสงกระจายเป็นแฉกหลังตัวน้อง
     decor: 'bg-[repeating-conic-gradient(from_0deg_at_50%_32%,rgb(255_255_255/0.55)_0deg_9deg,transparent_9deg_20deg)] [mask-image:radial-gradient(circle_at_50%_32%,black,transparent_55%)]',
   },
-  greeny: {
+  greenie: {
     img: 'island', w: 663, h: 720, says: 'ช่วยกู้เกาะหน่อย!',
     bg: 'bg-gradient-to-b from-sky-300 to-sky-50', ink: 'text-sky-950', btn: 'bg-sky-950 text-white', chip: 'bg-white/70 text-sky-950',
     // ก้อนเมฆ
     decor: 'bg-[radial-gradient(70px_28px_at_14%_24%,white_60%,transparent),radial-gradient(50px_22px_at_24%_21%,white_60%,transparent),radial-gradient(64px_24px_at_86%_40%,white_60%,transparent)]',
   },
-  'greeny-run': {
+  'greenie-run': {
     img: 'run', w: 680, h: 640, says: 'วิ่งด้วยกันไหม?',
     bg: 'bg-gradient-to-b from-lime-300 to-lime-50', ink: 'text-emerald-950', btn: 'bg-emerald-950 text-white', chip: 'bg-white/70 text-emerald-950',
     // เส้นความเร็ว
@@ -63,9 +63,9 @@ export default function GamesBento() {
           intro={GAMES_PROMO.intro}
           action={
             <div className="flex flex-wrap gap-2 self-start md:self-auto">
-              <a href="/greeny/" className="inline-flex items-center gap-2 rounded-full bg-emerald-900/10 px-5 py-3 text-sm font-medium text-emerald-950 hover:bg-emerald-900/20 transition-colors">
-                <img src="/images/mascot-greeny.webp" alt="" className="-my-2 h-8 w-auto" />
-                รู้จักน้อง Greeny
+              <a href="/greenie/" className="inline-flex items-center gap-2 rounded-full bg-emerald-900/10 px-5 py-3 text-sm font-medium text-emerald-950 hover:bg-emerald-900/20 transition-colors">
+                <img src="/images/mascot-greenie.webp" alt="" className="-my-2 h-8 w-auto" />
+                รู้จักน้อง Greenie
               </a>
               <a
                 href="/games/"
@@ -140,8 +140,8 @@ function LiveStage({ game }: { game: Game }) {
         </div>
         <div className="relative px-4 pt-2 pb-6 md:px-8 lg:py-8">
           <img
-            src="/images/greeny-card-live.webp"
-            alt="น้อง Greeny กระโดดเชียร์อยู่กลางถังขยะ 4 สี"
+            src="/images/greenie-card-live.webp"
+            alt="น้อง Greenie กระโดดเชียร์อยู่กลางถังขยะ 4 สี"
             width={1064}
             height={720}
             loading="lazy"
@@ -168,7 +168,7 @@ function SceneCard({ game }: { game: Game }) {
         {/* ลอยเบาๆ และกระโดดตอนชี้การ์ด (ท่าทางอยู่ใน index.css) */}
         <div className="mascot-hop">
           <img
-            src={`/images/greeny-card-${s.img}.webp`}
+            src={`/images/greenie-card-${s.img}.webp`}
             alt=""
             width={s.w}
             height={s.h}

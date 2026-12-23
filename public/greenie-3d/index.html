@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greenie โมเดล 3D</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#58b4e0,#12364d);--ink:light-dark(#08283a,#e9f6ff);--panel:light-dark(#ffffff,#0b2536);--on:light-dark(#0d3d2a,#c9f2b8);--onink:light-dark(#ffffff,#0b2536)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Mitr,"Noto Sans Thai",sans-serif;overflow-x:clip}
+main{height:100vh;height:100svh;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1240px;margin:auto;padding:16px}
+h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:600}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+header p{margin:6px 0 0;font-size:15px}
+#stage{position:relative}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;margin:0;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+footer .row{justify-content:center}
+button{font:500 16px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 16px;border:0;border-radius:22px;background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+footer p{margin:10px 0 0;text-align:center;font-size:14px}
+@media(max-width:600px){main{padding:12px}button{padding:8px 13px;font-size:15px}footer .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}footer button{padding:6px 2px}}
+</style></head><body>
+<main>
+<header><div><p>ลากเพื่อหมุน เลื่อนล้อหรือถ่างนิ้วเพื่อซูม</p></div>
+<div class="row" id="views" role="group" aria-label="มุมมอง"></div></header>
+<div id="stage"><p id="msg" role="status">กำลังโหลดโมเดล</p></div>
+<footer><div class="row" id="clips" role="group" aria-label="ท่าเคลื่อนไหว"></div><span id="clipname" hidden></span></footer>
+</main>
+<script src="/games/greenie-island/greenie-model.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+const $=s=>document.querySelector(s), msg=$('#msg');
+const CLIPS=[['Idle','ยืน'],['Walk','เดิน'],['CarryIdle','ถือของ'],['CarryWalk','ถือเดิน'],['Action','หยิบ/วาง'],['Happy','ดีใจ'],['Droop','เหี่ยว'],['Wave','โบกมือ']];
+const VIEWS=[['front','หน้า',0],['quarter','เฉียง',35],['side','ข้าง',90],['back','หลัง',180]];
+$('#clips').innerHTML=CLIPS.map(([k,t])=>`<button id="clip-${k}" data-k="${k}" aria-pressed="false">${t}</button>`).join('');
+$('#views').innerHTML=VIEWS.map(([k,t,a])=>`<button id="view-${k}" data-a="${a}">${t}</button>`).join('');
+try{
+const T=await import('three'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, stage=$('#stage');
+const R=new T.WebGLRenderer({antialias:true,alpha:true}); R.setPixelRatio(Math.min(devicePixelRatio,2)); R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap;
+stage.append(R.domElement); R.domElement.tabIndex=0; R.domElement.setAttribute('aria-label','โมเดล 3D ของ Greenie');
+const S=new T.Scene(), cam=new T.PerspectiveCamera(30,1,.05,30), pm=new T.PMREMGenerator(R);
+S.environment=pm.fromScene(new RoomEnvironment(),.04).texture; S.environmentIntensity=.42;
+S.add(new T.HemisphereLight(0xffffff,0xf3f7ee,1.2));
+const sun=new T.DirectionalLight(0xfff8ec,1.05); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.radius=6; sun.shadow.bias=-.0004; sun.shadow.normalBias=.012;
+Object.assign(sun.shadow.camera,{left:-1.2,right:1.2,top:1.4,bottom:-1,near:.5,far:7}); S.add(sun);
+// little island
+const disc=(pts,c)=>{const m=new T.Mesh(new T.LatheGeometry(pts.map(p=>new T.Vector2(...p)),72),new T.MeshStandardMaterial({color:c,roughness:.9}));m.receiveShadow=true;S.add(m)};
+disc([[.0,-.15],[.32,-.15],[.46,-.10],[.52,-.05],[.50,-.025],[.0,-.025]],0xeccf90);
+disc([[.42,-.05],[.455,-.035],[.46,-.018],[.43,-.004],[.38,0],[0,0]],0x3f8f4b);
+const bin=atob(window.GREENIE_GLB), buf=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+const g=await new GLTFLoader().parseAsync(buf.buffer,''); delete window.GREENIE_GLB; S.add(g.scene);
+g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true;o.frustumCulled=false}});
+// a box on the "hold" bone shows where carried items go
+const box=new T.Group(), b1=new T.Mesh(new T.BoxGeometry(.24,.17,.17),new T.MeshStandardMaterial({color:0xc98f55,roughness:.8})), b2=new T.Mesh(new T.BoxGeometry(.05,.172,.172),new T.MeshStandardMaterial({color:0xf0d29a,roughness:.8}));
+b1.castShadow=true; box.add(b1,b2); box.visible=false; g.scene.getObjectByName('hold').add(box);
+const mix=new T.AnimationMixer(g.scene), act={}; for(const a of g.animations)act[a.name]=mix.clipAction(a);
+act.Action.setLoop(T.LoopOnce); act.Action.clampWhenFinished=true;
+let cur=null;
+function play(k){const n=act[k]; if(cur!==n){n.reset().play(); if(cur)n.crossFadeFrom(cur,.22,false); cur=n}else n.reset().play();
+ box.visible=k.startsWith('Carry'); $('#clipname').textContent=k; for(const b of document.querySelectorAll('#clips button'))b.setAttribute('aria-pressed',b.dataset.k===k)}
+mix.addEventListener('finished',()=>play('Idle'));
+$('#clips').addEventListener('click',e=>{const k=e.target.dataset?.k; if(k){run=true;play(k)}});
+const C=new OrbitControls(cam,R.domElement); C.enableDamping=true; C.enablePan=false; C.minPolarAngle=.5; C.maxPolarAngle=1.62; const target=new T.Vector3(0,.50,0); C.target.copy(target);
+let dist=3, want=null, run=!still;
+function place(deg,d=dist){const a=deg*Math.PI/180,p=1.43; cam.position.set(Math.sin(a)*Math.sin(p)*d,target.y+Math.cos(p)*d,Math.cos(a)*Math.sin(p)*d)}
+function fit(){const w=stage.clientWidth,h=stage.clientHeight; if(!w||!h)return; R.setSize(w,h,false); cam.aspect=w/h; const t=Math.tan(cam.fov*Math.PI/360), old=dist; dist=Math.max(.69/t,.60/(t*cam.aspect))+.22; C.minDistance=dist*.35; C.maxDistance=dist*1.5; const o=cam.position.clone().sub(target); if(o.length()>.1)cam.position.copy(target).add(o.multiplyScalar(dist/old)); cam.updateProjectionMatrix()}
+place(23); fit(); new ResizeObserver(fit).observe(stage);
+C.addEventListener('start',()=>want=null);
+$('#views').addEventListener('click',e=>{if(e.target.dataset?.a!==undefined)want=+e.target.dataset.a});
+R.domElement.addEventListener('keydown',e=>{const d={ArrowLeft:-15,ArrowRight:15}[e.key]; if(d){e.preventDefault(); want=C.getAzimuthalAngle()*180/Math.PI+d}});
+play('Idle'); msg.remove(); const ck=new T.Clock();
+window.greenie={play,place,step:t=>{mix.update(t);C.update();R.render(S,cam)}};
+R.setAnimationLoop(()=>{const dt=Math.min(ck.getDelta(),.05); if(run)mix.update(dt);
+ if(want!==null){const a=C.getAzimuthalAngle()*180/Math.PI; let d=((want-a+540)%360)-180; const l=cam.position.distanceTo(target); if(Math.abs(d)<.4&&Math.abs(l-dist)<.01){place(want);want=null}else{const k=still?1:Math.min(1,dt*9); place(a+d*k,l+(dist-l)*k)}}
+ C.update(); const z=C.getAzimuthalAngle()-.62; sun.position.set(Math.sin(z)*2.3,2.5,Math.cos(z)*2.3); R.render(S,cam)});
+}catch(e){console.error(e);msg.textContent='เปิดโมเดลไม่ได้ เบราว์เซอร์นี้อาจปิด WebGL อยู่ หรือโหลดไลบรารีไม่สำเร็จ ลองรีเฟรชอีกครั้ง'}
+</script></body></html>

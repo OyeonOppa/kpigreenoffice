@@ -60,7 +60,11 @@ const hidden = HIDDEN_GAMES.filter((p) => p.startsWith('/games/'))
 // /live/ คือชื่อที่รายงาน GA4 ใช้แทน /#/live (src/analytics.ts) ให้เปิดได้จริงด้วย
 const redirects = [...hidden.map((p) => [p, '/games/']), ['/live/', '/games/live/'], ['/live/host/', '/games/live/host/']]
 // path เกมที่ย้ายแล้ว — ลิงก์และ QR เก่าต้องยังใช้ได้
-const moved = [['/play/', '/games/sort-and-decompose/'], ['/games/greeny/', '/games/greeny-island/']]
+const moved = [
+  ['/play/', '/games/sort-and-decompose/'], ['/games/greeny/', '/games/greenie-island/'],
+  // เปลี่ยนชื่อน้องจาก Greeny เป็น Greenie — URL เดิมต้องยังเข้าได้
+  ['/greeny/', '/greenie/'], ['/greeny-3d/', '/greenie-3d/'], ['/games/greeny-island/', '/games/greenie-island/'], ['/games/greeny-run/', '/games/greenie-run/'],
+]
 const rules = [
   ...redirects.flatMap(([from, to]) => [`${from} ${to} 302`, `${from.slice(0, -1)} ${to} 302`]),
   ...moved.flatMap(([from, to]) => [`${from.slice(0, -1)} ${to} 301`, `${from}* ${to}:splat 301`]),

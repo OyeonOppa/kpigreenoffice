@@ -7,26 +7,26 @@ import { GAMES_PROMO, WASTE } from '../content'
 import { isHidden } from '../hiddenGames'
 import { SEO_PAGES, pageByPath } from '../seo/pages'
 
-/* หน้ารวมเกม — หน้าตาแบบเลือกด่านสำหรับเด็ก ปุ่มใหญ่ ภาพน้อง Greeny เด่น
+/* หน้ารวมเกม — หน้าตาแบบเลือกด่านสำหรับเด็ก ปุ่มใหญ่ ภาพน้อง Greenie เด่น
    ข้อความวิธีเล่นและคำถามที่พบบ่อยยังอยู่ครบด้านล่างสำหรับครู ผู้ปกครอง และการค้นหา */
 
 type Game = (typeof GAMES_PROMO.items)[number]
 
 const LOOK: Record<string, { img: string; alt: string; who: string; sky: string; btn: string }> = {
   live: {
-    img: 'live', alt: 'น้อง Greeny กระโดดเชียร์กลางถังขยะ 4 สี', who: 'เล่นกับเพื่อนทั้งห้อง',
+    img: 'live', alt: 'น้อง Greenie กระโดดเชียร์กลางถังขยะ 4 สี', who: 'เล่นกับเพื่อนทั้งห้อง',
     sky: 'bg-gradient-to-b from-indigo-950 to-emerald-900', btn: 'bg-lime text-night shadow-[0_6px_0_var(--color-emerald-700)]',
   },
   'lowcarbon-game': {
-    img: 'sort', alt: 'น้อง Greeny อุ้มขวดพลาสติกข้างนาฬิกาทราย', who: 'เล่นคนเดียว · จับเวลา',
+    img: 'sort', alt: 'น้อง Greenie อุ้มขวดพลาสติกข้างนาฬิกาทราย', who: 'เล่นคนเดียว · จับเวลา',
     sky: 'bg-gradient-to-b from-amber-300 to-amber-100', btn: 'bg-orange-500 text-white shadow-[0_6px_0_var(--color-orange-800)]',
   },
-  greeny: {
-    img: 'island', alt: 'น้อง Greeny โบกมือบนเกาะ', who: 'เล่นคนเดียว · ผจญภัย',
+  greenie: {
+    img: 'island', alt: 'น้อง Greenie โบกมือบนเกาะ', who: 'เล่นคนเดียว · ผจญภัย',
     sky: 'bg-gradient-to-b from-sky-400 to-sky-100', btn: 'bg-sky-600 text-white shadow-[0_6px_0_var(--color-sky-900)]',
   },
-  'greeny-run': {
-    img: 'run', alt: 'น้อง Greeny กำลังวิ่งท่ามกลางเหรียญลดคาร์บอน', who: 'เล่นคนเดียว · เกมวิ่ง',
+  'greenie-run': {
+    img: 'run', alt: 'น้อง Greenie กำลังวิ่งท่ามกลางเหรียญลดคาร์บอน', who: 'เล่นคนเดียว · เกมวิ่ง',
     sky: 'bg-gradient-to-b from-lime-300 to-lime-100', btn: 'bg-emerald-700 text-white shadow-[0_6px_0_var(--color-emerald-950)]',
   },
 }
@@ -57,7 +57,7 @@ export default function GamesHubPage() {
           <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
             <div className="text-center md:text-left">
               <h1 className="font-display font-semibold text-4xl sm:text-6xl tracking-tight leading-[1.2]">
-                มาเล่นกับ <span className="text-lime">Greeny</span> กัน!
+                มาเล่นกับ <span className="text-lime">Greenie</span> กัน!
               </h1>
               <p className="mt-4 text-lg text-white/95">เกมสิ่งแวดล้อมออนไลน์ เล่นฟรี ไม่ต้องสมัครสมาชิก เลือกเกมที่ชอบได้เลย</p>
               <div className="mt-7 flex flex-wrap justify-center md:justify-start gap-4">
@@ -65,12 +65,12 @@ export default function GamesHubPage() {
                   <Gamepad2 size={22} aria-hidden /> เลือกเกม
                 </a>
                 <button type="button" onClick={surprise} className={`${BIG_BUTTON} cursor-pointer bg-white px-7 py-4 text-lg text-sky-900 shadow-[0_6px_0_var(--color-sky-900)]`}>
-                  <Dices size={22} aria-hidden /> ให้ Greeny เลือกให้
+                  <Dices size={22} aria-hidden /> ให้ Greenie เลือกให้
                 </button>
               </div>
             </div>
             <div className="mascot-hop group mx-auto">
-              <img src="/images/mascot-greeny.webp" alt="น้อง Greeny" className="mascot-float h-56 sm:h-72 w-auto drop-shadow-2xl" />
+              <img src="/images/mascot-greenie.webp" alt="น้อง Greenie" className="mascot-float h-56 sm:h-72 w-auto drop-shadow-2xl" />
             </div>
           </div>
         </div>
@@ -120,7 +120,7 @@ export default function GamesHubPage() {
         </section>
 
         <a href="/carbon-calculator/" className="group mt-7 flex flex-col sm:flex-row items-center gap-5 rounded-[2rem] bg-emerald-800 p-6 text-center sm:text-left text-white transition hover:-translate-y-1">
-          <img src="/images/greeny-card-calc.webp" alt="" loading="lazy" width={815} height={720} className="h-28 w-auto" />
+          <img src="/images/greenie-card-calc.webp" alt="" loading="lazy" width={815} height={720} className="h-28 w-auto" />
           <span className="flex-1">
             <span className="block font-display font-semibold text-2xl">ปีหนึ่งเราปล่อยคาร์บอนกี่ตัน?</span>
             <span className="block text-white/85">ตอบ 6 คำถาม ชวนคุณครูหรือที่บ้านคิดด้วยกัน</span>
@@ -163,7 +163,7 @@ function GameTile({ game, n }: { game: Game; n: number }) {
           {n}
         </span>
         <span className="absolute right-3 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">{look.who}</span>
-        <img src={`/images/greeny-card-${look.img}.webp`} alt={look.alt} className="max-h-48 w-auto max-w-full object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-110" />
+        <img src={`/images/greenie-card-${look.img}.webp`} alt={look.alt} className="max-h-48 w-auto max-w-full object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-110" />
       </div>
       <div className="flex flex-1 flex-col items-center p-5 text-center">
         <h3 className="font-display text-2xl font-semibold leading-snug text-ink">
