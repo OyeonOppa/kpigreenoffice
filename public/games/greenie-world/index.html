@@ -68,6 +68,13 @@ h3{margin:0 0 8px;font-weight:500;font-size:18px}.sub{color:#cfe8cc;font-size:15
 #tut{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(440px,92vw);background:var(--panel);border:2px solid var(--sun);border-radius:18px;padding:12px 20px 14px;display:grid;justify-items:center;text-align:center;gap:2px}#tut small{color:var(--sun);font-size:13px}#tut b{font-weight:500;font-size:21px}#tut span{font-size:16px;color:#e3f2df}#tut button{margin-top:8px;min-height:34px;padding:4px 14px;font-size:13px}#tut.ok{border-color:#a6e06a;background:#1f6b3f}#tut.ok b::after{content:" ✓"}#tut[hidden]{display:none}#cine[hidden]{display:none}
 #help ol{padding-left:22px}#menu .row{gap:10px}#menu .row button{flex:1 0 auto;padding-inline:14px}
 @media(max-width:560px){#hfull{display:none}#cnt{right:12px;top:12px}#quest{left:12px;top:66px;max-width:82vw}}@media(pointer:coarse){#tut{bottom:auto;top:168px}}
+#bt{position:fixed;left:18px;top:18px;width:250px;display:grid;gap:6px;pointer-events:none}#bt[hidden]{display:none}
+#bbar{position:relative;height:30px;background:var(--panel);border-radius:99px;overflow:hidden}#bbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7a5a9e,#b0483f)}#bbar b{position:relative;display:block;text-align:center;line-height:30px;font-weight:500;font-size:15px}
+#bpips{display:grid;gap:4px}#bpips span{border-radius:8px;padding:3px 12px;font-size:14px;border:1px solid #ffffff33}#bme{background:var(--panel);border-radius:12px;padding:6px 12px;font-size:15px}#bme em{font-style:normal;color:var(--sun);letter-spacing:3px}#bprog{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden;margin-top:5px}#bprog i{display:block;height:100%;background:var(--sun)}
+body.battle #quest,body.battle #cnt>span{display:none}body.battle #emo{display:none!important}body.battle #race{max-width:min(460px,44vw)}
+#resl li.note{display:block;font-size:14px;line-height:1.5;white-space:normal}
+#bpad{position:fixed;right:22px;bottom:134px;display:flex;gap:10px}#bpad[hidden]{display:none}#bpad button{width:70px;height:70px;border-radius:50%;background:#ffd34dd9;color:#3b2a00;font-size:17px}
+@media(max-width:700px){#bt{top:192px;left:10px;width:170px}body.battle #race{max-width:92vw;width:max-content;top:66px}body.battle #toast{top:auto;bottom:230px}}
 @media(max-width:900px){#emo button{font-size:0;gap:0;padding:6px}#emo kbd{font-size:15px}#rkw{width:170px}#race span{display:none}}
 @media(max-width:560px){.two{grid-template-columns:1fr}.r{grid-template-columns:1fr;gap:4px}#quest b{font-size:16px}#cnt span{font-size:14px;padding:6px 10px}#dlg{font-size:17px}#end dl{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){#quest.pop{animation:none}}
@@ -83,8 +90,10 @@ h3{margin:0 0 8px;font-weight:500;font-size:18px}.sub{color:#cfe8cc;font-size:15
 <div id="keys" hidden><span><kbd>W A S D</kbd>เดิน</span><span><kbd>เมาส์</kbd>หมุนกล้อง</span><span><kbd>Space</kbd>กระโดด</span><span><kbd>Shift</kbd>วิ่งเร็ว</span><span><kbd>E</kbd>คุย</span><span id="kfull"><kbd>F</kbd>เต็มจอ</span><span><kbd>Esc</kbd>เมนู</span></div></div>
 <div id="tags" hidden></div>
 <div id="race" hidden><b id="rn"></b><strong id="rtm"></strong><span id="rh"></span></div><div id="rkw"><div id="rank"></div></div><div id="cd" hidden></div>
+<div id="bt" hidden><div id="bbar"><i id="bg"></i><b id="bgt"></b></div><div id="bpips"></div><div id="bme"><span>พลัง <em id="bhp"></em></span><div id="bprog" hidden><i></i></div></div></div>
 <div id="inv" hidden><span id="invt"></span><button class="go" id="invy"><kbd>J</kbd> เข้าร่วม (<span id="invn"></span>)</button></div>
 <div id="res" hidden><h2 id="rest"></h2><ol id="resl"></ol></div><div id="emo" hidden></div>
+<div id="bpad" hidden><button type="button" id="bthrow">ปา</button><button type="button" id="bdash">พุ่ง</button></div>
 <div id="pad" hidden><button id="bj">กระโดด</button></div>
 <div id="toast" role="status" hidden></div><div id="fps" hidden></div>
 <div id="dlg" hidden><span id="dn"></span><span id="dt"></span><small>กด E หรือคลิกเพื่ออ่านต่อ</small></div>
@@ -97,13 +106,13 @@ h3{margin:0 0 8px;font-weight:500;font-size:18px}.sub{color:#cfe8cc;font-size:15
 <div id="hkeys"><h3>การบังคับ</h3><p class="sub">W A S D เดิน · เมาส์ หมุนกล้อง · Space กระโดด (พอได้ใบไม้ร่อนแล้ว กดค้างกลางอากาศเพื่อร่อน) · Shift วิ่งเร็ว · E คุยและใช้งาน · F เต็มจอ · Esc เมนู</p></div></dialog>
 <div id="cine" hidden><p id="cine-t" aria-live="polite"></p><div class="row"><button type="button" class="alt" id="cine-x">ข้าม (Esc)</button><button type="button" class="go" id="cine-n">ต่อไป</button></div></div>
 <div id="tut" role="status" hidden><small id="tut-n"></small><b id="tut-t"></b><span id="tut-d"></span><button type="button" class="alt" id="tut-x">ข้ามการสอน (Q)</button></div>
-<dialog id="rm"><div class="hd"><h2 id="rmh">เล่นกับเพื่อน</h2><button type="button" class="alt" id="rclose">ปิด</button></div><p class="sub" id="rms">เดินเล่นด้วยกันบนเกาะ และแข่งมินิเกม 3 แบบ ห้องละไม่เกิน 20 คน</p>
+<dialog id="rm"><div class="hd"><h2 id="rmh">เล่นกับเพื่อน</h2><button type="button" class="alt" id="rclose">ปิด</button></div><p class="sub" id="rms">ศึกชิงเกาะ: แบ่งสองฝั่ง แย่งกันยึดสถานี ห้องละไม่เกิน 20 คน คนเปิดห้องเป็นคนกดเริ่ม</p>
 <div class="r"><span>ชื่อในห้อง</span><div class="nm"><b id="nmv"></b><button type="button" class="alt" id="rer">สุ่มใหม่</button></div></div><div class="r"><span>สีผ้าพันคอ</span><div id="cols"></div></div><hr>
 <div id="pubbox"><button type="button" class="go" id="pubgo">เข้าเล่น</button></div>
 <div class="two"><div><h3>เปิดห้องใหม่</h3><p>ได้ PIN 6 หลักไว้บอกเพื่อน</p><button type="button" class="go" id="mk">สร้างห้อง</button></div><form id="jf" autocomplete="off"><h3>เข้าห้องเพื่อน</h3><label for="pin">ใส่ PIN 6 หลัก</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="000000"><button class="go" id="jgo">เข้าห้อง</button></form></div>
 <p id="rerr" role="alert" hidden></p><p class="sub" style="margin:0">ไม่มีช่องแชต คุยกันด้วยท่าทางและคำสำเร็จรูป</p></dialog>
 <dialog id="rl"><div class="pinr"><div><span class="sub" id="rpl">PIN ห้องนี้</span><strong id="rpin"></strong></div><button type="button" class="alt" id="copy">คัดลอก PIN</button></div>
-<div id="hostg"><h3>เรียกทุกคนมาแข่ง</h3><div class="row" id="gb"></div></div><h3>ในห้อง <span id="rcount"></span></h3><ul id="people"></ul><div class="row"><button type="button" class="go" id="rlc">เล่นต่อ</button><button type="button" class="alt" id="bye">ออกจากห้อง</button></div></dialog>
+<div id="hostg"><h3>ศึกชิงเกาะ</h3><div class="row" id="gb"></div></div><h3>ในห้อง <span id="rcount"></span></h3><ul id="people"></ul><div class="row"><button type="button" class="go" id="rlc">เล่นต่อ</button><button type="button" class="alt" id="bye">ออกจากห้อง</button></div></dialog>
 <dialog id="end"><h2>ป่ากลับมาเขียวแล้ว</h2><p>Greenie ปลูกต้นไม้คืนป่าครบ 6 ต้น<br>ต้นไม้ยืนต้น 6 ต้นดูดซับคาร์บอนไดออกไซด์ได้ราว 57 กิโลกรัมต่อปี<br><small>คิดจาก 9.5 กิโลกรัมต่อต้นต่อปี ข้อมูล อบก.</small></p><dl><div><dt>ต้นไม้ที่ปลูก</dt><dd>6</dd></div><div><dt>ใบไม้ทอง</dt><dd id="eg"></dd></div><div><dt>เวลาที่เล่น</dt><dd id="et"></dd></div></dl><p>ต้นแบบจบตรงนี้ เดินสำรวจต่อได้เลย</p><div class="row"><button class="go" id="eplay">เดินเล่นต่อ</button><button class="alt" id="enew">เริ่มใหม่</button></div></dialog>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 <script>
