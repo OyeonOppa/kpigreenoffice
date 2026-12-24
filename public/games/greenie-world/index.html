@@ -121,5 +121,5 @@ body.battle #quest,body.battle #cnt>span{display:none}body.battle #emo{display:n
 window.GREENIE_WORLD_API='https://greenie-world.webmaster-af3.workers.dev';
 {const b=document.getElementById('tfr');const o=document.getElementById('topen');b.hidden=true;fetch(window.GREENIE_WORLD_API+'/world/health').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;b.hidden=false;if(d.rooms>0){window.GREENIE_WORLD_ROOMS=d.rooms;o.hidden=false}}).catch(()=>{})}
 </script>
-<script type="module">document.getElementById('root')?.remove();import('./js/game.js').catch(e=>{console.error(e);document.getElementById('err').textContent='เปิดเกมไม่ได้บนเครื่องนี้ ลองใช้ Chrome หรือ Edge รุ่นล่าสุดบนคอมพิวเตอร์'})</script>
+<script type="module">document.getElementById('root')?.remove();import('./js-5438e25c/game.js').catch(e=>{console.error(e);document.getElementById('err').textContent='เปิดเกมไม่ได้บนเครื่องนี้ ลองใช้ Chrome หรือ Edge รุ่นล่าสุดบนคอมพิวเตอร์'})</script>
 </body></html>
