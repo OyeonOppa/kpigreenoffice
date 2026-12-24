@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "greenie-world",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-01",
+  "observability": { "enabled": true },
+  "durable_objects": { "bindings": [{ "name": "WORLD_ROOM", "class_name": "WorldRoom" }] },
+  // แผนฟรีของ Cloudflare ใช้ได้เฉพาะ SQLite backend
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["WorldRoom"] }],
+  "vars": {
+    // เว็บที่ต่อเข้าห้องได้ แก้แล้วต้อง deploy ใหม่ อย่าใส่ * หรือปล่อยว่าง
+    "ALLOWED_ORIGINS": "https://lowcarbon.kpi.ac.th,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
+    "PREVIEW_HOST": "kpigreenoffice.pages.dev",
+    "MAX_PLAYERS": "20"
+  }
+}

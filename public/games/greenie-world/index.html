@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<!-- ใช้ส่งเหตุการณ์เข้า GA4 (src/analytics.ts) -->
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}</script>
+    <!-- Google Tag Manager — โหลดเฉพาะโดเมนจริง -->
+    <script>if(location.hostname==='lowcarbon.kpi.ac.th')(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-PLP6XLP2');</script>
+    <!-- End Google Tag Manager -->
+
+<!--seo:start--><title>Greenie ตะลุยเกาะ</title><!--seo:end-->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap">
+<style>#root{position:fixed;inset:0;z-index:99;background:#9ec7c9;color:#173b2a}#root:empty{display:none}</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+#back{position:fixed;left:14px;top:14px;padding:8px 16px;border-radius:99px;background:#fff;color:#14433a;font-size:14px;text-decoration:none}
+:root{--deep:#0f3a2c;--panel:#0f3a2ce0;--ink:#f6fff2;--sun:#ffd34d;--leaf:#8fdc5a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#9ec7c9;color:var(--ink);font:400 16px/1.5 Mitr,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;display:block;outline:0;touch-action:none}
+button{font:500 16px/1.2 Mitr,system-ui,sans-serif;color:inherit;border:0;cursor:pointer;border-radius:12px;min-height:44px;padding:10px 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.go{background:var(--sun);color:#3b2a00}.go:hover{background:#ffe07a}.alt{background:#ffffff26}.alt:hover{background:#ffffff40}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;background:linear-gradient(#bfe0e2,#7fb27a);color:var(--deep);z-index:9}
+#load b{font-weight:600;font-size:30px}#load i{display:block;width:min(320px,70vw);height:12px;border-radius:9px;background:#ffffff80;overflow:hidden}#bar{display:block;height:100%;width:0;background:#2f8a4a;border-radius:9px}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:0 clamp(20px,6vw,90px) clamp(28px,9vh,90px);background:linear-gradient(90deg,#0b2f2499,#0b2f2400 58%)}
+#title h1{margin:0;font-weight:600;font-size:clamp(40px,7.4vw,96px);line-height:1.08;text-shadow:0 4px 22px #0b2f2480}
+#title p{margin:0;max-width:30em;font-size:18px;text-shadow:0 1px 8px #0b2f24cc}
+.row{display:flex;flex-wrap:wrap;gap:12px}#title .go,#title .alt{font-size:19px;padding:14px 30px}#title .alt{background:#0f3a2cb8}
+#hud{position:fixed;inset:0;pointer-events:none}
+#quest{position:absolute;left:18px;top:18px;max-width:min(330px,62vw);background:var(--panel);border-radius:16px;padding:12px 18px 13px}
+#quest b{display:block;font-weight:500;font-size:19px;line-height:1.35}#quest span{color:#cfe8cc;font-size:15px}
+#quest.pop{animation:pop .5s}@keyframes pop{0%{transform:translateX(-24px);opacity:0}60%{transform:translateX(5px)}100%{transform:none;opacity:1}}
+#cnt{position:absolute;right:18px;top:18px;display:flex;gap:8px;align-items:center}#cnt span{background:var(--panel);border-radius:99px;padding:8px 16px 8px 11px;display:flex;gap:8px;align-items:center;font-weight:500;font-size:17px;min-height:44px}
+#cnt svg{width:24px;height:24px}#gear{pointer-events:auto;background:var(--panel);width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+.mk{position:absolute;left:0;top:0;width:0;height:0}.mk::before{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;background:var(--sun);border:3px solid #fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);box-shadow:0 2px 8px #0006}.mk b{position:absolute;top:13px;left:-40px;width:80px;text-align:center;font-weight:500;font-size:14px;text-shadow:0 1px 4px #000c,0 0 2px #000}
+#pr{position:absolute;left:0;top:0;width:0;height:0;pointer-events:auto;cursor:pointer}#pr>span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:var(--panel);border-radius:99px;padding:6px 16px 6px 7px;display:flex;gap:9px;align-items:center;font-size:16px}kbd{font:500 14px/1 Mitr,sans-serif;background:#fff;color:var(--deep);border-radius:8px;padding:7px 10px;box-shadow:0 2px 0 #b9c9bd;display:inline-block}
+#keys{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;background:var(--panel);border-radius:16px;padding:11px 20px;font-size:15px;width:max-content;max-width:94vw}#keys span{display:flex;gap:7px;align-items:center}
+#toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:var(--sun);color:#3b2a00;font-weight:500;border-radius:99px;padding:9px 22px;white-space:nowrap;pointer-events:none}
+#fps{position:fixed;left:18px;bottom:16px;background:#0009;border-radius:8px;padding:3px 10px;font-size:13px;pointer-events:none}
+#dlg{position:fixed;left:50%;bottom:clamp(16px,5vh,52px);transform:translateX(-50%);width:min(760px,94vw);min-height:142px;background:#fffef6;color:#173b2a;border-radius:22px;padding:30px 28px 26px;font-size:20px;line-height:1.55;cursor:pointer;box-shadow:0 10px 34px #0005}
+#dn{position:absolute;left:24px;top:-19px;color:#fff;font-weight:500;border-radius:99px;padding:5px 20px;font-size:18px}#dlg small{position:absolute;right:20px;bottom:10px;color:#5b7a68;font-size:14px}
+dialog{border:0;border-radius:22px;background:#12402f;color:var(--ink);padding:24px 26px;width:min(620px,94vw);max-height:94dvh;overflow:auto}dialog::backdrop{background:#06201890}
+dialog h2{margin:0 0 14px;font-weight:500;font-size:25px}.r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:6px 0}.r>span{font-size:16px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto;background:#ffffff1c;min-height:40px;padding:6px 11px;font-size:15px;font-weight:400}.seg button:hover{background:#ffffff33}.seg button[aria-pressed=true]{background:var(--sun);color:#3b2a00;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--sun);height:28px}input[type=checkbox]{width:24px;height:24px;accent-color:var(--sun)}.val{display:grid;grid-template-columns:1fr 52px;gap:10px;align-items:center}
+hr{border:0;border-top:1px solid #ffffff2b;margin:12px 0}#cus{color:var(--sun);font-size:14px;margin:0 0 4px}
+#end{text-align:center}#end p{margin:0 0 14px;font-size:17px}#end dl{display:flex;justify-content:center;gap:12px;margin:0 0 16px}#end dl div{background:#ffffff17;border-radius:14px;padding:10px 18px;min-width:104px}#end dt{font-size:14px;color:#cfe8cc}#end dd{margin:0;font-weight:500;font-size:23px}#end .row{justify-content:center}
+#pad{position:fixed;right:22px;bottom:26px}#pad button{width:92px;height:92px;border-radius:50%;background:#ffd34dd9;color:#3b2a00;font-size:18px}
+#ppl{display:none;pointer-events:auto;background:var(--panel);border-radius:99px;padding:8px 15px 8px 12px;gap:8px;align-items:center;font-size:17px}#ppl svg{width:24px;height:24px}#ppl b{font-weight:500}#cnt.net>span{display:none}#cnt.net #ppl{display:flex}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}.tag,.btag{position:absolute;left:0;top:0;width:0;height:0}.tag b{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#0f3a2cc4;border-radius:99px;padding:3px 12px 3px 9px;font-weight:400;font-size:14px;line-height:1.4}.tag b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.tag i{position:absolute;bottom:18px;transform:translateX(-50%) scale(.6);opacity:0;white-space:nowrap;font-style:normal;font-weight:500;font-size:18px;background:#fffef6;color:#173b2a;border-radius:16px;padding:6px 16px;transition:.16s}.tag i.on{opacity:1;transform:translateX(-50%)}.btag{width:auto;height:auto;white-space:nowrap;border-radius:99px;padding:4px 14px;margin:-16px 0 0 -44px;font-weight:500;font-size:16px}
+#race{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--panel);border-radius:18px;padding:9px 24px 11px;display:grid;justify-items:center;text-align:center;max-width:min(440px,40vw);pointer-events:none}#race b{font-weight:400;font-size:15px;color:#cfe8cc}#race strong{font-weight:600;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}#race span{font-size:15px}
+#rkw{position:fixed;right:18px;top:76px;width:230px;pointer-events:none}#race[hidden]~#rkw{display:none}#rank div,#resl li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--panel);border-radius:10px;padding:5px 12px;margin-bottom:5px;font-size:15px}#rank b,#resl b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rank em,#resl em{font-style:normal;font-variant-numeric:tabular-nums}#rank .me,#resl .me{background:var(--sun);color:#3b2a00}#rank span,#resl span{font-weight:600}
+#cd{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:600;font-size:min(24vh,190px);line-height:1;text-shadow:0 6px 30px #0b2f24aa;pointer-events:none}#cd.pop{animation:cd .7s}@keyframes cd{0%{transform:translate(-50%,-50%) scale(1.7);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-50%)}}
+#inv{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--panel);border-radius:18px;padding:10px 12px 10px 22px;display:flex;gap:16px;align-items:center;font-size:18px;white-space:nowrap}
+#res{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,92vw);background:#12402ff2;border-radius:22px;padding:20px 24px 16px;pointer-events:none}#res h2{margin:0 0 12px;font-weight:500;font-size:24px;text-align:center}#resl{margin:0;padding:0;list-style:none}#resl li{background:#ffffff17;font-size:17px;padding:7px 14px}
+#emo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px}#emo button{background:var(--panel);font-size:15px;font-weight:400;padding:6px 13px 6px 8px;display:flex;gap:7px;align-items:center;white-space:nowrap}#emo kbd{padding:5px 8px;font-size:13px}#cnt.net~#keys{bottom:78px}
+h3{margin:0 0 8px;font-weight:500;font-size:18px}.sub{color:#cfe8cc;font-size:15px;margin:0 0 12px}.nm{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.nm b{font-weight:500;font-size:20px}#cols{display:flex;flex-wrap:wrap;gap:9px}#cols button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:3px solid #12402f}#cols button[aria-pressed=true]{outline:3px solid var(--sun)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 12px}.two>*{background:#ffffff14;border-radius:16px;padding:16px 18px;display:grid;gap:10px;align-content:space-between}.two h3,.two p{margin:0}#pin{font:500 28px/1 Mitr,sans-serif;letter-spacing:.18em;text-align:center;width:100%;border:0;border-radius:12px;padding:11px 8px;background:#fffef6;color:#173b2a}#rerr{background:#ffd9cf;color:#6b1d0c;border-radius:12px;padding:9px 16px;margin:0 0 12px}
+.hd{display:flex;justify-content:space-between;align-items:start;gap:12px}.hd h2{margin:0 0 6px}.pinr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}.pinr .sub{margin:0}#rpin{display:block;font-weight:600;font-size:48px;line-height:1.1;letter-spacing:.1em}#hostg{background:#ffffff14;border-radius:16px;padding:14px 18px 16px;margin-bottom:16px}#people{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px;max-height:34vh;overflow:auto}#people li{display:flex;gap:10px;align-items:center;background:#ffffff14;border-radius:12px;padding:6px 8px 6px 14px;min-height:46px}#people li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);flex:none}#people b{font-weight:500}#people small{color:#cfe8cc;font-size:14px;margin-right:auto}#people button{min-height:36px;padding:5px 14px;font-size:14px}
+@media(max-width:900px){#emo button{font-size:0;gap:0;padding:6px}#emo kbd{font-size:15px}#rkw{width:170px}#race span{display:none}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.r{grid-template-columns:1fr;gap:4px}#quest b{font-size:16px}#cnt span{font-size:14px;padding:6px 10px}#dlg{font-size:17px}#end dl{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#quest.pop{animation:none}}
+</style></head><body>
+<div id="root"></div>
+<canvas id="c" tabindex="0" aria-label="โลกในเกม Greenie ตะลุยเกาะ"></canvas>
+<div id="load"><b>กำลังปลูกป่า…</b><i><span id="bar"></span></i><span id="err"></span></div>
+<main id="title" hidden><a id="back" href="/games/">← เกมทั้งหมด</a><h1>Greenie<br>ตะลุยเกาะ</h1><p>ป่าทางเหนือของเกาะเหี่ยวเฉาเพราะควัน พา Greenie ไปหาเมล็ดพันธุ์ แล้วปลูกป่ากลับคืนมา</p>
+<div class="row"><button class="go" id="cont" hidden>เล่นต่อ</button><button class="go" id="new">เริ่มเล่น</button><button class="alt" id="tfr">เล่นกับเพื่อน</button><button class="alt" id="tset">ตั้งค่า</button></div><p id="pcnote" hidden style="font-size:15px">เกมนี้ออกแบบให้เล่นบนคอมพิวเตอร์ บนมือถือเล่นได้เบื้องต้น</p></main>
+<div id="hud" hidden><div id="quest"><b id="qt"></b><span id="qd"></span></div>
+<div id="cnt"><span title="เมล็ดพันธุ์"><svg viewBox="0 0 24 24"><path fill="#d99a4e" d="M12 21c-4 0-6-3.200-6-7h12c0 3.800-2 7-6 7z"/><path fill="#8a5d3b" d="M5 14c0-4 3-6 7-6s7 2 7 6z"/><path fill="#a6e06a" d="M12 8c0-4 3-6 7-6 0 4-3 6-7 6zM12 8C12 5 9.500 3.500 6 3.500 6 6.500 8.500 8 12 8z"/></svg><b id="ns" style="font-weight:500"></b></span><span title="ใบไม้ทอง"><svg viewBox="0 0 24 24"><path fill="#ffcf3f" d="M4 20C2 9 9 3 21 3c0 12-6 19-15 16.500L4 22z"/><path stroke="#b98a10" stroke-width="1.500" fill="none" d="M5 20 16 8"/></svg><b id="ng" style="font-weight:500"></b></span><button id="ppl" aria-label="รายชื่อในห้อง"><svg viewBox="0 0 24 24"><path fill="#fff" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c0-4 3-6.500 7-6.500s7 2.500 7 6.500zM16.500 11a3.500 3.500 0 1 0-1-6.800A6 6 0 0 1 14.600 10.500c.6.300 1.200.500 1.900.500zM18 20h4c0-3.500-2-5.800-5-6.300 1 1.500 1 4 1 6.300z"/></svg><b id="pcn"></b></button><button id="gear" aria-label="เมนูและตั้งค่า"><svg viewBox="0 0 24 24"><path fill="#fff" d="M4 6h16v2.400H4zM4 10.800h16v2.400H4zM4 15.600h16V18H4z"/></svg></button></div>
+<div class="mk" id="mk0" hidden><b></b></div><div class="mk" id="mk1" hidden><b></b></div><div id="pr" hidden><span><kbd>E</kbd><b id="prt" style="font-weight:400"></b></span></div>
+<div id="keys" hidden><span><kbd>W A S D</kbd>เดิน</span><span><kbd>เมาส์</kbd>หมุนกล้อง</span><span><kbd>Space</kbd>กระโดด</span><span><kbd>Shift</kbd>วิ่งเร็ว</span><span><kbd>E</kbd>คุย</span><span><kbd>Esc</kbd>เมนู</span></div></div>
+<div id="tags" hidden></div>
+<div id="race" hidden><b id="rn"></b><strong id="rtm"></strong><span id="rh"></span></div><div id="rkw"><div id="rank"></div></div><div id="cd" hidden></div>
+<div id="inv" hidden><span id="invt"></span><button class="go" id="invy"><kbd>J</kbd> เข้าร่วม (<span id="invn"></span>)</button></div>
+<div id="res" hidden><h2 id="rest"></h2><ol id="resl"></ol></div><div id="emo" hidden></div>
+<div id="pad" hidden><button id="bj">กระโดด</button></div>
+<div id="toast" role="status" hidden></div><div id="fps" hidden></div>
+<div id="dlg" hidden><span id="dn"></span><span id="dt"></span><small>กด E หรือคลิกเพื่ออ่านต่อ</small></div>
+<dialog id="menu"><h2>เมนูและตั้งค่า</h2><div class="r"><span>คุณภาพกราฟิก</span><div class="seg" id="sP"></div></div><p id="cus" hidden>กำลังใช้ค่าที่ปรับเอง</p><div id="rows"></div>
+<div class="r"><label for="res">ความละเอียดภาพ</label><div class="val"><input type="range" id="res" min="50" max="100" step="5"><span id="resv"></span></div></div><div class="r"><span>จำกัดเฟรมต่อวินาที</span><div class="seg" id="sF"></div></div><div class="r"><label for="shw">แสดง FPS</label><div><input type="checkbox" id="shw"></div></div><hr>
+<div class="r"><label for="vol">เสียง</label><input type="range" id="vol" min="0" max="100"></div><div class="r"><label for="sens">ความไวเมาส์</label><input type="range" id="sens" min="30" max="250"></div><div class="r"><label for="inv">กลับแกนขึ้นลง</label><div><input type="checkbox" id="inv"></div></div><hr>
+<div class="row"><button class="go" id="resume">เล่นต่อ</button><button class="alt" id="home">กลับหมู่บ้าน</button><button class="alt" id="again">เริ่มเกมใหม่</button><button class="alt" id="quit">ออกไปหน้าแรก</button></div></dialog>
+<dialog id="rm"><div class="hd"><h2>เล่นกับเพื่อน</h2><button type="button" class="alt" id="rclose">ปิด</button></div><p class="sub">เดินเล่นด้วยกันบนเกาะ และแข่งมินิเกม 3 แบบ ห้องละไม่เกิน 20 คน</p>
+<div class="r"><span>ชื่อในห้อง</span><div class="nm"><b id="nmv"></b><button type="button" class="alt" id="rer">สุ่มใหม่</button></div></div><div class="r"><span>สีผ้าพันคอ</span><div id="cols"></div></div><hr>
+<div class="two"><div><h3>เปิดห้องใหม่</h3><p>ได้ PIN 6 หลักไว้บอกเพื่อน</p><button type="button" class="go" id="mk">สร้างห้อง</button></div><form id="jf" autocomplete="off"><h3>เข้าห้องเพื่อน</h3><label for="pin">ใส่ PIN 6 หลัก</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="000000"><button class="go" id="jgo">เข้าห้อง</button></form></div>
+<p id="rerr" role="alert" hidden></p><p class="sub" style="margin:0">ไม่มีช่องแชต คุยกันด้วยท่าทางและคำสำเร็จรูป</p></dialog>
+<dialog id="rl"><div class="pinr"><div><span class="sub">PIN ห้องนี้</span><strong id="rpin"></strong></div><button type="button" class="alt" id="copy">คัดลอก PIN</button></div>
+<div id="hostg"><h3>เรียกทุกคนมาแข่ง</h3><div class="row" id="gb"></div></div><h3>ในห้อง <span id="rcount"></span></h3><ul id="people"></ul><div class="row"><button type="button" class="go" id="rlc">เล่นต่อ</button><button type="button" class="alt" id="bye">ออกจากห้อง</button></div></dialog>
+<dialog id="end"><h2>ป่ากลับมาเขียวแล้ว</h2><p>Greenie ปลูกต้นไม้คืนป่าครบ 6 ต้น<br>ต้นไม้ยืนต้น 6 ต้นดูดซับคาร์บอนไดออกไซด์ได้ราว 57 กิโลกรัมต่อปี<br><small>คิดจาก 9.5 กิโลกรัมต่อต้นต่อปี ข้อมูล อบก.</small></p><dl><div><dt>ต้นไม้ที่ปลูก</dt><dd>6</dd></div><div><dt>ใบไม้ทอง</dt><dd id="eg"></dd></div><div><dt>เวลาที่เล่น</dt><dd id="et"></dd></div></dl><p>ต้นแบบจบตรงนี้ เดินสำรวจต่อได้เลย</p><div class="row"><button class="go" id="eplay">เดินเล่นต่อ</button><button class="alt" id="enew">เริ่มใหม่</button></div></dialog>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script>
+// เซิร์ฟเวอร์ห้อง PIN (โฟลเดอร์ worker-world) — ปุ่ม "เล่นกับเพื่อน" จะขึ้นเมื่อเซิร์ฟเวอร์ตอบแล้วเท่านั้น
+window.GREENIE_WORLD_API='https://greenie-world.webmaster-af3.workers.dev';
+{const b=document.getElementById('tfr');b.hidden=true;fetch(window.GREENIE_WORLD_API+'/world/health').then(r=>{if(r.ok)b.hidden=false}).catch(()=>{})}
+</script>
+<script type="module">document.getElementById('root')?.remove();import('./js/game.js').catch(e=>{console.error(e);document.getElementById('err').textContent='เปิดเกมไม่ได้บนเครื่องนี้ ลองใช้ Chrome หรือ Edge รุ่นล่าสุดบนคอมพิวเตอร์'})</script>
+</body></html>

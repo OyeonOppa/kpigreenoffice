@@ -154,7 +154,7 @@ export function standaloneIntro(page: SeoPage): string {
   const list = (tag: 'ul' | 'ol', items: string[]) => `<${tag} style="margin:.5em 0 1em;padding-left:1.4em;list-style:${tag === 'ol' ? 'decimal' : 'disc'}">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</${tag}>`
   const links = (page.related ?? []).map(pageByPath).filter((p): p is SeoPage => Boolean(p))
   return `<main style="box-sizing:border-box;height:100%;overflow:auto;padding:24px;font-size:17px;line-height:1.6"><div style="max-width:640px;margin:0 auto;padding:24px;border-radius:24px;background:#fffdf5">
-<h1 style="font-size:1.6em;font-weight:700;line-height:1.3">เกมแยกขยะออนไลน์ ${esc(page.name)}</h1>
+<h1 style="font-size:1.6em;font-weight:700;line-height:1.3">${esc(page.introHeading ?? `เกมแยกขยะออนไลน์ ${page.name}`)}</h1>
 <p>กำลังโหลดเกม…</p>
 <p>${esc(guide.summary)}</p>
 ${list('ul', guide.facts)}<h2 style="font-weight:700">วิธีเล่น</h2>

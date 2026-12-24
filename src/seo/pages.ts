@@ -62,6 +62,8 @@ export interface SeoPage {
   guide?: GameGuide
   /** หน้านี้มี index.html ของตัวเองใน public/ (เกมที่ build แยก) — ตอน build เติมแค่ <head> กับข้อความแนะนำ */
   standalone?: boolean
+  /** หัวข้อบนข้อความแนะนำของหน้า standalone ถ้าไม่ใช่เกมแยกขยะ */
+  introHeading?: string
   /** ชนิดข้อมูลโครงสร้างของหน้า kind = 'org' */
   schemaType?: 'AboutPage' | 'WebPage'
 }
@@ -743,7 +745,32 @@ const ALL_PAGES: SeoPage[] = [
     },
   },
   {
+    path: '/games/greenie-world/',
+    kind: 'game',
+    standalone: true,
+    introHeading: 'เกมผจญภัย 3D Greenie ตะลุยเกาะ',
+    name: 'Greenie ตะลุยเกาะ',
+    image: '/images/mascot-greenie.webp',
+    title: 'Greenie ตะลุยเกาะ เกมผจญภัย 3D ปลูกป่า เล่นฟรีบนเว็บ | Low Carbon KPI',
+    description:
+      'เกมผจญภัย 3 มิติกับน้อง Greenie วิ่ง กระโดด ร่อนใบไม้ หาเมล็ดพันธุ์ปลูกป่าคืนให้เกาะ สร้างห้อง PIN ชวนเพื่อนแข่งมินิเกมได้ ไม่ต้องสมัครสมาชิก',
+    updated: '2026-12-24',
+    related: ['/greenie/', '/games/greenie-island/', '/games/greenie-run/', '/games/'],
+    guide: {
+      summary: 'เกมสำรวจโลกเปิด (ต้นแบบ) ป่าทางเหนือของเกาะเหี่ยวเฉาเพราะควัน พา Greenie ไปหาเมล็ดพันธุ์แล้วปลูกป่ากลับคืนมา',
+      facts: ['ออกแบบให้เล่นบนคอมพิวเตอร์ บนมือถือเล่นได้เบื้องต้น', 'ปรับกราฟิกได้ Low Medium High Ultra หรือให้เกมเลือกเอง', 'เล่นฟรีบนเว็บ ไม่ต้องสมัครสมาชิก'],
+      steps: [
+        'กด W A S D เพื่อเดิน ใช้เมาส์หมุนกล้อง กด Shift เพื่อวิ่งเร็ว',
+        'กด Space เพื่อกระโดด เมื่อได้ใบไม้ร่อนแล้ว กด Space ค้างกลางอากาศเพื่อร่อน',
+        'กด E เพื่อคุยกับชาวเกาะ และทำตามภารกิจที่มุมจอ',
+        'เล่นกับเพื่อน: สร้างห้องแล้วส่ง PIN 6 หลักให้เพื่อน ห้องละไม่เกิน 20 คน มีมินิเกมวิ่งลอดซุ้ม ร่อนลอดห่วง และเก็บขยะลงถัง',
+      ],
+      learn: ['ต้นไม้ช่วยดูดซับคาร์บอนไดออกไซด์ได้อย่างไร', 'ขยะแต่ละชนิดควรทิ้งถังสีอะไร'],
+    },
+  },
+  {
     path: '/games/greenie-fight/',
+    introHeading: 'เกมต่อสู้ Greenie Fight',
     kind: 'game',
     standalone: true,
     name: 'Greenie Fight',

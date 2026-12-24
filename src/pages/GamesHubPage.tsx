@@ -33,6 +33,10 @@ const LOOK: Record<string, { img: string; alt: string; who: string; sky: string;
     img: 'fight', alt: 'น้อง Greenie สวมนวมต่อยตัวป่วนถุงขยะ', who: 'เล่นคนเดียว · เกมต่อสู้',
     sky: 'bg-gradient-to-b from-orange-300 to-orange-100', btn: 'bg-orange-600 text-white shadow-[0_6px_0_var(--color-orange-900)]',
   },
+  'greenie-world': {
+    img: 'world', alt: 'น้อง Greenie ร่อนใต้ใบไม้กลางก้อนเมฆ', who: 'ผจญภัย 3D · เล่นบนคอม',
+    sky: 'bg-gradient-to-b from-teal-300 to-teal-100', btn: 'bg-teal-600 text-white shadow-[0_6px_0_var(--color-teal-900)]',
+  },
 }
 
 const BUTTON_BASE = 'inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold'

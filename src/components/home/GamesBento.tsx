@@ -43,6 +43,12 @@ const SCENE: Record<string, { img: string; w: number; h: number; says: string; b
     // แฉกแรงปะทะ
     decor: 'bg-[repeating-conic-gradient(from_0deg_at_55%_38%,rgb(255_255_255/0.5)_0deg_6deg,transparent_6deg_24deg)] [mask-image:radial-gradient(circle_at_55%_38%,black,transparent_55%)]',
   },
+  'greenie-world': {
+    img: 'world', w: 874, h: 720, says: 'ไปสำรวจเกาะกัน!',
+    bg: 'bg-gradient-to-b from-teal-300 to-teal-50', ink: 'text-teal-950', btn: 'bg-teal-950 text-white', chip: 'bg-white/70 text-teal-950',
+    // สายลมโค้งใต้ปีกใบไม้
+    decor: 'bg-[repeating-radial-gradient(circle_at_50%_120%,rgb(255_255_255/0.55)_0_3px,transparent_3px_34px)] [mask-image:linear-gradient(0deg,black,transparent_60%)]',
+  },
   calculator: {
     img: 'calc', w: 815, h: 720, says: 'ลองคิดดูไหม?',
     bg: 'bg-gradient-to-b from-emerald-700 to-emerald-950', ink: 'text-white', btn: 'bg-lime text-night', chip: 'bg-white/15 text-white',
