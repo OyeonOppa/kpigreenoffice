@@ -56,6 +56,9 @@ function clean(patch: unknown): Presence {
   if (nums(p.s, 8)) o.s = p.s // ตำแหน่ง ทิศ ท่า
   if (nums(p.e, 2)) o.e = p.e // อีโมต
   if (nums(p.p, 4)) o.p = p.p // คะแนนในการแข่ง
+  if (nums(p.h, 2)) o.h = p.h // ฝั่งและตัวละครที่เลือกในศึกชิงเกาะ
+  // ชื่อที่พิมพ์เอง เก็บเป็นรหัสตัวอักษร รับเฉพาะ ASCII และภาษาไทย ใช้ได้เฉพาะห้อง PIN
+  if (nums(p.m, 12) && (p.m as number[]).every((c) => Number.isInteger(c) && ((c >= 32 && c < 127) || (c >= 0x0e01 && c <= 0x0e59)))) o.m = p.m
   if (p.r === null) o.r = null
   else if (nums(p.r, 7)) o.r = p.r // เปิดการแข่ง
   return o
@@ -227,6 +230,7 @@ export class WorldRoom extends DurableObject<Env> {
       return
     }
     const patch = clean(msg.p)
+    if (info.o) delete patch.m // โหมดออนไลน์ใช้ชื่อสำเร็จรูปเท่านั้น
     if (info.o && Array.isArray(patch.r)) patch.r = patch.r.map((v, i) => (i === 4 ? 0 : v)) // ไม่มีการเรียกทุกคนมาแข่ง
     if (!Object.keys(patch).length) return
     Object.assign(info.p, patch)

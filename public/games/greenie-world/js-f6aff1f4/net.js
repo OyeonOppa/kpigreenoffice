@@ -5,7 +5,7 @@
 export const MAX=20;
 const fin=v=>typeof v==='number'&&Number.isFinite(v),arr=(v,n)=>Array.isArray(v)&&v.length<=n&&v.every(fin)?v:null;
 /** กรองข้อมูลจากคนอื่นก่อนใช้ทุกครั้ง */
-function clean(p){const o={};if(!p||typeof p!=='object')return o;if(fin(p.n))o.n=Math.abs(p.n|0)%1000;if(fin(p.c))o.c=Math.abs(p.c|0)%16;if(p.z!==undefined)o.z=p.z?1:0;for(const[k,n]of[['s',8],['e',2],['p',4]]){const a=arr(p[k],n);if(a)o[k]=a}if(p.r===null)o.r=null;else{const a=arr(p.r,7);if(a)o.r=a}if(fin(p.t))o.t=p.t;if(Array.isArray(p.k))o.k=p.k.filter(x=>typeof x==='string').slice(0,40);return o}
+function clean(p){const o={};if(!p||typeof p!=='object')return o;if(fin(p.n))o.n=Math.abs(p.n|0)%1000;if(fin(p.c))o.c=Math.abs(p.c|0)%16;if(p.z!==undefined)o.z=p.z?1:0;for(const[k,n]of[['s',8],['e',2],['p',4]]){const a=arr(p[k],n);if(a)o[k]=a}{const h=arr(p.h,2);if(h)o.h=h;const m=arr(p.m,12);if(m)o.m=m}if(p.r===null)o.r=null;else{const a=arr(p.r,7);if(a)o.r=a}if(fin(p.t))o.t=p.t;if(Array.isArray(p.k))o.k=p.k.filter(x=>typeof x==='string').slice(0,40);return o}
 class Session{
  constructor(pin){this.pin=pin;this.id='';this.peers=new Map;this.over=null}
  get size(){return this.peers.size}
