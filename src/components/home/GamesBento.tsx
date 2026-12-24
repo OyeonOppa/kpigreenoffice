@@ -19,6 +19,12 @@ const TONE: Record<string, { bg: string; ink: string; chip: string }> = {
 // Greenie เป็นคาแรคเตอร์หลักของโครงการ — แต่ละเกมมีท่า ฉาก และคำพูดของตัวเอง
 // ภาพเรนเดอร์จากโมเดล 3 มิติ (public/images/greenie-card-*.webp)
 const SCENE: Record<string, { img: string; w: number; h: number; says: string; bg: string; ink: string; btn: string; chip: string; decor: string }> = {
+  live: {
+    img: 'live', w: 1064, h: 720, says: 'มาแข่งกัน!',
+    bg: 'bg-gradient-to-b from-violet-300 to-violet-50', ink: 'text-violet-950', btn: 'bg-violet-950 text-white', chip: 'bg-white/70 text-violet-950',
+    // ไฟเวที
+    decor: 'bg-[conic-gradient(from_150deg_at_50%_-10%,transparent_0deg,rgb(255_255_255/0.6)_14deg,transparent_28deg,transparent_34deg,rgb(255_255_255/0.45)_48deg,transparent_62deg)]',
+  },
   'lowcarbon-game': {
     img: 'sort', w: 677, h: 720, says: 'ขวดนี้ถังไหน?',
     bg: 'bg-gradient-to-b from-amber-200 to-amber-50', ink: 'text-amber-950', btn: 'bg-amber-950 text-white', chip: 'bg-amber-900/10 text-amber-950',
@@ -43,12 +49,6 @@ const SCENE: Record<string, { img: string; w: number; h: number; says: string; b
     // แฉกแรงปะทะ
     decor: 'bg-[repeating-conic-gradient(from_0deg_at_55%_38%,rgb(255_255_255/0.5)_0deg_6deg,transparent_6deg_24deg)] [mask-image:radial-gradient(circle_at_55%_38%,black,transparent_55%)]',
   },
-  'greenie-world': {
-    img: 'world', w: 874, h: 720, says: 'ไปสำรวจเกาะกัน!',
-    bg: 'bg-gradient-to-b from-teal-300 to-teal-50', ink: 'text-teal-950', btn: 'bg-teal-950 text-white', chip: 'bg-white/70 text-teal-950',
-    // สายลมโค้งใต้ปีกใบไม้
-    decor: 'bg-[repeating-radial-gradient(circle_at_50%_120%,rgb(255_255_255/0.55)_0_3px,transparent_3px_34px)] [mask-image:linear-gradient(0deg,black,transparent_60%)]',
-  },
   calculator: {
     img: 'calc', w: 815, h: 720, says: 'ลองคิดดูไหม?',
     bg: 'bg-gradient-to-b from-emerald-700 to-emerald-950', ink: 'text-white', btn: 'bg-lime text-night', chip: 'bg-white/15 text-white',
@@ -57,14 +57,17 @@ const SCENE: Record<string, { img: string; w: number; h: number; says: string; b
   },
 }
 
+// เกมที่ชูเป็นการ์ดใหญ่บนหน้าแรก (ฉากใน FeaturedStage ทำไว้สำหรับเกมนี้)
+const FEATURED = 'greenie-world'
+
 /**
- * เกมบนหน้าแรก — เกมแข่งสดเป็นเวทีกว้างด้านบน เกมอื่นเป็นการ์ดฉากเรียงกันด้านล่าง
+ * เกมบนหน้าแรก — เกมชูโรง (FEATURED) เป็นเวทีกว้างด้านบน เกมอื่นเป็นการ์ดฉากเรียงกันด้านล่าง
  * เกมที่ยังไม่มีฉากใน SCENE ใช้การ์ดสีธรรมดา
  */
 export default function GamesBento() {
   const items = GAMES_PROMO.items.filter((g) => !('home' in g && g.home === false) && !isHidden(g.href))
-  const live = items.find((g) => g.id === 'live')
-  const rest = items.filter((g) => g !== live)
+  const featured = items.find((g) => g.id === FEATURED)
+  const rest = items.filter((g) => g !== featured)
 
   return (
     <section id="games" className="bg-canvas px-6 py-24 md:py-32 scroll-mt-20">
@@ -91,7 +94,7 @@ export default function GamesBento() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-          {live && <LiveStage game={live} />}
+          {featured && <FeaturedStage game={featured} />}
           {rest.map((g, i) => (
             <Reveal key={g.id} delay={0.05 * i} className={i === rest.length - 1 ? lastSpan(rest.length) : ''}>
               {SCENE[g.id] ? <SceneCard game={g} /> : <GameCard game={g} />}
@@ -121,54 +124,47 @@ function Tags({ tags, className }: { tags: readonly string[]; className: string 
   )
 }
 
-function LiveStage({ game }: { game: Game }) {
+function FeaturedStage({ game }: { game: Game }) {
   return (
     <Reveal className="md:col-span-2 lg:col-span-3">
-      <div className="group relative overflow-hidden rounded-[2rem] bg-night text-white grid lg:grid-cols-[1fr_1.1fr] lg:items-center">
-        {/* ไฟสปอตไลต์ส่องเวที */}
-        <div className="absolute inset-0 bg-[conic-gradient(from_160deg_at_75%_-10%,transparent_0deg,oklch(89%_0.18_128/0.28)_14deg,transparent_30deg,transparent_38deg,oklch(89%_0.18_128/0.18)_50deg,transparent_66deg)]" aria-hidden />
+      <a href={game.href} className="group relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-teal-950 via-teal-800 to-sky-600 text-white grid lg:grid-cols-[1.1fr_1fr] lg:items-center">
+        {/* สายลมโค้งใต้ปีกใบไม้ */}
+        <div className="absolute inset-0 bg-[repeating-radial-gradient(circle_at_75%_130%,rgb(255_255_255/0.12)_0_3px,transparent_3px_40px)]" aria-hidden />
         <div className="relative p-7 md:p-10 lg:pr-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-lime text-night px-3 py-1 text-xs font-semibold">
-              <span className="h-1.5 w-1.5 rounded-full bg-night animate-pulse" aria-hidden />
-              LIVE
-            </span>
-            <Tags tags={game.tags} className="bg-white/10 text-white/85" />
+            <span className="rounded-full bg-lime text-night px-3 py-1 text-xs font-semibold">เกมใหม่</span>
+            <Tags tags={game.tags} className="bg-white/15 text-white/90" />
           </div>
           <h3 className="font-display font-semibold text-3xl sm:text-4xl md:text-6xl tracking-tight leading-[1.15] mt-6">{game.title}</h3>
-          <p className="text-white/70 text-base md:text-lg leading-relaxed max-w-lg mt-4">{game.description}</p>
-          <div className="flex flex-wrap gap-3 mt-8">
-            <a href={game.href} className="inline-flex items-center gap-2 rounded-full bg-lime text-night px-6 py-3.5 font-semibold hover:brightness-105 transition">
-              {game.cta}
-              <ArrowRight size={17} />
-            </a>
-            {'hostHref' in game && (
-              <a href={game.hostHref} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 font-medium text-white/90 hover:bg-white/10 transition">
-                <MonitorPlay size={17} />
-                {game.hostCta}
-              </a>
-            )}
+          <p className="text-white/80 text-base md:text-lg leading-relaxed max-w-lg mt-4">{game.description}</p>
+          <span className="inline-flex items-center gap-2 rounded-full bg-lime text-night px-6 py-3.5 font-semibold mt-8 group-hover:brightness-105 transition">
+            {game.cta}
+            <ArrowRight size={17} />
+          </span>
+        </div>
+        <div className="relative px-4 pt-2 pb-8 md:px-8 lg:py-8">
+          <div className="mascot-hop">
+            <img
+              src="/images/greenie-card-world.webp"
+              alt="น้อง Greenie ร่อนอยู่บนฟ้าด้วยใบไม้"
+              width={874}
+              height={720}
+              loading="lazy"
+              className="mascot-float mx-auto h-64 md:h-96 w-auto max-w-full object-contain drop-shadow-2xl"
+            />
           </div>
         </div>
-        <div className="relative px-4 pt-2 pb-6 md:px-8 lg:py-8">
-          <img
-            src="/images/greenie-card-live.webp"
-            alt="น้อง Greenie กระโดดเชียร์อยู่กลางถังขยะ 4 สี"
-            width={1064}
-            height={720}
-            loading="lazy"
-            className="mx-auto w-full max-w-2xl transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        </div>
-      </div>
+      </a>
     </Reveal>
   )
 }
 
 function SceneCard({ game }: { game: Game }) {
   const s = SCENE[game.id]
+  const host = 'hostHref' in game ? game : null
+  const Card = host ? 'div' : 'a'
   return (
-    <a href={game.href} className={`group relative h-full overflow-hidden rounded-[2rem] ${s.bg} ${s.ink} p-7 flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1`}>
+    <Card href={host ? undefined : game.href} className={`group relative h-full overflow-hidden rounded-[2rem] ${s.bg} ${s.ink} p-7 flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1`}>
       <div className={`absolute inset-0 ${s.decor}`} aria-hidden />
       <div className="relative self-stretch flex justify-center">
         <Tags tags={game.tags} className={s.chip} />
@@ -196,11 +192,24 @@ function SceneCard({ game }: { game: Game }) {
         ))}
       </h3>
       <p className="relative text-sm leading-relaxed mt-2 mb-5 opacity-80">{game.description}</p>
-      <span className={`relative mt-auto inline-flex items-center gap-1 rounded-full px-6 py-3 text-sm font-semibold ${s.btn}`}>
-        {game.cta}
-        <ArrowUpRight size={16} />
-      </span>
-    </a>
+      {host ? (
+        <div className="relative mt-auto flex flex-col items-center gap-2">
+          <a href={game.href} className={`inline-flex items-center gap-1 rounded-full px-6 py-3 text-sm font-semibold after:absolute after:-inset-[100vmax] ${s.btn}`}>
+            {game.cta}
+            <ArrowUpRight size={16} />
+          </a>
+          <a href={host.hostHref} className="relative z-10 inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4 opacity-80 hover:opacity-100">
+            <MonitorPlay size={15} />
+            {host.hostCta}
+          </a>
+        </div>
+      ) : (
+        <span className={`relative mt-auto inline-flex items-center gap-1 rounded-full px-6 py-3 text-sm font-semibold ${s.btn}`}>
+          {game.cta}
+          <ArrowUpRight size={16} />
+        </span>
+      )}
+    </Card>
   )
 }
 
