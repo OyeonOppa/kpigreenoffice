@@ -76,18 +76,32 @@ export default function LiveHostPage() {
   if (!user || !pin || !room) {
     return (
       <LiveShell>
-        <div className="max-w-md mx-auto pt-10 pop-card p-7 text-center">
-          <h1 className="font-display text-2xl text-ink mb-2">สร้างห้องแข่ง</h1>
-          <p className="text-ink/70 text-sm mb-6">
-            ระบบจะสุ่มคำถาม {LIVE_CONFIG.totalRounds} ข้อ แล้วออก PIN ให้ผู้เล่นเข้าห้อง
-          </p>
+        <img src="/images/greenie-card-live.webp" alt="" className="mx-auto h-40 sm:h-[min(15rem,30dvh)] w-auto object-contain -mb-6 relative z-10" />
+        <div className="max-w-xl mx-auto pop-card p-7 sm:p-9 text-center">
+          <h1 className="font-display text-3xl sm:text-4xl text-ink mb-1">เปิดห้องแข่งแยกขยะ</h1>
+          <p className="text-ink/70 mb-6">เปิดหน้านี้บนจอใหญ่ที่ทุกคนเห็น</p>
+          <ol className="grid gap-3 sm:grid-cols-3 text-left sm:text-center mb-7">
+            {[
+              ['กดสร้างห้อง', 'ได้ PIN และ QR บนจอ'],
+              ['ให้เพื่อนสแกน', 'เล่นบนมือถือของตัวเอง'],
+              ['กดเริ่มเกม', `${LIVE_CONFIG.totalRounds} ข้อ ข้อละ ${LIVE_CONFIG.answerMs / 1000} วินาที`],
+            ].map(([title, detail], i) => (
+              <li key={title} className="flex sm:flex-col items-center gap-3 sm:gap-1.5 rounded-2xl bg-accent/10 p-3.5">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-accent text-white font-semibold">{i + 1}</span>
+                <span>
+                  <span className="block text-ink font-medium">{title}</span>
+                  <span className="block text-ink/70 text-sm">{detail}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
           <button
             type="button"
             onClick={async () => {
               setHostPin(await backend.createRoom())
               track('live_room_create')
             }}
-            className="pop-btn bg-accent text-white w-full py-3 font-medium"
+            className="pop-btn bg-accent text-white w-full py-4 text-xl font-semibold"
           >
             สร้างห้องใหม่
           </button>

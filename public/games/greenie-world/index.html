@@ -77,6 +77,47 @@ h3{margin:0 0 8px;font-weight:500;font-size:18px}.sub{color:#cfe8cc;font-size:15
 .info{display:grid;gap:3px;text-align:center;padding:6px 6px 10px;background:#00000030;flex:1;align-content:space-between}.info b{font-weight:500;font-size:17px;line-height:1.3}.info small{font-size:13px;line-height:1.35;color:#eef7ea}.info button{margin-top:4px;min-height:38px;padding:5px 8px;font-size:15px}
 .mychar{display:flex;gap:14px;align-items:center;border-radius:18px;padding:8px 16px}.mychar img{width:150px;height:175px;flex:none}.mychar b{display:block;font-weight:500;font-size:22px}.mychar small{display:block;font-size:14px;color:#eef7ea}.mychar .row{margin-top:10px;gap:8px}.mychar button{min-height:36px;padding:4px 14px;font-size:14px}
 @media(max-width:560px){.chars{grid-template-columns:1fr}.char{flex-direction:row;align-items:stretch}.pic{width:128px;flex:none;aspect-ratio:6/7}.info{text-align:left;align-content:center}.sides{gap:8px}.sidecard b{font-size:18px}.mychar img{width:110px;height:128px}}
+#rm:not(.pub) #pubbox{display:none}#pubbox{margin:0 0 14px}#pubbox button{width:100%}
+#cine{position:fixed;inset:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:14px;padding:0 20px calc(9vh - 26px);background:linear-gradient(transparent 58%,#04170fd9 88%)}#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#04120c}#cine::before{top:0}#cine::after{bottom:0;height:3vh}
+#cine-t{margin:0;max-width:880px;text-wrap:balance;text-align:center;font-size:clamp(19px,3vw,28px);line-height:1.5;text-shadow:0 2px 12px #000}#cine-t.in{animation:cine .8s}@keyframes cine{from{opacity:0;transform:translateY(10px)}}#cine .row{position:relative;z-index:1;justify-content:center;margin:0}
+#tut{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(440px,92vw);background:var(--panel);border:2px solid var(--sun);border-radius:18px;padding:12px 20px 14px;display:grid;justify-items:center;text-align:center;gap:2px}#tut small{color:var(--sun);font-size:13px}#tut b{font-weight:500;font-size:21px}#tut span{font-size:16px;color:#e3f2df}#tut button{margin-top:8px;min-height:34px;padding:4px 14px;font-size:13px}#tut.ok{border-color:#a6e06a;background:#1f6b3f}#tut.ok b::after{content:" ✓"}#tut[hidden]{display:none}#cine[hidden]{display:none}
+#help ol{padding-left:22px}#menu .row{gap:10px}#menu .row button{flex:1 0 auto;padding-inline:14px}
+@media(pointer:coarse){#tut{bottom:auto;top:134px;width:min(340px,86vw);padding:8px 14px 10px}#tut b{font-size:18px}#tut span{font-size:14.5px}#tut button{margin-top:4px}}
+#bt{position:fixed;left:18px;top:18px;width:250px;display:grid;gap:6px;pointer-events:none}#bt[hidden]{display:none}
+#bbar{position:relative;height:30px;background:var(--panel);border-radius:99px;overflow:hidden}#bbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7a5a9e,#b0483f)}#bbar b{position:relative;display:block;text-align:center;line-height:30px;font-weight:500;font-size:15px}
+#bpips{display:grid;gap:4px}#bpips span{border-radius:8px;padding:3px 12px;font-size:14px;border:1px solid #ffffff33}#bme{background:var(--panel);border-radius:12px;padding:6px 12px;font-size:15px}#bme em{font-style:normal;color:var(--sun);letter-spacing:3px}#bprog{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden;margin-top:5px}#bprog i{display:block;height:100%;background:var(--sun)}
+body.battle #quest,body.battle #cnt>span{display:none}body.battle #emo{display:none!important}body.battle #race{max-width:min(460px,44vw)}
+#resl li.note{display:block;font-size:14px;line-height:1.5;white-space:normal}
+#bpad{position:fixed;right:22px;bottom:134px;display:flex;gap:10px}#bpad[hidden]{display:none}#bpad button{width:70px;height:70px;border-radius:50%;background:#ffd34dd9;color:#3b2a00;font-size:17px}
+@media(max-width:700px){#bt{top:192px;left:10px;width:170px}body.battle #race{max-width:92vw;width:max-content;top:66px}body.battle #toast{top:auto;bottom:230px}}
+@media(max-width:900px){#emo button{font-size:0;gap:0;padding:6px}#emo kbd{font-size:15px}#rkw{width:170px}#race span{display:none}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.r{grid-template-columns:1fr;gap:4px}#quest b{font-size:16px}#cnt span{font-size:14px;padding:6px 10px}#dlg{font-size:17px}#end dl{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#quest.pop{animation:none}}
+/* ปุ่มบนจอมือถือ */
+#joy{display:none;position:fixed;left:max(20px,env(safe-area-inset-left));top:calc(100dvh - 152px - env(safe-area-inset-bottom));width:126px;height:126px;border-radius:50%;background:#0f3a2c66;border:3px solid #ffffff8c;pointer-events:none;place-items:center;opacity:.8}#joy i{width:54px;height:54px;border-radius:50%;background:#fffef6e0;box-shadow:0 3px 8px #0004}#joy.on{opacity:1}
+.touch #pad:not([hidden])~#joy{display:grid}body:has(#cine:not([hidden])) #pad,body:has(#cine:not([hidden])) #joy,body:has(#dlg:not([hidden])) #joy,body:has(#dlg:not([hidden])) #pad{display:none!important}
+#pad{display:flex;gap:12px;align-items:flex-end}#pad button{padding:0}#pad #ba{width:auto;min-width:84px;max-width:150px;height:64px;border-radius:32px;background:#fffef6;color:#173b2a;padding:6px 16px;margin-bottom:14px;box-shadow:0 3px 10px #0004}
+.touch #pr{pointer-events:none}.touch #pr kbd{display:none}.touch #pr>span{padding:6px 16px}
+/* จอตั้ง: ตัวนับอยู่แถวบน เป้าหมายอยู่แถวถัดไป */
+@media(max-width:620px){
+ #cnt{top:12px;right:10px;gap:6px}#cnt span{font-size:15px;padding:6px 12px 6px 9px;min-height:40px}#hfull,#gear{width:40px;height:40px;min-height:40px}
+ #quest{left:10px;top:62px;max-width:min(330px,80vw);padding:8px 14px 9px}#quest b{font-size:17px}#quest span{font-size:14px}
+ #toast{top:138px;white-space:normal;width:max-content;max-width:88vw;text-align:center;border-radius:20px}
+ #title>p:not(#pcnote){display:none}#title{justify-content:space-between;gap:10px;padding:72px 18px max(20px,env(safe-area-inset-bottom));background:linear-gradient(#0b2f2480,#0b2f2400 34%,#0b2f2400 58%,#0b2f24b3)}#title h1{font-size:clamp(40px,14vw,64px);text-align:center;margin-bottom:auto}#title>p{font-size:15.5px;text-align:center}#title .row{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:9px}#title .row #tfr{grid-column:1/-1}#title .row #tset,#title .row #tfull{min-height:42px;padding-block:8px;font-size:15px}#title .go,#title .alt{padding:12px 10px;font-size:17px}#title #pcnote{font-size:13px!important}
+}
+/* มือถือแนวนอน */
+@media(max-height:480px) and (min-width:560px){
+ #title{padding:0 max(24px,env(safe-area-inset-left)) 18px;gap:9px}#title h1{font-size:min(7vw,15vh)}#title>p{max-width:min(24em,46vw);font-size:14.5px;line-height:1.4}#title .go,#title .alt{padding:9px 18px;font-size:16px}#back{left:auto!important;right:max(14px,env(safe-area-inset-right))}
+ #quest{top:10px;left:max(12px,env(safe-area-inset-left));padding:7px 14px 8px;max-width:38vw}#quest b{font-size:16px}#quest span{font-size:13px}#cnt{top:10px;right:max(12px,env(safe-area-inset-right))}#toast{top:62px}
+ #tut{top:58px;width:auto;max-width:44vw;padding:6px 14px 8px}#tut b{font-size:16px}#tut span{font-size:13.5px}
+ #dlg{min-height:104px;padding:22px 24px 22px;font-size:17px;bottom:10px}#dn{font-size:15px}#joy{width:112px;height:112px;top:calc(100dvh - 130px)}#pad{bottom:16px}#pad button{width:84px;height:84px}#title #pcnote{display:none}
+}
+body.battle #toast{top:132px}
+@media(max-width:620px){body.battle #race{left:10px;top:10px;transform:none;padding:5px 16px 6px}body.battle #race strong{font-size:23px}body.battle #race b{font-size:13px}#bt{top:82px;left:10px;width:176px;gap:4px}#bpips span{padding:1px 11px;font-size:13px}body.battle #toast{top:auto;bottom:236px}}
+@media(max-height:480px) and (min-width:560px){#bt{top:10px;left:max(12px,env(safe-area-inset-left));width:176px;gap:3px}#bbar{height:24px}#bbar b{line-height:24px;font-size:13px}#bpips{gap:2px}#bpips span{padding:0 10px;font-size:12px}#bme{padding:2px 10px;font-size:13px}#race{top:8px;padding:4px 18px 5px}#race strong{font-size:22px}#race b{font-size:12.5px}body.battle #toast{top:72px;bottom:auto;font-size:14px;padding:6px 16px}#bpad{bottom:104px;right:16px}#bpad button{width:62px;height:62px;padding:0}#emo{bottom:8px}}
+/* จอใหญ่ */
+@media(min-width:1700px) and (min-height:850px){#quest,#cnt,#keys,#toast,#dlg,dialog,#title>*:not(#back),#race,#tut{zoom:1.22}dialog{max-height:calc(94dvh/1.22)}}
+@media(min-width:2300px) and (min-height:1200px){#quest,#cnt,#keys,#toast,#dlg,dialog,#title>*:not(#back),#race,#tut{zoom:1.6}dialog{max-height:calc(94dvh/1.6)}}
 </style></head><body>
 <div id="root"></div>
 <canvas id="c" tabindex="0" aria-label="โลกในเกม Greenie ตะลุยเกาะ"></canvas>
@@ -93,7 +134,7 @@ h3{margin:0 0 8px;font-weight:500;font-size:18px}.sub{color:#cfe8cc;font-size:15
 <div id="inv" hidden><span id="invt"></span><button class="go" id="invy"><kbd>J</kbd> เข้าร่วม (<span id="invn"></span>)</button></div>
 <div id="res" hidden><h2 id="rest"></h2><ol id="resl"></ol></div><div id="emo" hidden></div>
 <div id="bpad" hidden><button type="button" id="bthrow">ปา</button><button type="button" id="bdash">พุ่ง</button></div>
-<div id="pad" hidden><button id="bj">กระโดด</button></div>
+<div id="pad" hidden><button id="ba" hidden></button><button id="bj">กระโดด</button></div><div id="joy" aria-hidden="true"><i></i></div>
 <div id="toast" role="status" hidden></div><div id="fps" hidden></div>
 <div id="dlg" hidden><span id="dn"></span><span id="dt"></span><small>กด E หรือคลิกเพื่ออ่านต่อ</small></div>
 <dialog id="menu"><h2>เมนูและตั้งค่า</h2><div class="r" id="rfull"><span>หน้าจอ (กด F)</span><div class="seg"><button type="button" id="mfull">เต็มจอ</button></div></div><div class="r"><span>คุณภาพกราฟิก</span><div class="seg" id="sP"></div></div><p id="cus" hidden>กำลังใช้ค่าที่ปรับเอง</p><div id="rows"></div>
@@ -119,5 +160,5 @@ h3{margin:0 0 8px;font-weight:500;font-size:18px}.sub{color:#cfe8cc;font-size:15
 window.GREENIE_WORLD_API='https://greenie-world.webmaster-af3.workers.dev';
 {const b=document.getElementById('tfr');const o=document.getElementById('topen');b.hidden=true;fetch(window.GREENIE_WORLD_API+'/world/health').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;b.hidden=false;if(d.rooms>0){window.GREENIE_WORLD_ROOMS=d.rooms;o.hidden=false}}).catch(()=>{})}
 </script>
-<script type="module">document.getElementById('root')?.remove();import('./js-56c37367/game.js').catch(e=>{console.error(e);document.getElementById('err').textContent='เปิดเกมไม่ได้บนเครื่องนี้ ลองใช้ Chrome หรือ Edge รุ่นล่าสุดบนคอมพิวเตอร์'})</script>
+<script type="module">document.getElementById('root')?.remove();import('./js-cdbf3ef0/game.js').catch(e=>{console.error(e);document.getElementById('err').textContent='เปิดเกมไม่ได้บนเครื่องนี้ ลองใช้ Chrome หรือ Edge รุ่นล่าสุดบนคอมพิวเตอร์'})</script>
 </body></html>

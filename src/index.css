@@ -108,6 +108,32 @@ body {
       var(--color-canvas);
   }
 
+  /* ห้องแข่งแยกขยะ: ท้องฟ้ากับเนินหญ้า ชุดเดียวกับหน้ารวมเกม (เนินอยู่ติดขอบล่างจอ ไม่ขยับตามการเลื่อน) */
+  .live-bg {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(#8ed3f8, #d3f0fd 46%, #f3fbe4 78%);
+  }
+  .live-bg::before,
+  .live-bg::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .live-bg::before {
+    background:
+      radial-gradient(closest-side, #ffffffd9 62%, transparent) 6% 13% / 13rem 4.2rem no-repeat,
+      radial-gradient(closest-side, #ffffffcc 62%, transparent) 95% 22% / 17rem 5rem no-repeat,
+      radial-gradient(closest-side, #ffffffb3 62%, transparent) 78% 9% / 9rem 3rem no-repeat;
+  }
+  .live-bg::after {
+    background:
+      radial-gradient(ellipse 70% 100% at 18% 100%, #a6dd79 0 68%, transparent 68.4%) 0 100% / 100% 26vh no-repeat,
+      radial-gradient(ellipse 78% 100% at 88% 100%, #86cc62 0 66%, transparent 66.4%) 0 100% / 100% 21vh no-repeat;
+  }
+
   .game-bg h1,
   .game-bg h2 {
     font-weight: 600;
