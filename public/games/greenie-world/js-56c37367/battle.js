@@ -7,6 +7,7 @@ import * as T from 'three';
 import {height} from './core.js';
 import {circles,leafGeo} from './world.js';
 import {WASTE,BINS} from './story.js';
+import {CHARS} from './chars.js';
 const {PI,sin,cos,hypot,atan2,abs,min,max}=Math,TAU=PI*2,V3=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),$=i=>document.getElementById(i),now=()=>performance.now(),angd=(a,b)=>((b-a+PI)%TAU+TAU)%TAU-PI;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const MOD=1e7,clock=()=>Date.now()%MOD;
@@ -52,16 +53,23 @@ function aim(){const t=M.team,L=ST.filter(s=>s.owner!==t);if(!L.length)return nu
 let M=null,last=1;
 const net=()=>X.net();
 const since=()=>now()-M.go;
+const stat=()=>CHARS[M.team][M.char];
+// ฝั่งที่เลือกไว้: คนที่เลือกเองได้ก่อนตามลำดับเข้าห้อง ที่เหลือเติมฝั่งที่คนน้อยกว่า (ไม่เกินครึ่งห้อง)
+function split(flip){const all=[...net().peers.values()].sort((a,b)=>a.t-b.t),cap=Math.ceil(all.length/2),c=[0,0],out=new Map;
+ for(const p of all){const t=p.d.h?.[0];if((t===0||t===1)&&c[t]<cap){out.set(p.id,t);c[t]++}}
+ let i=0;for(const p of all)if(!out.has(p.id)){const t=c[0]<c[1]?0:c[1]<c[0]?1:(i+++flip)%2;out.set(p.id,t);c[t]++}
+ return out}
 const me=()=>net().peers.get(net().id);
 const peersIn=()=>[...net().peers.values()].filter(p=>p.d.p?.[0]===M.id);
-function send(){net().set({p:[M.id,M.team,M.cap,(M.carry?1:0)+(M.down?2:0)]})}
+function send(){net().set({p:[M.id,M.team,M.cap,(M.carry?1:0)+(M.down?2:0)+M.char*4]})}
 function begin(id,go,flip,owner,late){build();
- const all=[...net().peers.values()].sort((a,b)=>a.t-b.t);let team;
- if(late){const c=[0,0];for(const p of all)if(p.d.p?.[0]===id)c[p.d.p[1]?1:0]++;team=c[0]<=c[1]?0:1}else team=(max(0,all.findIndex(p=>p.id===net().id))+flip)%2;
- M={id,go,flip,owner,team,seed:id,cap:-1,events:[],carry:null,prog:0,hp:3,hurt:0,down:0,stun:0,dash:0,cdT:0,cdD:0,stock:0,right:'',goal:null,over:0,seen:new Map,mine:owner===net().id,refresh:0,dir:0};wantN=0;
+ const pick=X.pick();let team;
+ if(late){const c=[0,0];for(const p of net().peers.values())if(p.d.p?.[0]===id)c[p.d.p[1]?1:0]++;team=pick.team<2&&c[pick.team]<=c[1-pick.team]?pick.team:c[0]<=c[1]?0:1}
+ else team=split(flip).get(net().id)??0;
+ M={id,go,flip,owner,team,char:pick.char,seed:id,cap:-1,events:[],carry:null,prog:0,hp:CHARS[team][pick.char].hp,hurt:0,down:0,stun:0,dash:0,cdT:0,cdD:0,stock:0,right:'',goal:null,over:0,seen:new Map,mine:owner===net().id,refresh:0,dir:0};wantN=0;
  ST.forEach(s=>{s.owner=-1;s.at=-1});root.visible=true;X.closeDialogs();send();spawn();stock();
  $('rn').textContent=`ศึกชิงเกาะ · คุณอยู่${TEAM[team].n}`;$('race').hidden=$('bt').hidden=false;$('res').hidden=true;$('quest').hidden=true;document.body.classList.add('battle');pad(true);X.scarves();X.hud();
- toast(team?'คุณคือก๊วนคาร์บอน: เอาถังควันไปคลุมสถานี':'คุณคือฝั่งกรีนนี่: เลือกของให้ถูก แล้วเอาไปฟื้นสถานี',5)}
+ toast(`คุณคือ${stat().n}: ${team?'เอาถังควันไปคลุมสถานี':'เลือกของให้ถูก แล้วเอาไปฟื้นสถานี'}`,5)}
 function spawn(){const b=BASE[M.team],a=(net().peers.get(net().id).t%8)*.8;X.place(b.x+sin(a)*1.6,b.z+cos(a)*1.6,undefined,M.team?0:PI);X.face()}
 function start(flip){const n=net();if(!n?.isHost)return;if(n.size<2)toast('ยังไม่มีคู่แข่ง เริ่มแบบฝึกคนเดียว',4);
  const wait=6000,id=1+Math.random()*9e5|0,go=(clock()+wait)%MOD;n.set({r:[id,KIND,go,DUR,flip,clock(),0]});begin(id,now()+wait,flip,n.id,false);M.wall=go}
@@ -79,22 +87,20 @@ function target(range,cone){const n=net(),f=cm.yaw+PI;let best=null,bd=1e9;for(c
 const can=()=>M&&!M.over&&since()>0&&!M.down&&now()>M.stun;
 let eN=0;
 function fire(kind){if(!can())return;if(M.carry)return void toast('ถือของอยู่ โจมตีไม่ได้',1.4);const t=now();
- if(kind===1){if(t<M.cdT)return;M.cdT=t+900}else{if(t<M.cdD)return;M.cdD=t+3000}
- const e=target(kind===1?16:5.5,kind===1?1.0:1.2),yaw=e?e.yaw:cm.yaw+PI;pl.yaw=yaw;eN=(eN+1)%1000;
+ if(kind===1){if(t<M.cdT)return;M.cdT=t+stat().cd}else{if(t<M.cdD)return;M.cdD=t+3000}
+ const e=target(kind===1?stat().range:5.5,kind===1?1.0:1.2),yaw=e?e.yaw:cm.yaw+PI;pl.yaw=yaw;eN=(eN+1)%1000;
  const s=[+pl.p.x.toFixed(2),+pl.p.y.toFixed(2),+pl.p.z.toFixed(2),+(((yaw%TAU)+TAU)%TAU).toFixed(2),0,0,clock()];
  net().set({s,e:[(net().peers.get(net().id).d.e?.[0]??0)+1,(kind===1?1e5:2e5)+(e?e.t:0)]});
  if(kind===1){shoot(pl.p,yaw,M.team,e?()=>e.m.b.length?V3(e.m.x,e.m.y+1.1,e.m.z):null:null,null);snd.tone(M.team?240:720,0,.14,.1,'triangle',M.team?160:980);X.act('Action',1.8)}else{M.dash=t+260;M.dir=yaw;snd.tone(330,0,.2,.1,'sawtooth',600)}}
 function shoot(from,yaw,team,track,onHit){const m=new T.Mesh(ball,team?darkMat:seedMat);m.scale.setScalar(team?.34:.26);m.position.set(from.x,from.y+1.2,from.z);scene.add(m);shots.push({m,yaw,team,track,onHit,life:.9})}
 function incoming(p,code,s){if(!M||M.over||!s)return;const d=p.d.p;if(!d||d[0]!==M.id)return;const kind=code>=2e5?2:1,tt=code-kind*1e5,mineHit=tt===me()?.t&&d[1]!==M.team,from=V3(s[0],s[1],s[2]);
  if(kind===1){const who=[...net().peers.values()].find(q=>q.t===tt),m=who&&X.mates.get(who.id);shoot(from,s[3],d[1]?1:0,mineHit?()=>V3(pl.p.x,pl.p.y+1.1,pl.p.z):m?()=>V3(m.x,m.y+1.1,m.z):null,mineHit?()=>hit(from,9):null)}
- else{burst(V3(from.x,from.y+.8,from.z),14,d[1]?['#4a4350']:['#c8ff7a'],4,.2);if(mineHit&&hypot(from.x-pl.p.x,from.z-pl.p.z)<8)hit(from,15)}}
+ else{burst(V3(from.x,from.y+.8,from.z),14,d[1]?['#4a4350']:['#c8ff7a'],4,.2);if(mineHit&&hypot(from.x-pl.p.x,from.z-pl.p.z)<8)hit(from,CHARS[d[1]?1:0][min(2,d[3]>>2)].knock)}}
 function hit(from,force){if(!M||M.over||M.down||since()<0||now()<M.safe)return;const t=now();M.hp--;M.hurt=t;M.stun=t+550;M.safe=t+900;M.prog=0;const a=atan2(pl.p.x-from.x,pl.p.z-from.z);M.dir=a;M.knock=t+200;M.force=force;pl.v.y=4.5;pl.ground=false;snd.tone(160,0,.2,.16,'square',90);burst(V3(pl.p.x,pl.p.y+1.4,pl.p.z),18,['#fff','#ffd34d'],4,.16);
  if(M.carry){M.carry=null;toast('ของหล่น! ต้องกลับไปหยิบใหม่',2)}
  if(M.hp<=0){M.down=t+5000;toast('มึนแล้ว! กลับฐาน รอ 5 วินาที',3);spawn()}send()}
 // ---------- ทุกเฟรม ----------
 const held=new T.Group;scene.add(held);let heldKey='';
-const hats=new Map;
-function hat(id,x,y,z,on,time){let h=hats.get(id);if(!on){if(h)h.visible=false;return}if(!h){h=puffs(5,.34,.22,.17);hats.set(id,h);scene.add(h)}h.visible=true;h.position.set(x,y+2.05,z);churn(h,time*2)}
 const carries=new Map;
 const v0=V3();function label(e,x,y,z){v0.set(x,y,z).project(cam);const ok=v0.z<1&&abs(v0.x)<1.05&&abs(v0.y)<1.05&&hypot(x-cam.position.x,z-cam.position.z)<80;e.hidden=!ok;if(ok)e.style.transform=`translate(${((v0.x+1)/2*innerWidth).toFixed(1)}px,${((1-v0.y)/2*innerHeight).toFixed(1)}px)`}
 const fmt=ms=>{const s=Math.ceil(ms/1000);return(s/60|0)+':'+String(s%60).padStart(2,'0')};
@@ -102,19 +108,18 @@ function frame(dt,time){if(!M)return;const t=since(),tn=now(),p=pl.p;
  for(let i=shots.length;i--;){const s=shots[i];s.life-=dt;const q=s.track?.();if(q){v0.copy(q).sub(s.m.position);const d=v0.length(),step=30*dt;if(d<=step+.5){burst(q.clone(),14,s.team?['#4a4350','#8a7a9a']:['#b8f36a','#fff'],3,.15);s.onHit?.();s.life=0}else s.m.position.addScaledVector(v0.normalize(),step)}else{s.m.position.x+=sin(s.yaw)*24*dt;s.m.position.z+=cos(s.yaw)*24*dt}if(s.life<=0){scene.remove(s.m);shots.splice(i,1)}}
  if(M.mine&&tn>M.refresh){M.refresh=tn+1000;const r=me()?.d.r;if(r?.[0]===M.id)net().set({r:[M.id,KIND,M.wall,DUR,M.flip,clock(),M.over]})}
  const carbon=id=>net().peers.get(id)?.d.p?.[0]===M.id;
- for(const[id,m]of X.mates){const d=net().peers.get(id)?.d.p,inM=d&&d[0]===M.id&&m.b.length;hat(id,m.x,m.y,m.z,inM&&d[1]===1,time);
+ for(const[id,m]of X.mates){const d=net().peers.get(id)?.d.p,inM=d&&d[0]===M.id&&m.b.length;
   let c=carries.get(id);const has=inM&&d[3]&1&&!M.over;if(has){if(!c||c.userData.team!==d[1]){c&&scene.remove(c);c=ITEMS[d[1]?'smoke':'sapling'].make();if(!d[1]){c=new T.Group;const bx=new T.Mesh(new T.BoxGeometry(.5,.4,.5),seedMat);bx.position.y=.3;c.add(bx)}c.userData.team=d[1];carries.set(id,c);scene.add(c)}c.visible=true;c.position.set(m.x,m.y+2.1,m.z)}else if(c)c.visible=false}
- hat('me',p.x,p.y,p.z,M.team===1,time);
  if((M.carry||'')!==heldKey){heldKey=M.carry||'';held.clear();if(heldKey)held.add(ITEMS[heldKey].make())}held.position.set(p.x,p.y+2.15+.05*sin(time*5),p.z);
  ST.forEach(s=>{const c=s.owner<0?'#e8e4d8':TEAM[s.owner].hex;s.ring.material.color.set(c);s.pole.material.color.set(c);s.smoke.visible=s.owner===1;if(s.smoke.visible)churn(s.smoke,time);s.lab.style.background=s.owner<0?'#5d6b64':TEAM[s.owner].hex;s.lab.textContent=s.k===2?`${s.n} · ${BINS[wantBin()].t}`:s.n;label(s.lab,s.x,s.y+4.4,s.z)});
  SUP.forEach((pair,team)=>pair.forEach(q=>{q.g.visible=team===M.team;if(q.item){q.item.rotation.y=q.key[0]==='w'?atan2(cam.position.x-q.x,cam.position.z-q.z):time;q.item.position.y=.2+.08*sin(time*3+q.side)}if(q.g.visible&&!M.over)label(q.lab,q.x,q.y+1.8,q.z);else q.lab.hidden=true}));
- if(M.over){if(tn>M.overT){close()}return}
+ if(M.over){if(tn>M.overT){close();X.reopen()}return}
  const cd=$('cd');
  if(t<0){const n=Math.ceil(-t/1000);$('rtm').textContent='เริ่มใน '+n;cd.hidden=n>3;if(n<=3&&M.cd!==n){M.cd=n;cd.textContent=n;cd.className='';void cd.offsetWidth;cd.className='pop';snd.tone(520,0,.16,.12,'triangle')}draw(0,gauge(0));return}
  if(!M.on){M.on=true;cd.hidden=false;cd.textContent='ลุย!';cd.className='';void cd.offsetWidth;cd.className='pop';setTimeout(()=>cd.hidden=true,800);snd.tone(1040,0,.4,.14,'triangle')}
  if(tn<M.dash){pl.v.x=sin(M.dir)*19;pl.v.z=cos(M.dir)*19}else if(tn<M.knock){pl.v.x=sin(M.dir)*M.force;pl.v.z=cos(M.dir)*M.force}
- if(M.down&&tn>M.down){M.down=0;M.hp=3;M.safe=tn+2000;send()}
- if(M.hp<3&&!M.down&&tn-M.hurt>8000){M.hp=3}
+ if(M.down&&tn>M.down){M.down=0;M.hp=stat().hp;M.safe=tn+2000;send()}
+ if(M.hp<stat().hp&&!M.down&&tn-M.hurt>8000){M.hp=stat().hp}
  let hint='คลิกซ้ายปา (J) · คลิกขวาพุ่งชน (K)';
  if(!M.down){
   if(!M.carry){const goal=aim();if(goal){if(M.team===0&&M.stock!==goal.k){M.stock=goal.k;stock()}
@@ -129,23 +134,24 @@ function frame(dt,time){if(!M)return;const t=since(),tn=now(),p=pl.p;
  if(g>=100)decide(2,tn);else if(t>=DUR)decide(1,tn)}
 // ผู้เปิดห้องเป็นคนตัดสิน ถ้าผู้เปิดออกไปแล้วหรือเงียบ แต่ละเครื่องตัดสินเอง
 function decide(res,tn){if(M.mine||!net().peers.has(M.owner))return end(res);M.wait??=tn+2500;if(tn>M.wait)end(res)}
-function draw(prog,g){$('bg').style.width=g+'%';$('bgt').textContent=`คาร์บอน ${Math.round(g)}%`;$('bpips').replaceChildren(...ST.map(s=>{const e=el('span','',s.n);e.style.background=s.owner<0?'#173b2acc':TEAM[s.owner].hex;return e}));$('bhp').textContent=M.down?'○○○':'●'.repeat(M.hp)+'○'.repeat(3-M.hp);$('bprog').hidden=!prog;$('bprog').firstElementChild.style.width=min(100,prog*100)+'%'}
+function draw(prog,g){$('bg').style.width=g+'%';$('bgt').textContent=`คาร์บอน ${Math.round(g)}%`;$('bpips').replaceChildren(...ST.map(s=>{const e=el('span','',s.n);e.style.background=s.owner<0?'#173b2acc':TEAM[s.owner].hex;return e}));const H=stat().hp;$('bhp').textContent=M.down?'○'.repeat(H):'●'.repeat(M.hp)+'○'.repeat(H-M.hp);$('bprog').hidden=!prog;$('bprog').firstElementChild.style.width=min(100,prog*100)+'%'}
 function end(res){if(M.over)return;M.over=res;M.overT=now()+14000;M.carry=null;held.clear();heldKey='';M.dash=M.knock=M.down=0;if(M.mine)net().set({r:[M.id,KIND,M.wall,DUR,M.flip,clock(),res]});
- const win=res===1?0:1,n={};for(const e of M.events)n[e.id]=(n[e.id]||0)+1;
+ const win=res===1?0:1,n={};X.swap(M.team);for(const e of M.events)n[e.id]=(n[e.id]||0)+1;
  $('rest').textContent=`${TEAM[win].n}ชนะ`;const L=peersIn().sort((a,b)=>(n[b.id]||0)-(n[a.id]||0));
  const li=L.slice(0,8).map(q=>{const e=el('li',q.id===net().id?'me':'');const dot=el('span','','●');dot.style.color=TEAM[q.d.p[1]?1:0].hex;e.append(dot,el('b','',X.nameOf(q)),el('em','',`ยึด ${n[q.id]||0} ครั้ง`));return e});
  const note=el('li','note','ในชีวิตจริง: ปลูกและรักษาต้นไม้ยืนต้น ใช้หลอด LED และแยกขยะให้ถูกถัง ช่วยลดคาร์บอนได้');$('resl').replaceChildren(...li,note);$('res').hidden=false;$('race').hidden=$('bt').hidden=$('cd').hidden=true;
  if(win===M.team){snd.quest();burst(V3(pl.p.x,pl.p.y+2,pl.p.z),60,['#ffe28a','#c8ff7a','#fff'],5,.22)}else snd.tone(260,0,.5,.12,'triangle',150);
- if(net().isHost)toast('กด Tab เพื่อเริ่มรอบใหม่แบบสลับฝั่ง',6)}
-function close(){if(!M)return;const flip=M.flip;const mine=M.mine;M=null;last=flip;root.visible=false;held.clear();heldKey='';for(const s of shots)scene.remove(s.m);shots.length=0;for(const h of hats.values())scene.remove(h);hats.clear();for(const c of carries.values())scene.remove(c);carries.clear();
+ }
+function close(){if(!M)return;const flip=M.flip;const mine=M.mine;M=null;last=flip;root.visible=false;held.clear();heldKey='';for(const s of shots)scene.remove(s.m);shots.length=0;for(const c of carries.values())scene.remove(c);carries.clear();
  ST.forEach(s=>s.lab.hidden=true);SUP.flat().forEach(q=>q.lab.hidden=true);$('race').hidden=$('bt').hidden=$('res').hidden=$('cd').hidden=true;$('quest').hidden=false;document.body.classList.remove('battle');pad(false);if(mine&&net())net().set({r:null});X.scarves();X.hud()}
 if(matchMedia('(pointer:coarse)').matches){$('bthrow').onpointerdown=()=>fire(1);$('bdash').onpointerdown=()=>fire(2)}
 const pad=on=>{$('bpad').hidden=!(on&&matchMedia('(pointer:coarse)').matches)};
 return{start,hear,peer,incoming,frame,close,
  get on(){return!!M&&!M.over},get M(){return M},get ST(){return ST},get BASE(){return BASE},get SUP(){return SUP},
  next(){return M?1-M.flip:1-last},
+ look:id=>{if(!M||!net())return null;if(id===net().id)return{team:M.team,char:M.char};const d=net().peers.get(id)?.d.p;return d&&d[0]===M.id?{team:d[1]?1:0,char:min(2,d[3]>>2)}:null},
  team:id=>{if(!M||!net())return-1;if(id===net().id)return M.team;const d=net().peers.get(id)?.d.p;return d&&d[0]===M.id?(d[1]?1:0):-1},
  frozen:()=>!!M&&!M.over&&(since()<0||!!M.down||now()<M.stun),
- speed:()=>M&&!M.over&&M.carry?0.74:1,
+ speed:()=>M&&!M.over?(M.carry?stat().carry:1)*stat().speed:1,
  attack:fire,
  targets(){if(!M||M.over||M.down||since()<0)return[];const g=aim();if(M.carry)return g?[[V3(g.x,g.y,g.z),2]]:[];const b=BASE[M.team];return hypot(pl.p.x-b.x,pl.p.z-b.z)>7?[[V3(b.x,b.y,b.z),2]]:[]}}}
