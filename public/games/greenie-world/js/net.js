@@ -10,7 +10,7 @@ class Session{
  constructor(pin){this.pin=pin;this.id='';this.peers=new Map;this.over=null}
  get size(){return this.peers.size}
  /** เจ้าของห้อง = คนที่อยู่ในห้องมานานสุด */
- host(){let h=null;for(const p of this.peers.values())if(p.t&&(!h||p.t<h.t||p.t===h.t&&p.id<h.id))h=p;return h?.id}
+ host(){if(this.pub)return;let h=null;for(const p of this.peers.values())if(p.t&&(!h||p.t<h.t||p.t===h.t&&p.id<h.id))h=p;return h?.id}
  get isHost(){return this.host()===this.id}
  put(id,patch,t){let p=this.peers.get(id);const nw=!p;if(nw)this.peers.set(id,p={id,me:id===this.id,t:0,d:{}});if(t)p.t=t;let ch=patch;if(!nw&&id!==this.id){ch={};for(const k in patch)if(JSON.stringify(patch[k])!==JSON.stringify(p.d[k]))ch[k]=patch[k]}if(id!==this.id||nw)Object.assign(p.d,patch);if(nw)this.onJoin?.(p);else if(id!==this.id&&Object.keys(ch).length)this.onUpdate?.(p,ch);return p}
  del(id){const p=this.peers.get(id);if(!p)return;this.peers.delete(id);this.onLeave?.(p)}
@@ -19,12 +19,12 @@ class Session{
 const fail=(code)=>Object.assign(new Error(code),{code});
 // ---------- เว็บจริง ----------
 class Socket extends Session{
- static async open(api,pin,create){if(create){const r=await fetch(api+'/world/room',{method:'POST'}).catch(()=>null);if(!r?.ok)throw fail('offline');pin=(await r.json()).pin}const s=new Socket(pin);s.api=api;await s.dial();return s}
- dial(){return new Promise((ok,no)=>{const w=this.w=new WebSocket(this.api.replace(/^http/,'ws')+'/world/ws?pin='+this.pin);let live=false;const to=setTimeout(()=>{if(!live){w.close();no(fail('offline'))}},9000);
+ static async open(api,pin,create,pub){if(create){const r=await fetch(api+'/world/room',{method:'POST'}).catch(()=>null);if(!r?.ok)throw fail('offline');pin=(await r.json()).pin}const s=new Socket(pin);s.api=api;s.pub=pub;await s.dial();return s}
+ dial(){return new Promise((ok,no)=>{const w=this.w=new WebSocket(this.api.replace(/^http/,'ws')+'/world/ws?'+(this.pub?'pub='+this.pub:'pin='+this.pin));let live=false;const to=setTimeout(()=>{if(!live){w.close();no(fail('offline'))}},9000);
   w.onmessage=e=>{if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch{return}if(m.x){clearTimeout(to);this.closed=1;return live?this.end(m.x):no(fail(m.x))}
    if(m.me){clearTimeout(to);for(const id of[...this.peers.keys()])if(id!==this.id&&!m.all.some(a=>a[0]===id))this.del(id);const old=this.peers.get(this.id);this.peers.delete(this.id);this.id=m.me;for(const[id,t,p]of m.all)this.put(id,clean(p),t);if(old)Object.assign(this.peers.get(this.id).d,old.d);live=true;this.tries=0;if(this.last)this.set(this.last);ok(this)}
    if(m.j)this.put(m.j[0],{},m.j[1]);if(m.u)for(const[id,p]of m.u)if(this.peers.has(id))this.put(id,clean(p));if(m.l)this.del(m.l)};
-  w.onclose=e=>{clearTimeout(to);clearInterval(this.pg);if(this.closed)return;const why={4003:'kicked',4004:'no-room',4009:'full',4008:'rate'}[e.code];if(why){this.closed=1;return live?this.end(why):no(fail(why))}if(!live&&!this.tries)return no(fail('offline'));this.tries=(this.tries||0)+1;if(this.tries>6)return this.end('lost');this.onDrop?.();setTimeout(()=>!this.closed&&this.dial().catch(()=>{}),Math.min(6000,500*2**this.tries))};
+  w.onclose=e=>{clearTimeout(to);clearInterval(this.pg);if(this.closed)return;const why={4003:'kicked',4004:'no-room',4009:'full',4008:'rate',4010:'closed'}[e.code];if(why){this.closed=1;return live?this.end(why):no(fail(why))}if(!live&&!this.tries)return no(fail('offline'));this.tries=(this.tries||0)+1;if(this.tries>6)return this.end('lost');this.onDrop?.();setTimeout(()=>!this.closed&&this.dial().catch(()=>{}),Math.min(6000,500*2**this.tries))};
   clearInterval(this.pg);this.pg=setInterval(()=>w.readyState===1&&w.send('ping'),25000)})}
  set(p){this.last={...this.last,...p};Object.assign(this.peers.get(this.id)?.d??{},p);if(this.w.readyState===1)this.w.send(JSON.stringify({p}))}
  kick(id){this.w.send(JSON.stringify({k:id}))}
@@ -44,3 +44,6 @@ class Page extends Session{
 let page;const pageRoom=()=>page??=Promise.race([Promise.resolve(window.claude?.use?.('room')??null).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),12000))]).then(r=>{if(!r)page=undefined;return r});
 if(!window.GREENIE_WORLD_API)pageRoom();
 export async function openRoom(pin){const api=window.GREENIE_WORLD_API;if(api)return Socket.open(api,pin,!pin);const room=await pageRoom();if(!room)throw fail('unavailable');return Page.open(room,pin||String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000),!pin)}
+
+/** เกาะรวม: ลองห้องแรกก่อนให้คนมาเจอกัน เต็มแล้วค่อยไปห้องถัดไป */
+export async function openPublic(){const api=window.GREENIE_WORLD_API,n=window.GREENIE_WORLD_ROOMS|0;if(!api||!n)throw fail('unavailable');for(let i=1;i<=n;i++){try{return await Socket.open(api,'',false,i)}catch(e){if(e.code!=='full')throw e}}throw fail('full')}

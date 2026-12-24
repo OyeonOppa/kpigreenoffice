@@ -14,7 +14,14 @@ export interface Env {
   PREVIEW_HOST?: string
   /** จำนวนคนต่อห้อง */
   MAX_PLAYERS?: string
+  /** จำนวนห้องของเกาะรวม (ไม่ต้องใช้ PIN) ตั้ง 0 = ปิดโหมดนี้ */
+  PUBLIC_ROOMS?: string
+  /** เพดานโควตาของเกาะรวมต่อวัน กันไม่ให้กินโควตาของเกมประลองแยกขยะ */
+  PUBLIC_DAILY_REQUESTS?: string
+  PUBLIC_DAILY_ROOM_HOURS?: string
 }
+
+const REPORT_MS = 60_000 // ห้องเกาะรวมรายงานการใช้โควตาทุกนาที
 
 const FLUSH_MS = 100 // รวบส่งให้ทุกคนไม่เกิน 10 ครั้ง/วินาที
 const MAX_MSG = 700 // ไบต์ต่อข้อความ
@@ -27,6 +34,10 @@ interface Info {
   /** ลำดับที่เข้าห้อง คนน้อยสุดเป็นเจ้าของห้อง */
   t: number
   p: Presence
+  /** 1 = อยู่ในเกาะรวม */
+  o?: 1
+  /** ข้อความที่ยังไม่ได้รายงานเข้าโควตา เก็บกับการเชื่อมต่อ จึงไม่หายตอนห้องหลับ */
+  c?: number
 }
 
 const num = (v: unknown, lo: number, hi: number) =>
@@ -83,12 +94,19 @@ export default {
       return new Response('สร้างห้องไม่ได้ ลองใหม่อีกครั้ง', { status: 503, headers: cors })
     }
 
+    const rooms = Math.max(0, Math.min(10, Number(env.PUBLIC_ROOMS ?? 2) || 0))
     if (url.pathname === '/world/ws') {
+      const pub = url.searchParams.get('pub')
+      if (pub !== null) {
+        const n = Number(pub)
+        if (!Number.isInteger(n) || n < 1 || n > rooms) return new Response('ไม่มีห้องนี้', { status: 400, headers: cors })
+        return env.WORLD_ROOM.getByName('open-' + n).fetch(request)
+      }
       const pin = url.searchParams.get('pin') ?? ''
       if (!/^\d{6}$/.test(pin)) return new Response('PIN ไม่ถูกต้อง', { status: 400, headers: cors })
       return env.WORLD_ROOM.getByName(pin).fetch(request)
     }
-    if (url.pathname === '/world/health') return Response.json({ ok: true }, { headers: cors })
+    if (url.pathname === '/world/health') return Response.json({ ok: true, rooms }, { headers: cors })
     return new Response('ไม่พบเส้นทางนี้', { status: 404, headers: cors })
   },
 } satisfies ExportedHandler<Env>
@@ -97,6 +115,10 @@ export class WorldRoom extends DurableObject<Env> {
   private dirty = new Map<string, Presence>()
   private flushing = false
   private rate = new Map<string, { n: number; at: number }>()
+
+  private msgs = 0 // ข้อความของคนที่ออกไปแล้วก่อนรายงานรอบนี้
+  private joins = 0
+  private mark = 0
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env)
@@ -109,6 +131,23 @@ export class WorldRoom extends DurableObject<Env> {
     await this.ctx.storage.put('open', Date.now())
     await this.ctx.storage.setAlarm(Date.now() + ROOM_TTL_MS)
     return true
+  }
+
+  /** ใช้กับ instance ชื่อ 'budget' เท่านั้น: บวกยอดของวันนี้ (นับตามเวลา UTC เหมือน Cloudflare) แล้วบอกว่ายังเปิดเกาะรวมได้ไหม */
+  async spend(requests: number, seconds: number): Promise<boolean> {
+    const day = new Date().toISOString().slice(0, 10)
+    const u = (await this.ctx.storage.get<{ day: string; req: number; sec: number }>('use')) ?? { day, req: 0, sec: 0 }
+    if (u.day !== day) Object.assign(u, { day, req: 0, sec: 0 })
+    u.req += requests
+    u.sec += seconds
+    if (requests || seconds) await this.ctx.storage.put('use', u)
+    return (
+      u.req < Number(this.env.PUBLIC_DAILY_REQUESTS ?? 40_000) && u.sec < Number(this.env.PUBLIC_DAILY_ROOM_HOURS ?? 10) * 3600
+    )
+  }
+
+  private budget() {
+    return this.env.WORLD_ROOM.getByName('budget')
   }
 
   private members(): [WebSocket, Info][] {
@@ -130,7 +169,10 @@ export class WorldRoom extends DurableObject<Env> {
       server.close(code, why)
       return new Response(null, { status: 101, webSocket: client })
     }
-    if (!(await this.ctx.storage.get('open'))) return refuse(4004, 'no-room')
+    const pub = new URL(request.url).searchParams.has('pub')
+    if (pub) {
+      if (!(await this.budget().spend(0, 0))) return refuse(4010, 'closed')
+    } else if (!(await this.ctx.storage.get('open'))) return refuse(4004, 'no-room')
     const now = this.members()
     if (now.length >= Number(this.env.MAX_PLAYERS ?? 20)) return refuse(4009, 'full')
 
@@ -139,10 +181,18 @@ export class WorldRoom extends DurableObject<Env> {
       id: crypto.randomUUID().slice(0, 8),
       t: now.reduce((m, [, i]) => Math.max(m, i.t), 0) + 1,
       p: {},
+      ...(pub ? { o: 1 as const } : {}),
     }
     server.serializeAttachment(me)
     server.send(JSON.stringify({ me: me.id, all: [...now.map(([, i]) => [i.id, i.t, i.p]), [me.id, me.t, {}]] }))
     this.send(JSON.stringify({ j: [me.id, me.t] }), server)
+    if (pub) {
+      this.joins++
+      if ((await this.ctx.storage.getAlarm()) === null) {
+        this.mark = Date.now()
+        await this.ctx.storage.setAlarm(Date.now() + REPORT_MS)
+      }
+    }
     return new Response(null, { status: 101, webSocket: client })
   }
 
@@ -155,6 +205,10 @@ export class WorldRoom extends DurableObject<Env> {
     if (++r.n > MSG_PER_10S) return ws.close(4008, 'rate')
     this.rate.set(info.id, r)
 
+    if (info.o) {
+      info.c = (info.c ?? 0) + 1
+      ws.serializeAttachment(info)
+    }
     let msg: { p?: unknown; k?: unknown }
     try {
       msg = JSON.parse(raw)
@@ -162,7 +216,9 @@ export class WorldRoom extends DurableObject<Env> {
       return
     }
     // เอาคนออกจากห้อง: เฉพาะเจ้าของห้อง (คนที่อยู่มานานสุด)
+    // เกาะรวมไม่มีเจ้าของห้อง จึงเอาใครออกไม่ได้
     if (typeof msg.k === 'string') {
+      if (info.o) return
       const all = this.members()
       const host = all.reduce((m, x) => (x[1].t < m[1].t ? x : m), all[0])
       if (host?.[1].id === info.id) {
@@ -171,6 +227,7 @@ export class WorldRoom extends DurableObject<Env> {
       return
     }
     const patch = clean(msg.p)
+    if (info.o && Array.isArray(patch.r)) patch.r = patch.r.map((v, i) => (i === 4 ? 0 : v)) // ไม่มีการเรียกทุกคนมาแข่ง
     if (!Object.keys(patch).length) return
     Object.assign(info.p, patch)
     ws.serializeAttachment(info) // อยู่รอดตอนห้องหลับ
@@ -200,6 +257,7 @@ export class WorldRoom extends DurableObject<Env> {
   }
 
   private drop(ws: WebSocket, id: string, code = 1000, why = 'bye') {
+    this.msgs += (ws.deserializeAttachment() as Info | null)?.c ?? 0
     ws.serializeAttachment(null)
     this.dirty.delete(id)
     this.rate.delete(id)
@@ -220,6 +278,22 @@ export class WorldRoom extends DurableObject<Env> {
   }
 
   override async alarm() {
+    // ห้องเกาะรวมไม่มีค่า 'open' ในที่เก็บ ส่วนห้อง PIN มี
+    if (!(await this.ctx.storage.get('open'))) {
+      const seconds = this.mark ? Math.min(90, (Date.now() - this.mark) / 1000) : REPORT_MS / 1000
+      for (const [ws, i] of this.members()) {
+        this.msgs += i.c ?? 0
+        i.c = 0
+        ws.serializeAttachment(i)
+      }
+      const requests = Math.ceil(this.msgs / 20) + this.joins + 1
+      this.msgs = this.joins = 0
+      this.mark = Date.now()
+      const open = await this.budget().spend(requests, seconds)
+      if (!open) for (const [ws, i] of this.members()) this.drop(ws, i.id, 4010, 'closed')
+      else if (this.members().length) await this.ctx.storage.setAlarm(Date.now() + REPORT_MS)
+      return
+    }
     if (this.members().length) await this.ctx.storage.setAlarm(Date.now() + ROOM_TTL_MS)
     else await this.ctx.storage.deleteAll()
   }

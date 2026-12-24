@@ -17,6 +17,10 @@ npx wrangler deploy
 หน้าเกมจะแสดงปุ่ม "เล่นกับเพื่อน" เองเมื่อเซิร์ฟเวอร์ตอบ ไม่ต้อง build เว็บใหม่
 ถ้า deploy ได้ URL อื่น ให้แก้ `window.GREENIE_WORLD_API` ใน `public/games/greenie-world/index.html`
 
+## เกาะรวม (ไม่ต้องใช้ PIN)
+
+ตั้งค่าใน `wrangler.jsonc` แก้แล้ว deploy ใหม่: `PUBLIC_ROOMS` จำนวนห้อง (ห้องละ 20 คน, `0` = ปิด) `PUBLIC_DAILY_REQUESTS` และ `PUBLIC_DAILY_ROOM_HOURS` เพดานต่อวัน ครบแล้วเกาะรวมปิดจนถึง 00:00 UTC ส่วนห้อง PIN ยังใช้ได้
+
 ## อื่นๆ
 
 - `node load.mjs <url> 20 15 6` จำลองคน 20 คนในห้อง

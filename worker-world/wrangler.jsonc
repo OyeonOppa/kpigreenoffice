@@ -11,6 +11,10 @@
     // เว็บที่ต่อเข้าห้องได้ แก้แล้วต้อง deploy ใหม่ อย่าใส่ * หรือปล่อยว่าง
     "ALLOWED_ORIGINS": "https://lowcarbon.kpi.ac.th,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
     "PREVIEW_HOST": "kpigreenoffice.pages.dev",
-    "MAX_PLAYERS": "20"
+    "MAX_PLAYERS": "20",
+    // เกาะรวม (ไม่ต้องใช้ PIN): จำนวนห้อง และเพดานต่อวัน แก้แล้วต้อง deploy ใหม่ ปิดโหมดนี้ตั้ง PUBLIC_ROOMS เป็น "0"
+    "PUBLIC_ROOMS": "2",
+    "PUBLIC_DAILY_REQUESTS": "40000",
+    "PUBLIC_DAILY_ROOM_HOURS": "10"
   }
 }
