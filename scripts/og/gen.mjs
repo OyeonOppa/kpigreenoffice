@@ -33,6 +33,7 @@ const PAGES = [
   { slug: 'games-sort-and-decompose', title: 'ทิ้งให้ถูกถัง|ย่อยนานแค่ไหน?', sub: 'เกมแยกขยะ|รอบละไม่เกิน 60 วินาที', img: 'mascot.webp', fit: 'cutout' },
   { slug: 'greenie', title: 'รู้จักน้อง Greenie|คาแรคเตอร์ลดคาร์บอน', sub: 'ดูโมเดล 3 มิติ|และเล่นเกมกับน้อง', img: 'mascot-greenie.webp', fit: 'cutout' },
   { slug: 'games-greenie-island', title: 'Greenie กู้เกาะ|เกม 3D ลดคาร์บอน', sub: 'โหมดเรื่องราว 5 บท|เล่นฟรีบนเว็บ', img: 'mascot-greenie.webp', fit: 'cutout' },
+  { slug: 'games-greenie-fight', title: 'Greenie Fight|เกมต่อสู้รักษ์โลก', sub: 'ต่อย เตะ กระโดด 5 ด่าน|เล่นฟรีบนเว็บ', img: 'greenie-card-fight.webp', fit: 'cutout' },
   { slug: 'games-greenie-run', title: 'Greenie Run|เกมวิ่งแยกขยะ', sub: 'กระโดด สไลด์ แยกขยะ|เล่นฟรีบนเว็บ', img: 'greenie-card-run.webp', fit: 'cutout' },
   { slug: 'about', title: 'Low Carbon KPI|คืออะไร?', sub: 'นโยบายสถาบันคาร์บอนต่ำ|สถาบันพระปกเกล้า', img: 'low carbon logo.webp', fit: 'cutout' },
   { slug: 'results', title: 'ผลการดำเนินงาน|Low Carbon KPI', sub: 'ตัวเลขที่รายงาน|และกำหนดการแต่ละมาตรการ', img: 'hero-mobile.webp', fit: 'photo' },

@@ -29,6 +29,10 @@ const LOOK: Record<string, { img: string; alt: string; who: string; sky: string;
     img: 'run', alt: 'น้อง Greenie กำลังวิ่งท่ามกลางเหรียญลดคาร์บอน', who: 'เล่นคนเดียว · เกมวิ่ง',
     sky: 'bg-gradient-to-b from-lime-300 to-lime-100', btn: 'bg-emerald-700 text-white shadow-[0_6px_0_var(--color-emerald-950)]',
   },
+  'greenie-fight': {
+    img: 'fight', alt: 'น้อง Greenie สวมนวมต่อยตัวป่วนถุงขยะ', who: 'เล่นคนเดียว · เกมต่อสู้',
+    sky: 'bg-gradient-to-b from-orange-300 to-orange-100', btn: 'bg-orange-600 text-white shadow-[0_6px_0_var(--color-orange-900)]',
+  },
 }
 
 const BUTTON_BASE = 'inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold'
@@ -85,7 +89,7 @@ export default function GamesHubPage() {
           <h2 className="sr-only">เกมที่เล่นได้เลย</h2>
           <ul className="mx-auto grid max-w-4xl gap-7 md:grid-cols-2">
             {main.map((g, i) => (
-              <li key={g.id}>
+              <li key={g.id} className={main.length % 2 === 1 && i === main.length - 1 ? 'md:col-span-2 md:mx-auto md:w-[calc(50%-0.875rem)]' : ''}>
                 <GameTile game={g} n={i + 1} />
               </li>
             ))}

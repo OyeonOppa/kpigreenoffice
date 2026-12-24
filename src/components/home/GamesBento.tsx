@@ -37,6 +37,12 @@ const SCENE: Record<string, { img: string; w: number; h: number; says: string; b
     // เส้นความเร็ว
     decor: 'bg-[repeating-linear-gradient(0deg,rgb(255_255_255/0.6)_0_3px,transparent_3px_26px)] [mask-image:linear-gradient(90deg,black,transparent_45%)]',
   },
+  'greenie-fight': {
+    img: 'fight', w: 834, h: 640, says: 'มาลุยกันเลย!',
+    bg: 'bg-gradient-to-b from-orange-300 to-orange-50', ink: 'text-orange-950', btn: 'bg-orange-950 text-white', chip: 'bg-white/70 text-orange-950',
+    // แฉกแรงปะทะ
+    decor: 'bg-[repeating-conic-gradient(from_0deg_at_55%_38%,rgb(255_255_255/0.5)_0deg_6deg,transparent_6deg_24deg)] [mask-image:radial-gradient(circle_at_55%_38%,black,transparent_55%)]',
+  },
   calculator: {
     img: 'calc', w: 815, h: 720, says: 'ลองคิดดูไหม?',
     bg: 'bg-gradient-to-b from-emerald-700 to-emerald-950', ink: 'text-white', btn: 'bg-lime text-night', chip: 'bg-white/15 text-white',
