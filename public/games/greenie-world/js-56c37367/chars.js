@@ -56,13 +56,14 @@ export function animate(fig,dt,speed,air){if(!fig)return;const u=fig.userData,go
  u.body.position.y=go>.05&&!air?abs(sin(t))*.13:sin(t)*.025;u.body.rotation.z=sin(t)*.09*go;u.body.rotation.x=air?-.15:go*.12;
  u.feet.forEach((f,i)=>{const p=t+i*PI;f.position.z=.05+sin(p)*.24*go;f.position.y=air?.22:.12+Math.max(0,cos(p))*.16*go});
  u.puffs.forEach((m,i)=>m.position.y=m.userData.y+sin(t*1.3+i*1.7)*.04)}
-// รูปหน้าเลือกตัวละคร เรนเดอร์จากโมเดลจริงครั้งเดียว
+// รูปหน้าเลือกตัวละคร เรนเดอร์จากโมเดลจริงครั้งเดียว: ใกล้ (หน้ากับไหล่) และเต็มตัว
 let shots=null;
 export function portraits(body,scarves){if(shots)return shots;
- const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(220,240,false);
- const sc=new T.Scene,cam=new T.PerspectiveCamera(26,220/240,.1,30);cam.position.set(.72,1.36,3.75);cam.lookAt(0,.86,0);
+ const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(360,420,false);
+ const sc=new T.Scene,cam=new T.PerspectiveCamera(26,360/420,.1,30);
  sc.add(new T.HemisphereLight('#ffffff','#7c8c70',2.1));const d=new T.DirectionalLight('#fff4dd',2);d.position.set(2,4,3);sc.add(d);
+ const snap=(x,y,z,ly)=>{cam.position.set(x,y,z);cam.lookAt(0,ly,0);r.render(sc,cam);return r.domElement.toDataURL('image/png')};
  shots=[0,1].map(team=>[0,1,2].map(char=>{const root=new T.Group,b=clone(body);b.position.set(0,0,0);b.rotation.set(0,0,0);b.visible=true;root.add(b);
   const head=b.getObjectByName('head'),old=head.getObjectByName('acc');old&&head.remove(old);setLook(root,b,{team,char});if(!team)scarves(b);
-  sc.add(root);r.render(sc,cam);const url=r.domElement.toDataURL('image/png');sc.remove(root);return url}));
+  sc.add(root);const out={close:snap(.5,1.38,3.1,1.1),full:snap(.75,1.4,4.15,.88)};sc.remove(root);return out}));
  r.dispose();r.forceContextLoss();return shots}

@@ -113,7 +113,7 @@ function frame(dt,time){if(!M)return;const t=since(),tn=now(),p=pl.p;
  if((M.carry||'')!==heldKey){heldKey=M.carry||'';held.clear();if(heldKey)held.add(ITEMS[heldKey].make())}held.position.set(p.x,p.y+2.15+.05*sin(time*5),p.z);
  ST.forEach(s=>{const c=s.owner<0?'#e8e4d8':TEAM[s.owner].hex;s.ring.material.color.set(c);s.pole.material.color.set(c);s.smoke.visible=s.owner===1;if(s.smoke.visible)churn(s.smoke,time);s.lab.style.background=s.owner<0?'#5d6b64':TEAM[s.owner].hex;s.lab.textContent=s.k===2?`${s.n} · ${BINS[wantBin()].t}`:s.n;label(s.lab,s.x,s.y+4.4,s.z)});
  SUP.forEach((pair,team)=>pair.forEach(q=>{q.g.visible=team===M.team;if(q.item){q.item.rotation.y=q.key[0]==='w'?atan2(cam.position.x-q.x,cam.position.z-q.z):time;q.item.position.y=.2+.08*sin(time*3+q.side)}if(q.g.visible&&!M.over)label(q.lab,q.x,q.y+1.8,q.z);else q.lab.hidden=true}));
- if(M.over){if(tn>M.overT){close()}return}
+ if(M.over){if(tn>M.overT){close();X.reopen()}return}
  const cd=$('cd');
  if(t<0){const n=Math.ceil(-t/1000);$('rtm').textContent='เริ่มใน '+n;cd.hidden=n>3;if(n<=3&&M.cd!==n){M.cd=n;cd.textContent=n;cd.className='';void cd.offsetWidth;cd.className='pop';snd.tone(520,0,.16,.12,'triangle')}draw(0,gauge(0));return}
  if(!M.on){M.on=true;cd.hidden=false;cd.textContent='ลุย!';cd.className='';void cd.offsetWidth;cd.className='pop';setTimeout(()=>cd.hidden=true,800);snd.tone(1040,0,.4,.14,'triangle')}
@@ -136,12 +136,12 @@ function frame(dt,time){if(!M)return;const t=since(),tn=now(),p=pl.p;
 function decide(res,tn){if(M.mine||!net().peers.has(M.owner))return end(res);M.wait??=tn+2500;if(tn>M.wait)end(res)}
 function draw(prog,g){$('bg').style.width=g+'%';$('bgt').textContent=`คาร์บอน ${Math.round(g)}%`;$('bpips').replaceChildren(...ST.map(s=>{const e=el('span','',s.n);e.style.background=s.owner<0?'#173b2acc':TEAM[s.owner].hex;return e}));const H=stat().hp;$('bhp').textContent=M.down?'○'.repeat(H):'●'.repeat(M.hp)+'○'.repeat(H-M.hp);$('bprog').hidden=!prog;$('bprog').firstElementChild.style.width=min(100,prog*100)+'%'}
 function end(res){if(M.over)return;M.over=res;M.overT=now()+14000;M.carry=null;held.clear();heldKey='';M.dash=M.knock=M.down=0;if(M.mine)net().set({r:[M.id,KIND,M.wall,DUR,M.flip,clock(),res]});
- const win=res===1?0:1,n={};for(const e of M.events)n[e.id]=(n[e.id]||0)+1;
+ const win=res===1?0:1,n={};X.swap(M.team);for(const e of M.events)n[e.id]=(n[e.id]||0)+1;
  $('rest').textContent=`${TEAM[win].n}ชนะ`;const L=peersIn().sort((a,b)=>(n[b.id]||0)-(n[a.id]||0));
  const li=L.slice(0,8).map(q=>{const e=el('li',q.id===net().id?'me':'');const dot=el('span','','●');dot.style.color=TEAM[q.d.p[1]?1:0].hex;e.append(dot,el('b','',X.nameOf(q)),el('em','',`ยึด ${n[q.id]||0} ครั้ง`));return e});
  const note=el('li','note','ในชีวิตจริง: ปลูกและรักษาต้นไม้ยืนต้น ใช้หลอด LED และแยกขยะให้ถูกถัง ช่วยลดคาร์บอนได้');$('resl').replaceChildren(...li,note);$('res').hidden=false;$('race').hidden=$('bt').hidden=$('cd').hidden=true;
  if(win===M.team){snd.quest();burst(V3(pl.p.x,pl.p.y+2,pl.p.z),60,['#ffe28a','#c8ff7a','#fff'],5,.22)}else snd.tone(260,0,.5,.12,'triangle',150);
- if(net().isHost)toast('กด Tab เพื่อเริ่มรอบใหม่แบบสลับฝั่ง',6)}
+ }
 function close(){if(!M)return;const flip=M.flip;const mine=M.mine;M=null;last=flip;root.visible=false;held.clear();heldKey='';for(const s of shots)scene.remove(s.m);shots.length=0;for(const c of carries.values())scene.remove(c);carries.clear();
  ST.forEach(s=>s.lab.hidden=true);SUP.flat().forEach(q=>q.lab.hidden=true);$('race').hidden=$('bt').hidden=$('res').hidden=$('cd').hidden=true;$('quest').hidden=false;document.body.classList.remove('battle');pad(false);if(mine&&net())net().set({r:null});X.scarves();X.hud()}
 if(matchMedia('(pointer:coarse)').matches){$('bthrow').onpointerdown=()=>fire(1);$('bdash').onpointerdown=()=>fire(2)}
