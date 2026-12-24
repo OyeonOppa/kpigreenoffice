@@ -114,7 +114,7 @@ const near=()=>{const p=pl.p,L=[];const add=(x,z,y,r,label,fn)=>{const d=hypot(p
  if(online())mp.near(add);if(S.st===3)for(const s of saps)if(!s.on)add(s.x,s.z,s.y,2.3,'ปลูกเมล็ด',()=>plant(s));return L.sort((a,b)=>a[0]-b[0])[0]};
 function faceTo(x,z){pl.yaw=atan2(x-pl.p.x,z-pl.p.z)}
 function meet(n){faceTo(n.g.position.x,n.g.position.z);n.hop=1;{const a=pl.yaw+PI+.95,b=pl.yaw+PI-.95;talkYaw=abs(angd(cm.yaw,a))<abs(angd(cm.yaw,b))?a:b}const id=n.id;pl.v.set(0,0,0);
- if(online())say(id+'Room');else if(id==='tor'){if(S.st===0)say('tor0',()=>go(1));else if(S.st===4)say('torEnd');else say(S.st===5?'torFree':'torWait')}
+ if(online())say(id==='tor'&&!mp.net.pub?'torFriend':id+'Room');else if(id==='tor'){if(S.st===0)say('tor0',()=>go(1));else if(S.st===4)say('torEnd');else say(S.st===5?'torFree':'torWait')}
  else if(id==='juk'){if(S.st===0)say('jukEarly');else if(S.st===1)say('juk1',()=>{go(2);n.run=1});else if(S.st===2)say(S.wing?'jukSeeds':'jukTree');else if(S.st===3)say('jukPlant');else say('jukFree')}else say(S.st>=4?'fernFree':S.st===0?'fern0':'fern1')}
 function go(st){S.st=st;save();hud(1);snd.quest();if(st===2&&S.seeds.length===6)go(3)}
 function plant(s){faceTo(s.x,s.z);pl.v.set(0,0,0);lock=1.25;play('Action',1.1,true);snd.dig();setTimeout(()=>{s.on=true;s.g.visible=true;s.t=0;S.plant.push(s.i??saps.indexOf(s));const h=U.uHeal.value[1+saps.indexOf(s)];h.set(s.x,s.z,.1,1);burst(V3(s.x,s.y+.4,s.z),40,['#c8ff7a','#ffe28a','#ffffff'],4,.2);snd.grow();const c={x:s.x,z:s.z,r:.42,y0:-99,y1:s.y+8};circles.push(c);save();hud(1);if(hypot(pl.p.x-s.x,pl.p.z-s.z)<1.5){const a=atan2(pl.p.x-s.x,pl.p.z-s.z);pl.v.set(sin(a)*5,0,cos(a)*5)}if(S.plant.length===6)setTimeout(finale,2600)},700)}
