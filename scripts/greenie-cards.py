@@ -75,7 +75,47 @@ def calc():   # เอียงคอคิด ชูแว่นขยาย �
     text('CO₂',(3.55,-.45,6.35),1.05,M('12603a'))
     return dict(yaw=0,w=1150,h=900,zc=3.95,span=9.0)
 
-for fn in (live,sort,island,calc):
+def CLIP_GLIDE(t):
+    w=2*pi*t; P={'root':{'l':(0,.05*sin(w),0)},'body':{'r':(20,0,2.5*sin(w))},'head':{'r':(-20+2*sin(w),0,-2*sin(w))},'sprout':{'r':(-20+4*sin(2*w),0,4*sin(w))},'HappyEyes':bump(t,.5,.2)*.0,'Blink':bump(t,.7,.05)}
+    for s,b in ((1,'L'),(-1,'R')): P['leg_'+b]={'r':(26+10*sin(w+s*.8),0,s*4)}; P['foot_'+b]={'r':(30,0,0)}
+    P.update(both('arm',lambda s:[('Z',s*142),('Y',-s*10)],l=(-.0,.10,.12),s=(1,1.35,1))); P.update(both('leaf',lambda s:(-8,0,s*(14+4*sin(2*w))))); P.update(both('ear',lambda s:(-8,s*10,s*(16+5*sin(2*w-.6))))); return P
+def world():   # ร่อนใต้ใบไม้ เหนือเกาะ
+    import bmesh
+    pose(CLIP_GLIDE(.3))
+    bpy.context.view_layer.update()
+    def leafm(rot,col):   # ใบไม้ครึ่งซีกของร่ม (เส้นกลางใบอยู่แนวซ้ายขวา)
+        L,W,curl,cup,nu,nv=4.9,3.7,.75,-.30,10,16; P=[]; F=[]
+        for j in range(nv+1):
+            v=j/nv; w=W*.5*math.sin(math.pi*v**.72)**.75+.04; a=curl*v; x=L*math.sin(a)/curl; z=-L*(1-math.cos(a))/curl
+            for i in range(nu+1):
+                u=i/nu*2-1; P.append((rot*x*S,u*w*S,(z+cup*w*u*u*(1-.3*v)+8.55)*S))
+        for j in range(nv):
+            for i in range(nu):
+                a=j*(nu+1)+i; F.append((a,a+1,a+nu+2,a+nu+1))
+        me=bpy.data.meshes.new('lf'); me.from_pydata(P,[],F); me.materials.append(col)
+        for p in me.polygons: p.use_smooth=True
+        o=bpy.data.objects.new('lf',me); sc.collection.objects.link(o); md=o.modifiers.new('t','SOLIDIFY'); md.thickness=.07*S; md.offset=0; PROPS.append(o)
+    g1,g2,stem=M('8fd35a',.5),M('7cc64e',.5),M('5d8a35',.6)
+    leafm(1,g1); leafm(-1,g2)
+    def rod(p,q,r,m):
+        p=Vector(p)*S; q=Vector(q)*S; d=q-p
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16,radius=r*S,depth=d.length,location=(p+q)/2); o=bpy.context.object; o.rotation_mode='QUATERNION'; o.rotation_quaternion=d.to_track_quat('Z','Y'); done(o,m)
+        for e in (p,q): bpy.ops.mesh.primitive_uv_sphere_add(radius=r*S,location=e); done(bpy.context.object,m)
+    for s in (1,-1):
+        rod((0,0,8.58),(s*2.0,0,8.2),.11,stem); rod((s*2.0,0,8.2),(s*3.9,0,6.95),.075,stem)
+        hand=(AR.matrix_world@AR.pose.bones['arm_L' if s>0 else 'arm_R'].tail)
+        pb=AR.pose.bones['arm_L' if s>0 else 'arm_R']
+        rest_tip=Vector((s*1.78,0,1.75))*S
+        tip=AR.matrix_world@(pb.matrix@pb.bone.matrix_local.inverted()@rest_tip)
+        x,y,z=tip.x/S,tip.y/S,tip.z/S
+        rod((x,y,z),(s*2.55,0,7.9),.09,M('8fbf55',.6))
+    cloud=M('ffffff',.8)
+    for cx,cz,k in ((-4.6,1.5,.85),(4.7,3.0,.62)):
+        for dx,dz,r in ((0,0,.8),(-.75,-.18,.55),(.78,-.12,.6),(.18,.42,.58)): ball((cx+dx*k,.8,cz+dz*k),r*k,cloud,(1,.6,1))
+    leaf=M('8fd35a',.5)
+    for p,a in (((4.3,-.3,5.3),35),((-4.2,-.2,4.6),-50),((3.6,.2,.9),70)): ball(p,.34,leaf,(1,.25,.52),(0,a,0))
+    return dict(yaw=12,w=1100,h=1000,zc=4.55,span=10.8)
+for fn in (live,sort,island,calc,world):
     n=fn.__name__
     if WANT and n not in WANT: continue
     rest()

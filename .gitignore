@@ -25,6 +25,7 @@ dist-ssr
 
 # Cloudflare Worker (สถานะ local ของ wrangler dev)
 worker/.wrangler
+worker-world/.wrangler
 .dev.vars
 
 # ผลลัพธ์ของ scripts/gen-users.mjs — มีรหัสผ่าน/แฮชของพนักงานจริง ห้ามขึ้น git
