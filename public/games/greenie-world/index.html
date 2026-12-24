@@ -77,6 +77,22 @@ h3{margin:0 0 8px;font-weight:500;font-size:18px}.sub{color:#cfe8cc;font-size:15
 .info{display:grid;gap:3px;text-align:center;padding:6px 6px 10px;background:#00000030;flex:1;align-content:space-between}.info b{font-weight:500;font-size:17px;line-height:1.3}.info small{font-size:13px;line-height:1.35;color:#eef7ea}.info button{margin-top:4px;min-height:38px;padding:5px 8px;font-size:15px}
 .mychar{display:flex;gap:14px;align-items:center;border-radius:18px;padding:8px 16px}.mychar img{width:150px;height:175px;flex:none}.mychar b{display:block;font-weight:500;font-size:22px}.mychar small{display:block;font-size:14px;color:#eef7ea}.mychar .row{margin-top:10px;gap:8px}.mychar button{min-height:36px;padding:4px 14px;font-size:14px}
 @media(max-width:560px){.chars{grid-template-columns:1fr}.char{flex-direction:row;align-items:stretch}.pic{width:128px;flex:none;aspect-ratio:6/7}.info{text-align:left;align-content:center}.sides{gap:8px}.sidecard b{font-size:18px}.mychar img{width:110px;height:128px}}
+#rm:not(.pub) #pubbox{display:none}#pubbox{margin:0 0 14px}#pubbox button{width:100%}
+#cine{position:fixed;inset:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:14px;padding:0 20px calc(9vh - 26px);background:linear-gradient(transparent 58%,#04170fd9 88%)}#cine::before,#cine::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#04120c}#cine::before{top:0}#cine::after{bottom:0;height:3vh}
+#cine-t{margin:0;max-width:880px;text-wrap:balance;text-align:center;font-size:clamp(19px,3vw,28px);line-height:1.5;text-shadow:0 2px 12px #000}#cine-t.in{animation:cine .8s}@keyframes cine{from{opacity:0;transform:translateY(10px)}}#cine .row{position:relative;z-index:1;justify-content:center;margin:0}
+#tut{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(440px,92vw);background:var(--panel);border:2px solid var(--sun);border-radius:18px;padding:12px 20px 14px;display:grid;justify-items:center;text-align:center;gap:2px}#tut small{color:var(--sun);font-size:13px}#tut b{font-weight:500;font-size:21px}#tut span{font-size:16px;color:#e3f2df}#tut button{margin-top:8px;min-height:34px;padding:4px 14px;font-size:13px}#tut.ok{border-color:#a6e06a;background:#1f6b3f}#tut.ok b::after{content:" ✓"}#tut[hidden]{display:none}#cine[hidden]{display:none}
+#help ol{padding-left:22px}#menu .row{gap:10px}#menu .row button{flex:1 0 auto;padding-inline:14px}
+@media(max-width:560px){#hfull{display:none}#cnt{right:12px;top:12px}#quest{left:12px;top:66px;max-width:82vw}}@media(pointer:coarse){#tut{bottom:auto;top:168px}}
+#bt{position:fixed;left:18px;top:18px;width:250px;display:grid;gap:6px;pointer-events:none}#bt[hidden]{display:none}
+#bbar{position:relative;height:30px;background:var(--panel);border-radius:99px;overflow:hidden}#bbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7a5a9e,#b0483f)}#bbar b{position:relative;display:block;text-align:center;line-height:30px;font-weight:500;font-size:15px}
+#bpips{display:grid;gap:4px}#bpips span{border-radius:8px;padding:3px 12px;font-size:14px;border:1px solid #ffffff33}#bme{background:var(--panel);border-radius:12px;padding:6px 12px;font-size:15px}#bme em{font-style:normal;color:var(--sun);letter-spacing:3px}#bprog{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden;margin-top:5px}#bprog i{display:block;height:100%;background:var(--sun)}
+body.battle #quest,body.battle #cnt>span{display:none}body.battle #emo{display:none!important}body.battle #race{max-width:min(460px,44vw)}
+#resl li.note{display:block;font-size:14px;line-height:1.5;white-space:normal}
+#bpad{position:fixed;right:22px;bottom:134px;display:flex;gap:10px}#bpad[hidden]{display:none}#bpad button{width:70px;height:70px;border-radius:50%;background:#ffd34dd9;color:#3b2a00;font-size:17px}
+@media(max-width:700px){#bt{top:192px;left:10px;width:170px}body.battle #race{max-width:92vw;width:max-content;top:66px}body.battle #toast{top:auto;bottom:230px}}
+@media(max-width:900px){#emo button{font-size:0;gap:0;padding:6px}#emo kbd{font-size:15px}#rkw{width:170px}#race span{display:none}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.r{grid-template-columns:1fr;gap:4px}#quest b{font-size:16px}#cnt span{font-size:14px;padding:6px 10px}#dlg{font-size:17px}#end dl{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){#quest.pop{animation:none}}
 </style></head><body>
 <div id="root"></div>
 <canvas id="c" tabindex="0" aria-label="โลกในเกม Greenie ตะลุยเกาะ"></canvas>
