@@ -238,6 +238,16 @@ export const GAMES_PROMO = {
       tags: ['เกมวิ่ง', 'ทำสถิติ'],
     },
     {
+      id: 'greenie-fight',
+      emoji: '🥊',
+      title: 'Greenie Fight',
+      description:
+        'น้อง Greenie ตะลุย 5 ด่าน ต่อย เตะ กระโดด สู้กับตัวป่วนจากถุงขยะ ไฟที่เปิดทิ้ง อาหารบูด และควันดำ ชนะแล้วเขากลับมาเป็นเพื่อน',
+      href: '/games/greenie-fight/',
+      cta: 'เล่นเลย',
+      tags: ['เกมต่อสู้', '5 ด่าน', 'ปุ่มง่าย'],
+    },
+    {
       id: 'barrier',
       emoji: '🔑',
       title: 'ฝ่าด่านลดคาร์บอน',
