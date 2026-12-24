@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { AlertCircle, Check, ChevronDown, ExternalLink, Shuffle, X } from 'lucide-react'
 import { track, trackOnce } from '../analytics'
-import { AVATAR_PARTS, WASTE } from '../content'
+import { AVATAR_PARTS, LIVE_GAME, WASTE } from '../content'
 import { LIVE_CONFIG, backend, type AvatarLook, type BinId, type RoomSnapshot } from '../game'
 import { lookFromSeed, randomLook, ringStyle } from '../game/avatar'
 import { useAuth, useHashQueryParam, useNow, useRoom } from '../game/hooks'
@@ -110,6 +110,7 @@ function JoinCard({
   const [busy, setBusy] = useState(false)
 
   const submit = async () => {
+    if (busy) return
     setError(null)
     setBusy(true)
     const result = await backend.joinRoom(pin.trim(), {
@@ -139,12 +140,24 @@ function JoinCard({
   }
 
   return (
-    <div className="max-w-md mx-auto pt-4">
-      <div className="pop-card p-6">
-        <h1 className="font-display text-xl text-ink mb-4">เข้าห้องแข่ง</h1>
+    <div className="max-w-md mx-auto">
+      <img src="/images/greenie-card-live.webp" alt="" className="mx-auto h-36 sm:h-44 w-auto object-contain -mb-5 relative z-10" />
+      {/* เป็น <form> เพื่อให้กด Enter / ปุ่ม "ไป" บนแป้นมือถือแล้วเข้าห้องได้เลย */}
+      <form
+        className="pop-card p-6"
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (pin.length === 6 && name.trim()) void submit()
+        }}
+      >
+        <h1 className="font-display text-2xl text-ink text-center">ประลองแยกขยะ</h1>
+        <p className="text-ink/70 text-sm text-center mb-5">ใส่ PIN จากจอกลาง แล้วเข้าแข่งพร้อมเพื่อนทั้งห้อง</p>
 
-        <label className="block text-ink/70 text-sm mb-1.5">PIN 6 หลัก (ดูจากจอหน้าห้อง)</label>
+        <label htmlFor="live-pin" className="block text-ink/70 text-sm mb-1.5">PIN 6 หลัก (ดูจากจอหน้าห้อง)</label>
         <input
+          id="live-pin"
+          autoComplete="off"
+          enterKeyHint="next"
           value={pin}
           onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))}
           inputMode="numeric"
@@ -152,8 +165,11 @@ function JoinCard({
           className="tabular w-full rounded-2xl border-2 border-line bg-white px-4 py-3 text-2xl text-center tracking-[0.3em] text-ink focus:outline-none focus:ring-2 focus:ring-accent mb-4"
         />
 
-        <label className="block text-ink/70 text-sm mb-1.5">ชื่อที่จะขึ้นบนกระดาน</label>
+        <label htmlFor="live-name" className="block text-ink/70 text-sm mb-1.5">ชื่อที่จะขึ้นบนกระดาน</label>
         <input
+          id="live-name"
+          autoComplete="nickname"
+          enterKeyHint="go"
           value={name}
           onChange={(e) => setName(e.target.value.slice(0, 24))}
           placeholder="ชื่อเล่นก็ได้"
@@ -169,13 +185,26 @@ function JoinCard({
         )}
 
         <button
-          type="button"
+          type="submit"
           disabled={pin.length !== 6 || !name.trim() || busy}
-          onClick={submit}
-          className="pop-btn bg-accent text-white w-full py-3 font-medium disabled:opacity-50"
+          className="pop-btn bg-accent text-white w-full py-3.5 text-lg font-semibold disabled:opacity-50"
         >
-          เข้าห้อง
+          {busy ? 'กำลังเข้าห้อง…' : 'เข้าห้อง'}
         </button>
+      </form>
+
+      {/* คนที่กดเข้ามาเองโดยไม่มี PIN จะได้รู้ว่าต้องทำอะไรต่อ */}
+      <div className="pop-card mt-4 p-5 text-center">
+        <p className="text-ink font-medium">ยังไม่มี PIN?</p>
+        <p className="text-ink/70 text-sm mt-0.5 mb-3">เปิดห้องเองบนคอมหรือโปรเจกเตอร์ แล้วให้เพื่อนสแกน QR เข้ามา</p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <a href={LIVE_GAME.hostPath} className="rounded-full bg-ink/8 hover:bg-ink/15 px-4 py-2 text-sm font-medium text-ink transition-colors">
+            เปิดห้องแข่ง
+          </a>
+          <a href="/games/sort-and-decompose/" className="rounded-full bg-ink/8 hover:bg-ink/15 px-4 py-2 text-sm font-medium text-ink transition-colors">
+            เล่นคนเดียวแทน
+          </a>
+        </div>
       </div>
     </div>
   )
@@ -407,11 +436,14 @@ function PlayerLobby({ room, onLeave }: { room: RoomSnapshot; onLeave: () => voi
       </motion.div>
       <p className="text-ink text-lg font-medium mb-6">{me.name}</p>
 
-      <p className="text-ink/70 text-sm mb-2">เข้าห้องแล้ว รอสตาฟเริ่มเกม</p>
+      <p className="text-ink font-medium mb-1">เข้าห้องแล้ว รอเริ่มเกม</p>
       <p className="text-ink/70 text-sm mb-6">
-        ตอนนี้มี <span className="tabular text-accent-deep font-medium">{room.playerCount}</span> คนในห้อง
-        — ดูรายชื่อทั้งหมดได้ที่จอหน้าห้อง
+        ตอนนี้มี <span className="tabular text-accent-deep font-medium">{room.playerCount}</span> คนในห้อง ดูรายชื่อได้ที่จอหน้าห้อง
       </p>
+      <div className="rounded-2xl bg-accent/10 px-4 py-3 mb-6 text-sm text-ink">
+        <p className="font-medium">วิธีเล่น</p>
+        <p className="text-ink/75">ลากขยะลงถัง หรือแตะถังที่คิดว่าถูก ตอบไวได้คะแนนเยอะกว่า</p>
+      </div>
 
       <button type="button" onClick={onLeave} className="text-ink/70 text-sm underline">
         ออกจากห้อง

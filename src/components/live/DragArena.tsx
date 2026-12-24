@@ -117,7 +117,7 @@ export default function DragArena({
         transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
         className="cursor-grab active:cursor-grabbing touch-none"
       >
-        <GameItemImage src={itemImage} emoji={itemEmoji} className="w-20 sm:w-24" />
+        <GameItemImage src={itemImage} emoji={itemEmoji} className="w-[min(7rem,14.5dvh)] sm:w-[min(7.5rem,17dvh)]" />
       </motion.div>
     )
 

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { Home, Volume2, VolumeX } from 'lucide-react'
+import { ArrowLeft, Volume2, VolumeX } from 'lucide-react'
 import { IS_REHEARSAL, backend } from '../../game'
 import { sfx } from '../../game/sfx'
 
@@ -15,13 +15,13 @@ export default function LiveShell({ children, fill = false, topRight }: LiveShel
   const [muted, setMuted] = useState(sfx.muted)
 
   return (
-    <div className={`game-bg ${fill ? 'h-dvh overflow-hidden' : 'min-h-dvh'} flex flex-col`}>
+    <div className={`game-bg live-bg ${fill ? 'h-dvh overflow-hidden' : 'min-h-dvh'} flex flex-col`}>
       <div className="flex items-center justify-between gap-3 bg-night text-white px-4 sm:px-6 py-2 sm:py-3 mb-3 sm:mb-5 shrink-0">
-        <a href="/" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-white/80 hover:text-lime transition-colors">
+        <a href="/games/" className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-white/80 hover:text-lime transition-colors">
           <span className="grid place-items-center rounded-full bg-white h-8 w-8">
             <img src="/images/logo-small.webp" alt="" className="h-5 w-5 object-contain" />
           </span>
-          <Home size={16} /> <span className="hidden sm:inline">หน้าแรก</span>
+          <ArrowLeft size={16} /> <span>เกมทั้งหมด</span>
         </a>
         <div className="flex min-w-0 items-center gap-2 whitespace-nowrap">
           {topRight}
