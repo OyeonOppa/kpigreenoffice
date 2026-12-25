@@ -207,7 +207,7 @@ export const GAMES_PROMO = {
     },
     {
       id: 'lowcarbon-game',
-      image: '/images/mascot.webp',
+      image: '/images/mascot.webp?v=4',
       emoji: '🎮',
       title: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?',
       description:

@@ -37,7 +37,7 @@ export default function GreeniePage() {
   return (
     <ContentShell page={page} heading="รู้จักน้อง Greenie">
       <div className="mt-8 grid items-center gap-6 sm:grid-cols-[220px_1fr]">
-        <img src="/images/mascot-greenie.webp" alt="น้อง Greenie คาแรคเตอร์สีขาวเขียว มีต้นอ่อนบนหัว คำว่า KPI และลูกโลกบนตัว" className="mx-auto w-52 sm:w-full" />
+        <img src="/images/mascot-greenie.webp?v=4" alt="น้อง Greenie คาแรคเตอร์สีขาวเขียว มีต้นอ่อนบนหัว คำว่า KPI และลูกโลกบนตัว" className="mx-auto w-52 sm:w-full" />
         <div className="space-y-3">
           <p className="text-lg text-ink/90 leading-relaxed">
             <b>Greenie</b> คือคาแรคเตอร์สีขาวเขียว มีต้นอ่อนอยู่บนหัวและลูกโลกอยู่บนตัว เหนือลูกโลกมีคำว่า KPI ของสถาบันพระปกเกล้า เป็นตัวเอกของเกม Greenie กู้เกาะ
