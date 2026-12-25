@@ -141,7 +141,7 @@ function JoinCard({
 
   return (
     <div className="max-w-md mx-auto">
-      <img src="/images/greenie-card-live.webp" alt="" className="mx-auto h-36 sm:h-44 w-auto object-contain -mb-5 relative z-10" />
+      <img src="/images/greenie-card-live.webp?v=4" alt="" className="mx-auto h-36 sm:h-44 w-auto object-contain -mb-5 relative z-10" />
       {/* เป็น <form> เพื่อให้กด Enter / ปุ่ม "ไป" บนแป้นมือถือแล้วเข้าห้องได้เลย */}
       <form
         className="pop-card p-6"

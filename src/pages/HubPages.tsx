@@ -31,7 +31,7 @@ export function NotFoundPage() {
       <Navbar />
       <PageHero>
         <div className="text-center py-10">
-          <img src="/images/mascot.webp" alt="" width={595} height={720} className="mascot-float h-36 w-auto mx-auto mb-6 drop-shadow-xl" />
+          <img src="/images/mascot.webp?v=4" alt="" width={595} height={720} className="mascot-float h-36 w-auto mx-auto mb-6 drop-shadow-xl" />
           <h1 className="font-display font-semibold text-4xl sm:text-6xl tracking-tight">ไม่พบหน้านี้</h1>
           <p className="text-white/70 mt-4">หน้านี้อาจถูกย้ายหรือไม่มีอยู่จริง ลองเริ่มจากหน้าด้านล่าง</p>
           <div className="flex flex-wrap justify-center gap-3 mt-8">

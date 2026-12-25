@@ -79,7 +79,7 @@ export default function GamesBento() {
           action={
             <div className="flex flex-wrap gap-2 self-start md:self-auto">
               <a href="/greenie/" className="inline-flex items-center gap-2 rounded-full bg-emerald-900/10 px-5 py-3 text-sm font-medium text-emerald-950 hover:bg-emerald-900/20 transition-colors">
-                <img src="/images/mascot-greenie.webp" alt="" className="-my-2 h-8 w-auto" />
+                <img src="/images/mascot-greenie.webp?v=4" alt="" className="-my-2 h-8 w-auto" />
                 รู้จักน้อง Greenie
               </a>
               <a
@@ -145,7 +145,7 @@ function FeaturedStage({ game }: { game: Game }) {
         <div className="relative px-4 pt-2 pb-8 md:px-8 lg:py-8">
           <div className="mascot-hop">
             <img
-              src="/images/greenie-card-world.webp"
+              src="/images/greenie-card-world.webp?v=4"
               alt="น้อง Greenie ร่อนอยู่บนฟ้าด้วยใบไม้"
               width={874}
               height={720}
@@ -176,7 +176,7 @@ function SceneCard({ game }: { game: Game }) {
         {/* ลอยเบาๆ และกระโดดตอนชี้การ์ด (ท่าทางอยู่ใน index.css) */}
         <div className="mascot-hop">
           <img
-            src={`/images/greenie-card-${s.img}.webp`}
+            src={`/images/greenie-card-${s.img}.webp?v=4`}
             alt=""
             width={s.w}
             height={s.h}

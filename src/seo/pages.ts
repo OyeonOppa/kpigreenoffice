@@ -648,7 +648,7 @@ const ALL_PAGES: SeoPage[] = [
     path: '/games/',
     kind: 'hub',
     name: 'เกมสิ่งแวดล้อม',
-    image: '/images/mascot.webp',
+    image: '/images/mascot.webp?v=4',
     title: 'เกมสิ่งแวดล้อมออนไลน์ เล่นฟรี เรียนรู้เรื่องขยะและคาร์บอน',
     description:
       'รวมเกมเรื่องการแยกขยะ เวลาย่อยสลาย และการลดคาร์บอน เล่นฟรีบนเว็บ ทั้งเล่นคนเดียวและแข่งพร้อมกันหลายคน เหมาะกับห้องเรียน ชุมชน และกิจกรรมองค์กร',
@@ -668,7 +668,7 @@ const ALL_PAGES: SeoPage[] = [
     kind: 'game',
     standalone: true,
     name: 'ทิ้งให้ถูกถัง · ย่อยนานแค่ไหน?',
-    image: '/images/mascot.webp',
+    image: '/images/mascot.webp?v=4',
     title: 'เกมแยกขยะออนไลน์ ทิ้งให้ถูกถัง เล่นฟรีบนเว็บ | Low Carbon KPI',
     description:
       'เกมแยกขยะเล่นฟรี 2 เกม ลากขยะลงถัง 4 สีให้ถูกประเภท และเรียงขยะตามเวลาที่ใช้ย่อยสลาย รอบละไม่เกิน 60 วินาที ไม่ต้องสมัครสมาชิก',
@@ -692,7 +692,7 @@ const ALL_PAGES: SeoPage[] = [
     kind: 'game',
     standalone: true,
     name: 'Greenie กู้เกาะ',
-    image: '/images/mascot-greenie.webp',
+    image: '/images/mascot-greenie.webp?v=4',
     title: 'Greenie กู้เกาะ เกม 3D ลดคาร์บอน แยกขยะ เล่นฟรี | Low Carbon KPI',
     description:
       'เกม 3D พา Greenie กู้เกาะเขียว 5 บท แยกขยะ ปิดไฟ จัดการอาหารเหลือ เลือกวิธีเดินทาง และปลูกป่าชายหาด มีโหมดเรื่องราวและอาร์เคด ไม่ต้องสมัครสมาชิก',
@@ -725,7 +725,7 @@ const ALL_PAGES: SeoPage[] = [
     kind: 'game',
     standalone: true,
     name: 'Greenie Run',
-    image: '/images/mascot-greenie.webp',
+    image: '/images/mascot-greenie.webp?v=4',
     title: 'Greenie Run เกมวิ่งแยกขยะ เล่นฟรีบนเว็บ | Low Carbon KPI',
     description:
       'เกมวิ่งออนไลน์กับน้อง Greenie กระโดดข้ามกองขยะ สไลด์ลอดควัน เก็บเหรียญลดคาร์บอน และแยกขยะลงถัง 4 สีระหว่างทาง ไม่ต้องสมัครสมาชิก',
@@ -750,7 +750,7 @@ const ALL_PAGES: SeoPage[] = [
     standalone: true,
     introHeading: 'เกมผจญภัย 3D Greenie ตะลุยเกาะ',
     name: 'Greenie ตะลุยเกาะ',
-    image: '/images/mascot-greenie.webp',
+    image: '/images/mascot-greenie.webp?v=4',
     title: 'Greenie ตะลุยเกาะ เกมผจญภัย 3D ปลูกป่า เล่นฟรีบนเว็บ | Low Carbon KPI',
     description:
       'เกมผจญภัย 3 มิติกับน้อง Greenie วิ่ง กระโดด ร่อนใบไม้ หาเมล็ดพันธุ์ปลูกป่าคืนให้เกาะ หรือสร้างห้อง PIN ชวนเพื่อนแบ่งฝั่งเล่นศึกชิงเกาะ ไม่ต้องสมัครสมาชิก',
@@ -775,7 +775,7 @@ const ALL_PAGES: SeoPage[] = [
     kind: 'game',
     standalone: true,
     name: 'Greenie Fight',
-    image: '/images/mascot-greenie.webp',
+    image: '/images/mascot-greenie.webp?v=4',
     title: 'Greenie Fight เกมต่อสู้รักษ์โลกสำหรับเด็ก เล่นฟรี | Low Carbon KPI',
     description:
       'เกมต่อสู้ออนไลน์กับน้อง Greenie ต่อย เตะ กระโดด ตะลุย 5 ด่าน สู้กับตัวป่วนจากขยะ ไฟที่เปิดทิ้ง อาหารเหลือ และควันดำ ปุ่มง่าย ไม่ต้องสมัครสมาชิก',
@@ -798,7 +798,7 @@ const ALL_PAGES: SeoPage[] = [
     kind: 'org',
     schemaType: 'WebPage',
     name: 'น้อง Greenie',
-    image: '/images/mascot-greenie.webp',
+    image: '/images/mascot-greenie.webp?v=4',
     title: 'น้อง Greenie คาแรคเตอร์ลดคาร์บอน | Low Carbon KPI สถาบันพระปกเกล้า',
     description: 'รู้จักน้อง Greenie คาแรคเตอร์ต้นอ่อนสีขาวเขียว ดูโมเดล 3 มิติ และเล่นเกม Greenie กู้เกาะ',
     updated: '2026-12-22',

@@ -76,7 +76,7 @@ export default function LiveHostPage() {
   if (!user || !pin || !room) {
     return (
       <LiveShell>
-        <img src="/images/greenie-card-live.webp" alt="" className="mx-auto h-40 sm:h-[min(15rem,30dvh)] w-auto object-contain -mb-6 relative z-10" />
+        <img src="/images/greenie-card-live.webp?v=4" alt="" className="mx-auto h-40 sm:h-[min(15rem,30dvh)] w-auto object-contain -mb-6 relative z-10" />
         <div className="max-w-xl mx-auto pop-card p-7 sm:p-9 text-center">
           <h1 className="font-display text-3xl sm:text-4xl text-ink mb-1">เปิดห้องแข่งแยกขยะ</h1>
           <p className="text-ink/70 mb-6">เปิดหน้านี้บนจอใหญ่ที่ทุกคนเห็น</p>

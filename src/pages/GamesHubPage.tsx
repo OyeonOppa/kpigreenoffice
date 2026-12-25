@@ -78,7 +78,7 @@ export default function GamesHubPage() {
               </div>
             </div>
             <div className="mascot-hop group mx-auto">
-              <img src="/images/mascot-greenie.webp" alt="น้อง Greenie" className="mascot-float h-56 sm:h-72 w-auto drop-shadow-2xl" />
+              <img src="/images/mascot-greenie.webp?v=4" alt="น้อง Greenie" className="mascot-float h-56 sm:h-72 w-auto drop-shadow-2xl" />
             </div>
           </div>
         </div>
@@ -128,7 +128,7 @@ export default function GamesHubPage() {
         </section>
 
         <a href="/carbon-calculator/" className="group mt-7 flex flex-col sm:flex-row items-center gap-5 rounded-[2rem] bg-emerald-800 p-6 text-center sm:text-left text-white transition hover:-translate-y-1">
-          <img src="/images/greenie-card-calc.webp" alt="" loading="lazy" width={815} height={720} className="h-28 w-auto" />
+          <img src="/images/greenie-card-calc.webp?v=4" alt="" loading="lazy" width={815} height={720} className="h-28 w-auto" />
           <span className="flex-1">
             <span className="block font-display font-semibold text-2xl">ปีหนึ่งเราปล่อยคาร์บอนกี่ตัน?</span>
             <span className="block text-white/85">ตอบ 6 คำถาม ชวนคุณครูหรือที่บ้านคิดด้วยกัน</span>
@@ -171,7 +171,7 @@ function GameTile({ game, n }: { game: Game; n: number }) {
           {n}
         </span>
         <span className="absolute right-3 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">{look.who}</span>
-        <img src={`/images/greenie-card-${look.img}.webp`} alt={look.alt} className="max-h-48 w-auto max-w-full object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-110" />
+        <img src={`/images/greenie-card-${look.img}.webp?v=4`} alt={look.alt} className="max-h-48 w-auto max-w-full object-contain drop-shadow-2xl transition-transform duration-300 group-hover:scale-110" />
       </div>
       <div className="flex flex-1 flex-col items-center p-5 text-center">
         <h3 className="font-display text-2xl font-semibold leading-snug text-ink">
